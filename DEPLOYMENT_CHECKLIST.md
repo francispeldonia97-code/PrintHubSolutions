@@ -2,13 +2,12 @@
 
 ## 1. Create the external services
 
-### MongoDB Atlas
-1. Create a MongoDB Atlas cluster.
-2. Create a database user with read/write access only to the PrintHub database.
-3. Configure network access for Vercel deployment. Atlas may require `0.0.0.0/0` when using Vercel's dynamic egress; use a dedicated database user and strong password.
-4. Copy the SRV connection string.
+### Supabase
+1. Create a project at https://supabase.com.
+2. Open **SQL Editor**, paste the contents of `supabase/schema.sql`, and run it. This creates the tables, enables Row Level Security, and creates the private `print-files` storage bucket.
+3. Open **Project Settings → API** and copy the **Project URL** and the **service_role** key (keep this one secret; it is server-only).
 
-No separate file storage service is needed: uploaded files are stored in MongoDB (4 MB per file).
+No separate file storage service is needed: uploads go to the private `print-files` Supabase Storage bucket (4 MB per file).
 
 ## 2. Configure Vercel
 
@@ -21,8 +20,8 @@ No separate file storage service is needed: uploaded files are stored in MongoDB
 
 | Variable | Value |
 |---|---|
-| `MONGODB_URI` | Your MongoDB Atlas connection string |
-| `MONGODB_DB_NAME` | `printhub_solutions` |
+| `SUPABASE_URL` | Your Supabase Project URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | Your Supabase service_role key |
 | `SESSION_SECRET` | A random secret of at least 32 characters |
 
 Generate a session secret locally with:
@@ -36,14 +35,14 @@ openssl rand -base64 48
 ## 3. First-run setup
 
 1. Open the deployed site and register the owner's email/password account.
-2. In MongoDB Atlas, open the `printhub_solutions` database and the `users` collection.
-3. Find the new user document by email.
-4. Change these fields manually:
+2. In Supabase, open **Table Editor → users**.
+3. Find the new user row by email.
+4. Change these columns manually:
    - `role`: `admin`
-   - `accountType`: `Super Admin`
+   - `account_type`: `Super Admin`
    - `branch`: `All Branches`
 5. Sign out and sign back in. The account will now receive the Super Admin dashboard.
-6. Add real staff and inventory records. To provision a staff login, create the user's account first, then update that user's `users` document to `role: staff`, `accountType: Staff`, and the correct `branch`.
+6. Add real staff and inventory records. To provision a staff login, create the user's account first, then update that user's `users` row to `role = staff`, `account_type = Staff`, and the correct `branch`.
 7. Test customer registration, login, logout, order placement, tracking, staff status updates, and file uploads.
 
 ## 4. API health check
@@ -59,7 +58,7 @@ Expected response includes:
 ```json
 {
   "ok": true,
-  "database": "mongodb",
+  "database": "supabase",
   "configured": true,
   "reason": null
 }
@@ -75,11 +74,11 @@ Do not consider the deployment ready if the database is unavailable.
 - Confirm the business address, branches, pickup instructions, delivery area, fees, and contact details shown in the UI.
 - Configure real inventory and staff data.
 - Test private file access using a staff account and confirm a customer account cannot access the staff download endpoint.
-- Review the MongoDB storage limit and delete old uploaded files when needed.
+- Review your Supabase storage quota and delete old uploaded files when needed.
 
 ## 6. Notes
 
 - Firebase SDK, configuration, rules, and Google sign-in have been removed.
-- MongoDB is mandatory for API operations. There is no production in-memory data fallback.
+- Supabase is mandatory for API operations. There is no production in-memory data fallback.
 - Demo order, inventory, and staff records are no longer seeded automatically.
 - Session cookies are HTTP-only, SameSite=Lax, and Secure in production.

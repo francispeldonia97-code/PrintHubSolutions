@@ -252,7 +252,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, [cart]);
 
-  const bootstrapFromMongoApi = useCallback(
+  const bootstrapFromApi = useCallback(
     async (_user: SessionUser) => {
       const data = await apiFetch<BootstrapResponse>('/api/bootstrap', { method: 'POST', body: {} });
       setUserProfile({
@@ -301,7 +301,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (!active) return;
         const sessionUser: SessionUser = { uid: user.uid, email: user.email, authenticated: true };
         setSessionUser(sessionUser);
-        await bootstrapFromMongoApi(sessionUser);
+        await bootstrapFromApi(sessionUser);
       })
       .catch(() => {
         if (!active) return;
@@ -311,7 +311,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       })
       .finally(() => { if (active) setAuthReady(true); });
     return () => { active = false; };
-  }, [bootstrapFromMongoApi]);
+  }, [bootstrapFromApi]);
 
   const isSuperAdmin = useMemo(
     () =>
@@ -378,7 +378,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         });
         const sessionUser: SessionUser = { uid: user.uid, email: user.email, authenticated: true };
         setSessionUser(sessionUser);
-        const synced = await bootstrapFromMongoApi(sessionUser);
+        const synced = await bootstrapFromApi(sessionUser);
         navigate(synced?.role === 'admin' ? 'admin' : synced?.role === 'staff' ? 'staff' : 'customer');
       } catch (err) {
         const message = err instanceof Error ? err.message : 'Unable to sign in right now.';
@@ -386,7 +386,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         throw err;
       }
     },
-    [bootstrapFromMongoApi, navigate]
+    [bootstrapFromApi, navigate]
   );
 
   const registerWithEmail = useCallback(
@@ -398,7 +398,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         });
         const sessionUser: SessionUser = { uid: user.uid, email: user.email, authenticated: true };
         setSessionUser(sessionUser);
-        const synced = await bootstrapFromMongoApi(sessionUser);
+        const synced = await bootstrapFromApi(sessionUser);
         navigate(synced?.role === 'admin' ? 'admin' : synced?.role === 'staff' ? 'staff' : 'customer');
       } catch (err) {
         const message = err instanceof Error ? err.message : 'Unable to create your account right now.';
@@ -406,7 +406,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         throw err;
       }
     },
-    [bootstrapFromMongoApi, navigate]
+    [bootstrapFromApi, navigate]
   );
 
   const signOutUser = useCallback(async () => {
@@ -603,7 +603,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         await apiFetch(`/api/staff/orders/${encodeURIComponent(orderId)}/status`, {
           method: 'PATCH',
         }).catch((err) => {
-          console.error('Unable to update order status in MongoDB:', err);
+          console.error('Unable to update order status in the database:', err);
         });
       }
     },
@@ -622,7 +622,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         await apiFetch(`/api/staff/inventory/${encodeURIComponent(itemId)}/draft-po`, {
           method: 'POST',
         }).catch((err) => {
-          console.error('Unable to draft PO in MongoDB:', err);
+          console.error('Unable to draft PO in the database:', err);
         });
       }
     },
@@ -641,7 +641,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         await apiFetch(`/api/admin/inventory/${encodeURIComponent(itemId)}/approve-po`, {
           method: 'POST',
         }).catch((err) => {
-          console.error('Unable to approve PO in MongoDB:', err);
+          console.error('Unable to approve PO in the database:', err);
         });
       }
     },
@@ -689,7 +689,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         await apiFetch(`/api/admin/team/${encodeURIComponent(memberId)}/status`, {
           method: 'PATCH',
         }).catch((err) => {
-          console.error('Unable to toggle member status in MongoDB:', err);
+          console.error('Unable to toggle member status in the database:', err);
         });
       }
     },

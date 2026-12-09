@@ -8,7 +8,7 @@ import { randomUUID } from 'node:crypto';
 import { clearSessionCookie, requireAdmin, requireAuth, requireStaff, setSessionCookie, verifySessionUser } from './server/auth.ts';
 import type { AuthenticatedRequest } from './server/auth.ts';
 import { CONTENT_TYPES, MAX_UPLOAD_BYTES, openFile, saveFile } from './server/files.ts';
-import { dbStore, getDbStatus, getMongoDb, normalizeShopName } from './server/db.ts';
+import { checkDbConnection, dbStore, normalizeShopName } from './server/db.ts';
 import type { StoredOrderItem, StoredOrderRecord, StoredUserRecord } from './server/db.ts';
 import type { OrderStatus } from './src/data/catalog.ts';
 
@@ -73,15 +73,14 @@ export async function createApp(): Promise<express.Express> {
   app.use('/api/auth/login', authLimiter);
   app.use('/api/auth/register', authLimiter);
 
-  // MongoDB is connected lazily by the first data operation. No in-memory production fallback.
+  // Supabase is called lazily by the first data operation. No in-memory production fallback.
 
   // Health & DB status endpoint (never exposes URI or secrets)
   app.get('/api/health', async (_req: Request, res: Response) => {
-    await getMongoDb();
-    const status = getDbStatus();
+    const status = await checkDbConnection();
     res.status(status.connected ? 200 : 503).json({
       ok: status.connected,
-      database: status.connected ? 'mongodb' : 'unavailable',
+      database: status.connected ? 'supabase' : 'unavailable',
       configured: status.configured,
       reason: status.connected ? null : status.error,
     });

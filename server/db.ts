@@ -1,5 +1,5 @@
-import { MongoClient } from 'mongodb';
-import type { Collection, Db } from 'mongodb';
+import { createClient } from '@supabase/supabase-js';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import type {
   DirectoryMember,
   InventoryAlertItem,
@@ -78,173 +78,124 @@ export interface StoredBulkInquiryRecord {
   updatedAt: string;
 }
 
-interface MemoryStore {
-  users: Map<string, StoredUserRecord>;
-  orders: Map<string, StoredOrderRecord>;
-  quotes: Map<string, StoredQuoteRecord>;
-  bulkInquiries: Map<string, StoredBulkInquiryRecord>;
-  inventory: Map<string, InventoryAlertItem>;
-  teamMembers: Map<string, DirectoryMember>;
-}
+// ---------------------------------------------------------------------------
+// Supabase client (server-only, uses the service role key)
+// ---------------------------------------------------------------------------
 
-const memoryStore: MemoryStore = {
-  users: new Map<string, StoredUserRecord>(),
-  orders: new Map<string, StoredOrderRecord>(),
-  quotes: new Map<string, StoredQuoteRecord>(),
-  bulkInquiries: new Map<string, StoredBulkInquiryRecord>(),
-  inventory: new Map<string, InventoryAlertItem>(),
-  teamMembers: new Map<string, DirectoryMember>(),
-};
-
-let mongoClient: MongoClient | null = null;
-let mongoDb: Db | null = null;
-let mongoConnectionPromise: Promise<Db | null> | null = null;
+let client: SupabaseClient | null = null;
 let connectionError: string | null = null;
 
+function clean(value: string | undefined): string {
+  return (value || '').trim().replace(/^['"]|['"]$/g, '').trim();
+}
+
 function redactSecrets(message: string): string {
-  return message.replace(/mongodb(\+srv)?:\/\/[^\s"']+/gi, '[redacted-uri]');
+  return message.replace(/eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g, '[redacted-key]');
 }
 
-async function seedMongoIfEmpty(db: Db): Promise<void> {
-  const ordersCol = db.collection<StoredOrderRecord>('orders');
-  const invCol = db.collection<InventoryAlertItem>('inventory');
-  const teamCol = db.collection<DirectoryMember>('teamMembers');
-  const usersCol = db.collection<StoredUserRecord>('users');
-
-  await Promise.all([
-    usersCol.createIndex({ uid: 1 }, { unique: true }),
-    db.collection<StoredAuthAccount>('authAccounts').createIndex({ email: 1 }, { unique: true }),
-    ordersCol.createIndex({ orderId: 1 }, { unique: true }),
-    ordersCol.createIndex({ ownerId: 1 }),
-    invCol.createIndex({ itemId: 1 }, { unique: true }),
-    teamCol.createIndex({ memberId: 1 }, { unique: true }),
-  ]);
-
-
-}
-
-export async function getMongoDb(): Promise<Db | null> {
-  if (mongoDb) return mongoDb;
-  if (mongoConnectionPromise) return mongoConnectionPromise;
-
-  const rawUri = process.env.MONGODB_URI?.trim() || '';
-  const uri = rawUri.replace(/^['"]|['"]$/g, '').trim();
-  if (!uri) {
-    connectionError = 'MONGODB_URI is not configured.';
-    return null;
+export function getSupabase(): SupabaseClient {
+  if (client) return client;
+  const url = clean(process.env.SUPABASE_URL);
+  const key = clean(process.env.SUPABASE_SERVICE_ROLE_KEY);
+  if (!url || !key) {
+    connectionError = 'SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are not configured.';
+    throw new Error('Database unavailable. Configure SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY before using PrintHub.');
   }
-
-  const dbName = process.env.MONGODB_DB_NAME?.trim() || 'printhub_solutions';
-  mongoConnectionPromise = (async () => {
-    try {
-      const client = new MongoClient(uri, { serverSelectionTimeoutMS: 8000 });
-      await client.connect();
-      const db = client.db(dbName);
-      await db.command({ ping: 1 });
-      await seedMongoIfEmpty(db);
-      mongoClient = client;
-      mongoDb = db;
-      connectionError = null;
-      console.log(`[MongoDB] Connected to database "${dbName}".`);
-      return db;
-    } catch (err) {
-      const rawMsg = err instanceof Error ? `${err.name}: ${err.message}` : 'MongoDB connection failed';
-      connectionError = redactSecrets(rawMsg);
-      console.error(`[MongoDB] Connection unavailable (${connectionError}).`);
-      if (mongoClient) {
-        await mongoClient.close().catch(() => {});
-        mongoClient = null;
-      }
-      return null;
-    } finally {
-      mongoConnectionPromise = null;
-    }
-  })();
-  return mongoConnectionPromise;
+  client = createClient(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+  });
+  return client;
 }
 
-export function getDbStatus(): { configured: boolean; connected: boolean; error: string | null } {
-  const configured = Boolean(process.env.MONGODB_URI?.trim());
-  return {
-    configured,
-    connected: Boolean(mongoDb),
-    error: connectionError,
-  };
+export async function checkDbConnection(): Promise<{ configured: boolean; connected: boolean; error: string | null }> {
+  const configured = Boolean(clean(process.env.SUPABASE_URL) && clean(process.env.SUPABASE_SERVICE_ROLE_KEY));
+  if (!configured) {
+    return { configured, connected: false, error: 'SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are not configured.' };
+  }
+  try {
+    const { error } = await getSupabase().from('users').select('uid', { head: true, count: 'exact' }).limit(1);
+    if (error) throw error;
+    connectionError = null;
+    return { configured, connected: true, error: null };
+  } catch (err) {
+    const raw = err instanceof Error ? err.message : (err as { message?: string })?.message || 'Supabase connection failed';
+    connectionError = redactSecrets(raw);
+    console.error(`[Supabase] Connection unavailable (${connectionError}).`);
+    return { configured, connected: false, error: connectionError };
+  }
 }
 
-async function getRequiredMongoDb(): Promise<Db> {
-  const db = await getMongoDb();
-  if (!db) throw new Error('Database unavailable. Configure MONGODB_URI before using PrintHub.');
-  return db;
+// ---------------------------------------------------------------------------
+// camelCase <-> snake_case mapping (top-level keys only; JSONB contents untouched)
+// ---------------------------------------------------------------------------
+
+type Row = Record<string, unknown>;
+
+const toSnakeKey = (key: string) => key.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
+const toCamelKey = (key: string) => key.replace(/_([a-z])/g, (_m, c: string) => c.toUpperCase());
+const TIMESTAMP_KEYS = new Set(['createdAt', 'updatedAt']);
+
+function toRow(obj: object): Row {
+  const out: Row = {};
+  for (const [key, value] of Object.entries(obj)) {
+    if (value !== undefined) out[toSnakeKey(key)] = value;
+  }
+  return out;
 }
+
+function fromRow<T>(row: Row | null | undefined): T | null {
+  if (!row) return null;
+  const out: Row = {};
+  for (const [key, value] of Object.entries(row)) {
+    const camel = toCamelKey(key);
+    out[camel] =
+      TIMESTAMP_KEYS.has(camel) && typeof value === 'string' ? new Date(value).toISOString() : value;
+  }
+  return out as T;
+}
+
+function fromRows<T>(rows: Row[] | null | undefined): T[] {
+  return (rows || []).map((row) => fromRow<T>(row) as T);
+}
+
+function check<T>(result: { data: T; error: { message: string } | null }): T {
+  if (result.error) throw new Error(`Supabase error: ${result.error.message}`);
+  return result.data;
+}
+
+// ---------------------------------------------------------------------------
+// Data access
+// ---------------------------------------------------------------------------
 
 export const dbStore = {
   async findAuthAccountByEmail(email: string): Promise<StoredAuthAccount | null> {
-    const db = await getRequiredMongoDb();
-    return db.collection<StoredAuthAccount>('authAccounts').findOne(
-      { email: email.trim().toLowerCase() },
-      { projection: { _id: 0 } }
+    const data = check(
+      await getSupabase()
+        .from('auth_accounts')
+        .select('*')
+        .eq('email', email.trim().toLowerCase())
+        .maybeSingle()
     );
+    return fromRow<StoredAuthAccount>(data);
   },
 
   async createAuthAccount(account: StoredAuthAccount): Promise<void> {
-    const db = await getRequiredMongoDb();
-    await db.collection<StoredAuthAccount>('authAccounts').insertOne({ ...account });
+    check(await getSupabase().from('auth_accounts').insert(toRow(account)));
   },
 
-
   async findUserByUid(uid: string): Promise<StoredUserRecord | null> {
-    const db = await getRequiredMongoDb();
-    if (db) {
-      const col: Collection<StoredUserRecord> = db.collection('users');
-      return col.findOne({ uid }, { projection: { _id: 0 } });
-    }
-    return memoryStore.users.get(uid) || null;
+    const data = check(await getSupabase().from('users').select('*').eq('uid', uid).maybeSingle());
+    return fromRow<StoredUserRecord>(data);
   },
 
   async findMemberByEmail(email: string): Promise<DirectoryMember | null> {
     const normalized = email.trim().toLowerCase();
-    const db = await getRequiredMongoDb();
-    if (db) {
-      const members = await db
-        .collection<DirectoryMember>('teamMembers')
-        .find({}, { projection: { _id: 0 } })
-        .limit(100)
-        .toArray();
-      return members.find((m) => m.email.toLowerCase() === normalized) || null;
-    }
-    for (const m of memoryStore.teamMembers.values()) {
-      if (m.email.toLowerCase() === normalized) return m;
-    }
-    return null;
+    const members = await this.listTeamMembers();
+    return members.find((m) => m.email.toLowerCase() === normalized) || null;
   },
 
   async upsertUser(user: StoredUserRecord): Promise<StoredUserRecord> {
-    const db = await getRequiredMongoDb();
-    if (db) {
-      await db.collection<StoredUserRecord>('users').updateOne(
-        { uid: user.uid },
-        {
-          $set: {
-            uid: user.uid,
-            displayName: user.displayName,
-            email: user.email,
-            phone: user.phone,
-            address: user.address,
-            preferredBranch: user.preferredBranch,
-            role: user.role,
-            accountType: user.accountType,
-            branch: user.branch,
-            status: user.status,
-            createdAt: user.createdAt,
-            updatedAt: user.updatedAt,
-          },
-        },
-        { upsert: true }
-      );
-      return user;
-    }
-    memoryStore.users.set(user.uid, user);
+    check(await getSupabase().from('users').upsert(toRow(user), { onConflict: 'uid' }));
     return user;
   },
 
@@ -259,91 +210,54 @@ export const dbStore = {
     }
   ): Promise<StoredUserRecord | null> {
     const now = new Date().toISOString();
-    const db = await getRequiredMongoDb();
-    if (db) {
-      await db.collection<StoredAuthAccount>('authAccounts').updateOne(
-        { uid },
-        { $set: { email: updates.email.trim().toLowerCase() } }
-      );
-      await db.collection<StoredUserRecord>('users').updateOne(
-        { uid },
-        {
-          $set: {
-            displayName: updates.displayName,
-            email: updates.email.trim().toLowerCase(),
-            phone: updates.phone,
-            address: updates.address,
-            preferredBranch: updates.preferredBranch,
-            branch: updates.preferredBranch,
-            updatedAt: now,
-          },
-        }
-      );
-      return db.collection<StoredUserRecord>('users').findOne({ uid }, { projection: { _id: 0 } });
-    }
-    const existing = memoryStore.users.get(uid);
-    if (!existing) return null;
-    const next: StoredUserRecord = {
-      ...existing,
-      displayName: updates.displayName,
-      email: updates.email,
-      phone: updates.phone,
-      address: updates.address,
-      preferredBranch: updates.preferredBranch,
-      branch: updates.preferredBranch,
-      updatedAt: now,
-    };
-    memoryStore.users.set(uid, next);
-    return next;
+    const email = updates.email.trim().toLowerCase();
+    const db = getSupabase();
+    check(await db.from('auth_accounts').update({ email }).eq('uid', uid));
+    const data = check(
+      await db
+        .from('users')
+        .update({
+          display_name: updates.displayName,
+          email,
+          phone: updates.phone,
+          address: updates.address,
+          preferred_branch: updates.preferredBranch,
+          branch: updates.preferredBranch,
+          updated_at: now,
+        })
+        .eq('uid', uid)
+        .select('*')
+        .maybeSingle()
+    );
+    return fromRow<StoredUserRecord>(data);
   },
 
   async findOrdersByOwner(ownerId: string): Promise<StoredOrderRecord[]> {
-    const db = await getRequiredMongoDb();
-    if (db) {
-      return db
-        .collection<StoredOrderRecord>('orders')
-        .find({ ownerId }, { projection: { _id: 0 } })
-        .sort({ createdAt: -1 })
+    const data = check(
+      await getSupabase()
+        .from('orders')
+        .select('*')
+        .eq('owner_id', ownerId)
+        .order('created_at', { ascending: false })
         .limit(50)
-        .toArray();
-    }
-    return Array.from(memoryStore.orders.values())
-      .filter((o) => o.ownerId === ownerId)
-      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    );
+    return fromRows<StoredOrderRecord>(data);
   },
 
   async findOrderById(orderId: string): Promise<StoredOrderRecord | null> {
-    const db = await getRequiredMongoDb();
-    if (db) {
-      return db
-        .collection<StoredOrderRecord>('orders')
-        .findOne({ orderId }, { projection: { _id: 0 } });
-    }
-    return memoryStore.orders.get(orderId) || null;
+    const data = check(await getSupabase().from('orders').select('*').eq('order_id', orderId).maybeSingle());
+    return fromRow<StoredOrderRecord>(data);
   },
 
   async listAllOrders(): Promise<StoredOrderRecord[]> {
-    const db = await getRequiredMongoDb();
-    if (db) {
-      return db
-        .collection<StoredOrderRecord>('orders')
-        .find({}, { projection: { _id: 0 } })
-        .sort({ createdAt: -1 })
-        .limit(100)
-        .toArray();
-    }
-    return Array.from(memoryStore.orders.values()).sort((a, b) =>
-      b.createdAt.localeCompare(a.createdAt)
+    const data = check(
+      await getSupabase().from('orders').select('*').order('created_at', { ascending: false }).limit(100)
     );
+    return fromRows<StoredOrderRecord>(data);
   },
 
   async createOrder(order: StoredOrderRecord): Promise<StoredOrderRecord> {
-    const db = await getRequiredMongoDb();
-    if (db) {
-      await db.collection<StoredOrderRecord>('orders').insertOne({ ...order });
-      return order;
-    }
-    memoryStore.orders.set(order.orderId, order);
+    check(await getSupabase().from('orders').insert(toRow(order)));
     return order;
   },
 
@@ -352,8 +266,7 @@ export const dbStore = {
     const step3Done = status === 'Ready' || status === 'Out for delivery' || status === 'Completed';
     const step4Done = status === 'Ready' || status === 'Out for delivery' || status === 'Completed';
     const step2Time = status === 'Verify Payment' ? 'Verifying' : 'Verified';
-    const step3Time =
-      status === 'Printing' ? 'In progress' : step3Done ? 'Completed' : 'Queued';
+    const step3Time = status === 'Printing' ? 'In progress' : step3Done ? 'Completed' : 'Queued';
     const step4Time =
       status === 'Ready' || status === 'Out for delivery'
         ? 'Ready now'
@@ -361,114 +274,62 @@ export const dbStore = {
           ? 'Delivered'
           : 'Upcoming';
 
-    const db = await getRequiredMongoDb();
-    if (db) {
-      await db.collection<StoredOrderRecord>('orders').updateOne(
-        { orderId },
-        {
-          $set: {
-            status,
-            step2Time,
-            step3Time,
-            step4Time,
-            step3Done,
-            step4Done,
-            updatedAt: now,
-          },
-        }
-      );
-      return db
-        .collection<StoredOrderRecord>('orders')
-        .findOne({ orderId }, { projection: { _id: 0 } });
-    }
-
-    const existing = memoryStore.orders.get(orderId);
-    if (!existing) return null;
-    const updated: StoredOrderRecord = {
-      ...existing,
-      status,
-      step2Time,
-      step3Time,
-      step4Time,
-      step3Done,
-      step4Done,
-      updatedAt: now,
-    };
-    memoryStore.orders.set(orderId, updated);
-    return updated;
+    const data = check(
+      await getSupabase()
+        .from('orders')
+        .update({
+          status,
+          step2_time: step2Time,
+          step3_time: step3Time,
+          step4_time: step4Time,
+          step3_done: step3Done,
+          step4_done: step4Done,
+          updated_at: now,
+        })
+        .eq('order_id', orderId)
+        .select('*')
+        .maybeSingle()
+    );
+    return fromRow<StoredOrderRecord>(data);
   },
 
   async createQuote(quote: StoredQuoteRecord): Promise<StoredQuoteRecord> {
-    const db = await getRequiredMongoDb();
-    if (db) {
-      await db.collection<StoredQuoteRecord>('quotes').insertOne({ ...quote });
-      return quote;
-    }
-    memoryStore.quotes.set(quote.quoteId, quote);
+    check(await getSupabase().from('quotes').insert(toRow(quote)));
     return quote;
   },
 
   async createBulkInquiry(inquiry: StoredBulkInquiryRecord): Promise<StoredBulkInquiryRecord> {
-    const db = await getRequiredMongoDb();
-    if (db) {
-      await db.collection<StoredBulkInquiryRecord>('bulkInquiries').insertOne({ ...inquiry });
-      return inquiry;
-    }
-    memoryStore.bulkInquiries.set(inquiry.inquiryId, inquiry);
+    check(await getSupabase().from('bulk_inquiries').insert(toRow(inquiry)));
     return inquiry;
   },
 
   async listInventory(): Promise<InventoryAlertItem[]> {
-    const db = await getRequiredMongoDb();
-    if (db) {
-      return db
-        .collection<InventoryAlertItem>('inventory')
-        .find({}, { projection: { _id: 0 } })
-        .limit(100)
-        .toArray();
-    }
-    return Array.from(memoryStore.inventory.values());
+    const data = check(await getSupabase().from('inventory').select('*').limit(100));
+    return fromRows<InventoryAlertItem>(data);
   },
 
   async updateInventoryPoStatus(
     itemId: string,
     poStatus: InventoryAlertItem['poStatus']
   ): Promise<InventoryAlertItem | null> {
-    const db = await getRequiredMongoDb();
-    if (db) {
-      await db
-        .collection<InventoryAlertItem>('inventory')
-        .updateOne({ itemId }, { $set: { poStatus } });
-      return db
-        .collection<InventoryAlertItem>('inventory')
-        .findOne({ itemId }, { projection: { _id: 0 } });
-    }
-    const existing = memoryStore.inventory.get(itemId);
-    if (!existing) return null;
-    const updated = { ...existing, poStatus };
-    memoryStore.inventory.set(itemId, updated);
-    return updated;
+    const data = check(
+      await getSupabase()
+        .from('inventory')
+        .update({ po_status: poStatus })
+        .eq('item_id', itemId)
+        .select('*')
+        .maybeSingle()
+    );
+    return fromRow<InventoryAlertItem>(data);
   },
 
   async listTeamMembers(): Promise<DirectoryMember[]> {
-    const db = await getRequiredMongoDb();
-    if (db) {
-      return db
-        .collection<DirectoryMember>('teamMembers')
-        .find({}, { projection: { _id: 0 } })
-        .limit(100)
-        .toArray();
-    }
-    return Array.from(memoryStore.teamMembers.values());
+    const data = check(await getSupabase().from('team_members').select('*').limit(100));
+    return fromRows<DirectoryMember>(data);
   },
 
   async createTeamMember(member: DirectoryMember): Promise<DirectoryMember> {
-    const db = await getRequiredMongoDb();
-    if (db) {
-      await db.collection<DirectoryMember>('teamMembers').insertOne({ ...member });
-      return member;
-    }
-    memoryStore.teamMembers.set(member.memberId, member);
+    check(await getSupabase().from('team_members').insert(toRow(member)));
     return member;
   },
 
@@ -477,28 +338,26 @@ export const dbStore = {
     status: 'Active' | 'Suspended'
   ): Promise<DirectoryMember | null> {
     const now = new Date().toISOString();
-    const db = await getRequiredMongoDb();
-    if (db) {
-      const existing = await db.collection<DirectoryMember>('teamMembers').findOne({ memberId });
-      await db.collection<DirectoryMember>('teamMembers').updateOne({ memberId }, { $set: { status } });
-      if (existing?.roleType === 'Staff') {
-        await db.collection<StoredUserRecord>('users').updateOne(
-          { email: existing.email.trim().toLowerCase() },
-          { $set: { status, updatedAt: now } }
-        );
-      }
-      return db
-        .collection<DirectoryMember>('teamMembers')
-        .findOne({ memberId }, { projection: { _id: 0 } });
-    }
-    const existing = memoryStore.teamMembers.get(memberId);
+    const db = getSupabase();
+    const existing = fromRow<DirectoryMember>(
+      check(await db.from('team_members').select('*').eq('member_id', memberId).maybeSingle())
+    );
     if (!existing) return null;
-    const updated = { ...existing, status };
-    memoryStore.teamMembers.set(memberId, updated);
-    return updated;
+
+    const updated = check(
+      await db.from('team_members').update({ status }).eq('member_id', memberId).select('*').maybeSingle()
+    );
+    if (existing.roleType === 'Staff') {
+      check(
+        await db
+          .from('users')
+          .update({ status, updated_at: now })
+          .eq('email', existing.email.trim().toLowerCase())
+      );
+    }
+    return fromRow<DirectoryMember>(updated);
   },
 };
-
 
 export function normalizeShopName(shop: string): ShopName {
   switch (shop) {
