@@ -77,7 +77,6 @@ export async function createApp(): Promise<express.Express> {
 
   // Health & DB status endpoint (never exposes URI or secrets)
   app.get('/api/health', async (_req: Request, res: Response) => {
-    res.set('Cache-Control', 'no-store, max-age=0');
     const status = await checkDbConnection();
     res.status(status.connected ? 200 : 503).json({
       ok: status.connected,

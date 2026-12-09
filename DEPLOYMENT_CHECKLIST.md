@@ -16,8 +16,7 @@ No separate file storage service is needed: uploads go to the private `print-fil
 3. Framework preset: **Vite**.
 4. Build command: `npm run build`.
 5. Output directory: `dist`.
-6. Keep the `api/` folder at the repository root; Vercel detects functions from this folder. The `vercel.json` function glob is `api/**/*.ts` so it matches the catch-all TypeScript handler.
-7. Set the install command to `npm install --legacy-peer-deps`, then add these Environment Variables for Production, Preview, and Development as appropriate:
+6. Set the install command to `npm install --legacy-peer-deps`, then add these Environment Variables for Production, Preview, and Development as appropriate:
 
 | Variable | Value |
 |---|---|
@@ -31,7 +30,7 @@ Generate a session secret locally with:
 openssl rand -base64 48
 ```
 
-8. Deploy.
+7. Deploy.
 
 ## 3. First-run setup
 
