@@ -1,0 +1,634 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrintHub Solutions — Print it, stick it, pack it. All in one place.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="668f05fcfd98c09a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-orange': '#EA580C',
+        'on-accent-orange': '#212121',
+        'accent-orange-container': '#FFF7ED',
+        'on-accent-orange-container': '#9A3412',
+        'accent-yellow': '#FACC15',
+        'on-accent-yellow': '#422006',
+        'accent-yellow-container': '#FEFCE8',
+        'on-accent-yellow-container': '#854D0E',
+        'accent-pink': '#DB2777',
+        'on-accent-pink': '#FFFFFF',
+        'accent-pink-container': '#FDF2F8',
+        'on-accent-pink-container': '#9D174D',
+        'accent-teal': '#0D9488',
+        'on-accent-teal': '#1D1D1D',
+        'accent-teal-container': '#F0FDFA',
+        'on-accent-teal-container': '#115E59',
+        'light-primary': '#002452',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#163A70',
+        'light-on-primary-container': '#87A5E2',
+        'light-secondary': '#545E76',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D7E2FF',
+        'light-on-secondary-container': '#5A647C',
+        'light-tertiary': '#3F1C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5F2E00',
+        'light-on-tertiary-container': '#DD955F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1A1B1F',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#DAD9DF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F8',
+        'light-surface-container': '#EEEDF2',
+        'light-surface-container-high': '#E8E7ED',
+        'light-surface-container-highest': '#E3E2E7',
+        'light-on-surface': '#1A1B1F',
+        'light-surface-variant': '#E0E2ED',
+        'light-on-surface-variant': '#434750',
+        'light-outline': '#747781',
+        'light-outline-variant': '#C4C6D1',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F1F0F5',
+        'light-inverse-primary': '#ACC7FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#ACC7FF',
+        'dark-on-primary': '#042F65',
+        'dark-primary-container': '#163A70',
+        'dark-on-primary-container': '#87A5E2',
+        'dark-secondary': '#BBC6E2',
+        'dark-on-secondary': '#263046',
+        'dark-secondary-container': '#3E4960',
+        'dark-on-secondary-container': '#ADB8D3',
+        'dark-tertiary': '#FFB783',
+        'dark-on-tertiary': '#4F2500',
+        'dark-tertiary-container': '#5F2E00',
+        'dark-on-tertiary-container': '#DD955F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121317',
+        'dark-on-background': '#E3E2E7',
+        'dark-surface': '#121317',
+        'dark-surface-dim': '#121317',
+        'dark-surface-bright': '#38393D',
+        'dark-surface-container-lowest': '#0D0E12',
+        'dark-surface-container-low': '#1A1B1F',
+        'dark-surface-container': '#1E1F23',
+        'dark-surface-container-high': '#292A2E',
+        'dark-surface-container-highest': '#333539',
+        'dark-on-surface': '#E3E2E7',
+        'dark-surface-variant': '#434750',
+        'dark-on-surface-variant': '#C4C6D1',
+        'dark-outline': '#8E909B',
+        'dark-outline-variant': '#434750',
+        'dark-inverse-surface': '#E3E2E7',
+        'dark-inverse-on-surface': '#2F3034',
+        'dark-inverse-primary': '#3F5E96',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Shared Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 md:h-20 gap-gutter-md">
+
+          <!-- Brand Logo -->
+          <a href="#top" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-md">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined" aria-hidden="true">print</span>
+            </span>
+            <span class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-tight">PrintHub</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant leading-none">Solutions</span>
+            </span>
+          </a>
+
+          <!-- Desktop Navigation -->
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+            <div class="relative">
+              <button id="shops-menu-btn" type="button" aria-expanded="false" aria-controls="shops-dropdown" class="inline-flex items-center gap-gutter-xs px-3 py-2 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Shops</span>
+                <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+              </button>
+
+              <!-- Shops Dropdown -->
+              <div id="shops-dropdown" hidden class="absolute left-0 mt-2 w-72 rounded-lg bg-light-surface border border-light-outline-variant shadow-lg p-2 z-40">
+                <a href="#shop-snapprint" class="flex items-center gap-3 p-3 rounded-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span class="w-3 h-3 rounded-full bg-accent-orange shrink-0"></span>
+                  <span class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">SnapPrintPH</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Photo printing</span>
+                  </span>
+                </a>
+                <a href="#shop-schoolmate" class="flex items-center gap-3 p-3 rounded-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span class="w-3 h-3 rounded-full bg-accent-yellow shrink-0"></span>
+                  <span class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">SchoolMate Supplies</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">School supplies store</span>
+                  </span>
+                </a>
+                <a href="#shop-stickers" class="flex items-center gap-3 p-3 rounded-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span class="w-3 h-3 rounded-full bg-accent-pink shrink-0"></span>
+                  <span class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Sticker &amp; Tarpaulin Printing</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Custom decals &amp; banners</span>
+                  </span>
+                </a>
+                <a href="#shop-documents" class="flex items-center gap-3 p-3 rounded-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span class="w-3 h-3 rounded-full bg-accent-teal shrink-0"></span>
+                  <span class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Document Printing</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Modules, thesis &amp; PDFs</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <a href="#how-it-works" class="px-3 py-2 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Track Order</span>
+            </a>
+            <a href="#contact" class="px-3 py-2 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Contact</span>
+            </a>
+          </nav>
+
+          <!-- Header Actions: Cart & Login + Mobile Toggle -->
+          <div class="flex items-center gap-gutter-sm">
+            <!-- COMPONENT: button-icon -->
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open shopping cart with 2 items" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-light-primary" aria-hidden="true">shopping_cart</span>
+              <!-- COMPONENT: badge-numeric -->
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">2</span>
+              </span>
+            </button>
+
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Login</span>
+            </button>
+
+            <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" hidden class="md:hidden border-t border-light-outline-variant py-4 flex flex-col gap-gutter-sm">
+          <a href="#shops" class="px-3 py-2 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-lg">Shops</span>
+          </a>
+          <a href="#how-it-works" class="px-3 py-2 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-lg">Track Order</span>
+          </a>
+          <a href="#contact" class="px-3 py-2 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+          <a href="#login" class="px-3 py-2 rounded-md font-label text-label-lg text-light-primary hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-lg">Login</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="bg-light-surface py-12 md:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl">
+
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-light-primary" style="font-size: 16px;" aria-hidden="true">school</span>
+                  <span data-design-text-token="label-sm">Built for Philippine students &amp; teachers</span>
+                </span>
+              </div>
+
+              <!-- COMPONENT: typography-display -->
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-primary text-balance">Print it, stick it, pack it. All in one place.</h1>
+
+              <!-- COMPONENT: typography-body -->
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">Order photo prints, school supplies, custom stickers, tarpaulins, and bound documents across four specialized shops—with transparent ₱ pricing and fast pickup or delivery.</p>
+
+              <div class="flex flex-wrap items-center gap-gutter-md pt-1">
+                <!-- COMPONENT: button-primary -->
+                <a href="#shops" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Start an order</span>
+                </a>
+
+                <!-- COMPONENT: button-secondary -->
+                <a href="#how-it-works" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Track order</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6">
+              <div class="rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDr0fkFpYdKl1LufQjlZ8DVFUIpCHyMOYj2Wg388J7rTJgDxtr_dTF4XqzgnMwUFt_nZCBTL5BmoKrbWgicrXgZmNZIkvI-K_saMAJGbpMTUV0DcE93bQwx_5EFcUJp9kfcKKuQTlaqwinMZivFSarf-4g8dTujVD8DZW0k61bwQFoWf9yVO43yut7XAuYbxELzCebQSu_6nZYqGDV5bvhUg8QWT_qbEXugCFEUVSGGTy0tPcFTYw" alt="Printed glossy photos, custom stickers, spiral notebook, pens, and study handouts arranged on a clean white desk" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="7cd455322f78f812===../../images/hero_printhub.jpg">
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Four Shops Section -->
+      <section id="shops" class="bg-light-surface-container-low py-14 md:py-20 border-y border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-gutter-xl">
+
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">
+              Four shops, one simple checkout
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Pick the shop you need today. Every storefront shares the same easy ordering flow and cart.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-stretch gap-gutter-lg">
+
+            <!-- Shop 1: SnapPrintPH (Accent Orange) -->
+            <!-- COMPONENT: card-action -->
+            <article id="shop-snapprint" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-xl bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-surface-enter ease-surface-enter">
+              <div>
+                <div class="h-1.5 w-full bg-accent-orange"></div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDaPnTzF8BDsLOAQaeE-Ajt4U-VaJwm5hIFezXyM86T_cjsFAIcJuxcaVEXb2NTr3DKdQ75PB3fh15OtfX4gt-PgjYN73urKtLGUTDDYJK1i9Cucn5dUYaKTZFFd0hUEnBYy7w0Wl5ZEZ7GrZ0LSSu_-pcS1IRGFCYtG2k-tbDk3Z4mqTl1rzaW6ZDu8BBkCLDl-wXYJmFq2GuumKj016UByi2Zff0uxq-pwnX_y1syyxeysZIrDe8" alt="Glossy 4R photo prints, ID pictures, and Polaroid-style prints" class="w-full h-44 object-cover" data-stitch-original-src="052de194db8591be===../../images/shop_snapprint.jpg">
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <!-- COMPONENT: badge-status-orange -->
+                  <span data-component-id="badge-status-orange" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center self-start px-3 py-1 rounded-full bg-accent-orange-container text-on-accent-orange-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Photo Printing</span>
+                  </span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">SnapPrintPH</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                    Crisp 3R/4R prints, rush ID photos, and Polaroid-style keepsakes on glossy or matte paper.
+                  </p>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-light-primary tabular-nums pt-1">
+                    From ₱8.00 / print
+                  </p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg">
+                <a href="#order-snapprint" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Order now</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Shop 2: SchoolMate Supplies (Accent Yellow) -->
+            <!-- COMPONENT: card-action -->
+            <article id="shop-schoolmate" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-xl bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-surface-enter ease-surface-enter">
+              <div>
+                <div class="h-1.5 w-full bg-accent-yellow"></div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAi5YOE3ASbQ6JRe5p1IpIU-jZMHePn1IlEkgOnssSOPOC0kV1cUJ8UoZqLFYzFWAam35dE6AcM-G8YUhBfNMu5ecSleQ-7eylfJuzvS4JhAGmrXcwYEk1At3YfyI1_E-6SJzCKXQzMvSJyobw03OkDhexnQcg8hYZsFgDQyAku8AvYCxHyK6jvJBCMwbXNXV8Vs4kyCjlMuuDENKvNft5PO2AyJnthWmllgGV_9CwoQlaDh-rER-oWnQ" alt="Notebooks, gel pens, highlighters, and student stationery supplies" class="w-full h-44 object-cover" data-stitch-original-src="588d4d3df3383040===../../images/shop_schoolmate.jpg">
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <!-- COMPONENT: badge-status-yellow -->
+                  <span data-component-id="badge-status-yellow" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center self-start px-3 py-1 rounded-full bg-accent-yellow-container text-on-accent-yellow-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">School Supplies</span>
+                  </span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">SchoolMate Supplies</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                    Notebooks, pens, bond paper reams, art kits, and classroom essentials ready to pack.
+                  </p>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-light-primary tabular-nums pt-1">
+                    From ₱15.00 / item
+                  </p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg">
+                <a href="#order-schoolmate" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Order now</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Shop 3: Sticker & Tarpaulin Printing (Accent Pink) -->
+            <!-- COMPONENT: card-action -->
+            <article id="shop-stickers" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-xl bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-surface-enter ease-surface-enter">
+              <div>
+                <div class="h-1.5 w-full bg-accent-pink"></div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6zVSG_C8I5zcdvquqCvL7ycJ6wnFeXeQ-xoPTWexhwCFVHKzjZN40e40t_AsDrtXfqTTLgHvJTmUHumuO-NynidDSeF07iAwyFro2lZ1CeKWO-DhtMWGXBLDrsCusjlKx_xcxv75LNYyTsPi3cppcAGzThutly6H_qisxL9lL98RxW_YOQqXtVRzPiqPLQWhkHCOjVj_iTou9zHX0BZC9c-Q4cXbTM4qbuLYZVFzh2BYCbTsgXw" alt="Custom die-cut vinyl stickers and rolled tarpaulin banner" class="w-full h-44 object-cover" data-stitch-original-src="c70f7e7975c5e152===../../images/shop_stickers.jpg">
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <!-- COMPONENT: badge-status-pink -->
+                  <span data-component-id="badge-status-pink" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center self-start px-3 py-1 rounded-full bg-accent-pink-container text-on-accent-pink-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Stickers &amp; Tarpaulin</span>
+                  </span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sticker &amp; Tarpaulin Printing</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                    Waterproof vinyl stickers, org decals, and vibrant event tarpaulins with eyelets.
+                  </p>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-light-primary tabular-nums pt-1">
+                    From ₱45.00 / sheet
+                  </p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg">
+                <a href="#order-stickers" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Order now</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Shop 4: Document Printing (Accent Teal) -->
+            <!-- COMPONENT: card-action -->
+            <article id="shop-documents" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-xl bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-surface-enter ease-surface-enter">
+              <div>
+                <div class="h-1.5 w-full bg-accent-teal"></div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrN_7mRi2BYCD0tXXs0PJzwua7TXFctlW5DzBgznd2C7fFRCDDvokAv3MJ5HxRkYZmxoHZjcFo8oDomJZVOzIwXIMQpQioS-9A1qQTzVVsHbH_9ZVKIYBOnqnNJtBS_XQWz8Cr1IYPzJlK_Ycglb3X1USRkp-FsicdGaXb58FnxhvQISbhTYIZUl-VsV4IFX218r0PFAFyr7JNxnB89Aou43HBBlT1nKkgs-atLMkVam8KJdum7w4" alt="Printed A4 thesis pages, ring-bound modules, and document folders" class="w-full h-44 object-cover" data-stitch-original-src="c0f8952933bd4d72===../../images/shop_documents.jpg">
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <!-- COMPONENT: badge-status-teal -->
+                  <span data-component-id="badge-status-teal" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center self-start px-3 py-1 rounded-full bg-accent-teal-container text-on-accent-teal-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Document Printing</span>
+                  </span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Document Printing</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                    A4, Short, and Long printing, thesis binding, and class modules in black or full color.
+                  </p>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-light-primary tabular-nums pt-1">
+                    From ₱2.00 / page
+                  </p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg">
+                <a href="#order-documents" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Order now</span>
+                </a>
+              </footer>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works Section -->
+      <section id="how-it-works" class="bg-light-surface py-14 md:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-gutter-xl">
+
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">
+              How it works
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              From uploading your files to receiving your order—four straightforward steps.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-stretch gap-gutter-lg">
+
+            <!-- Step 1: Order -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-light-secondary-container text-light-primary">
+                <span class="material-symbols-outlined" aria-hidden="true">upload_file</span>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Order</h3>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                Pick a shop, upload your files or photos, or add school supplies to your cart.
+              </p>
+            </article>
+
+            <!-- Step 2: Pay -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-light-secondary-container text-light-primary">
+                <span class="material-symbols-outlined" aria-hidden="true">payments</span>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Pay</h3>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                Checkout in Philippine Peso (₱) via GCash, Maya, card, or cash on pickup.
+              </p>
+            </article>
+
+            <!-- Step 3: We prepare -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-light-secondary-container text-light-primary">
+                <span class="material-symbols-outlined" aria-hidden="true">print</span>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">We prepare</h3>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                We print, cut, bind, and pack your items—and notify you as soon as they are ready.
+              </p>
+            </article>
+
+            <!-- Step 4: Pick up or delivery -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-light-secondary-container text-light-primary">
+                <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Pick up or delivery</h3>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                Claim at our counter with your order code or book same-day courier delivery.
+              </p>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer id="contact" class="bg-light-primary text-light-on-primary">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+
+          <div class="md:col-span-5 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface text-light-primary">
+                <span class="material-symbols-outlined" aria-hidden="true">print</span>
+              </span>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-primary">PrintHub Solutions</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary-container max-w-sm text-pretty">
+              Your neighborhood printing and school supplies partner in the Philippines—four specialized shops under one roof.
+            </p>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary">Our Shops</h3>
+            <ul class="flex flex-col gap-2 font-body text-body-sm text-light-secondary-container">
+              <li><a href="#shop-snapprint" class="hover:text-light-on-primary transition-colors">SnapPrintPH</a></li>
+              <li><a href="#shop-schoolmate" class="hover:text-light-on-primary transition-colors">SchoolMate Supplies</a></li>
+              <li><a href="#shop-stickers" class="hover:text-light-on-primary transition-colors">Sticker &amp; Tarpaulin Printing</a></li>
+              <li><a href="#shop-documents" class="hover:text-light-on-primary transition-colors">Document Printing</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary">Contact &amp; Hours</h3>
+            <div class="flex flex-col gap-2 font-body text-body-sm text-light-secondary-container">
+              <p class="flex items-center gap-2">
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">location_on</span>
+                <span data-design-text-token="body-sm">142 Katipunan Ave, Quezon City, Metro Manila</span>
+              </p>
+              <p class="flex items-center gap-2">
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">call</span>
+                <span data-design-text-token="body-sm" class="tabular-nums">+63 2 8555 0194</span>
+              </p>
+              <p class="flex items-center gap-2">
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">mail</span>
+                <span data-design-text-token="body-sm">hello@printhub.ph</span>
+              </p>
+              <p class="flex items-center gap-2 pt-1">
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-sm">Mon–Sat: 7:30 AM – 8:00 PM · Sun: 9:00 AM – 5:00 PM</span>
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="border-t border-light-primary-container mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-body text-body-sm text-light-secondary-container">
+          <p data-design-text-token="body-sm">© 2026 PrintHub Solutions. All prices in Philippine Peso (₱).</p>
+          <p data-design-text-token="body-sm">Fast pickup &amp; Metro Manila delivery</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const shopsBtn = document.getElementById('shops-menu-btn');
+      const shopsDropdown = document.getElementById('shops-dropdown');
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      if (shopsBtn && shopsDropdown) {
+        shopsBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isHidden = shopsDropdown.hasAttribute('hidden');
+          if (isHidden) {
+            shopsDropdown.removeAttribute('hidden');
+            shopsBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            shopsDropdown.setAttribute('hidden', '');
+            shopsBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!shopsDropdown.contains(e.target) && !shopsBtn.contains(e.target)) {
+            shopsDropdown.setAttribute('hidden', '');
+            shopsBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            shopsDropdown.setAttribute('hidden', '');
+            shopsBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', function () {
+          const isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            mobileMenu.removeAttribute('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileMenu.setAttribute('hidden', '');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent-orange: #EA580C;
+  --color-on-accent-orange: #212121;
+  --color-accent-orange-container: #FFF7ED;
+  --color-on-accent-orange-container: #9A3412;
+
+  --color-accent-yellow: #FACC15;
+  --color-on-accent-yellow: #422006;
+  --color-accent-yellow-container: #FEFCE8;
+  --color-on-accent-yellow-container: #854D0E;
+
+  --color-accent-pink: #DB2777;
+  --color-on-accent-pink: #FFFFFF;
+  --color-accent-pink-container: #FDF2F8;
+  --color-on-accent-pink-container: #9D174D;
+
+  --color-accent-teal: #0D9488;
+  --color-on-accent-teal: #1D1D1D;
+  --color-accent-teal-container: #F0FDFA;
+  --color-on-accent-teal-container: #115E59;
+
+  --color-light-primary: #002452;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #163A70;
+  --color-light-on-primary-container: #87A5E2;
+
+  --color-light-secondary: #545E76;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #D7E2FF;
+  --color-light-on-secondary-container: #5A647C;
+
+  --color-light-tertiary: #3F1C00;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #5F2E00;
+  --color-light-on-tertiary-container: #DD955F;
+
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-on-error-container: #93000A;
+  --color-light-on-error-container: #93000A;
+
+  --color-light-background: #FFFFFF;
+  --color-light-on-background: #1A1B1F;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-dim: #DAD9DF;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F4F3F8;
+  --color-light-surface-container: #EEEDF2;
+  --color-light-surface-container-high: #E8E7ED;
+  --color-light-surface-container-highest: #E3E2E7;
+  --color-light-on-surface: #1A1B1F;
+  --color-light-surface-variant: #E0E2ED;
+  --color-light-on-surface-variant: #434750;
+  --color-light-outline: #747781;
+  --color-light-outline-variant: #C4C6D1;
+  --color-light-inverse-surface: #2F3034;
+  --color-light-inverse-on-surface: #F1F0F5;
+  --color-light-inverse-primary: #ACC7FF;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 24px;
+
+  --font-display: "Instrument Sans", sans-serif;
+  --font-headline: "Instrument Sans", sans-serif;
+  --font-title: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+
+  --text-display-lg: 3rem;
+  --text-display-lg--line-height: 3.5rem;
+  --text-display-lg--letter-spacing: -0.75px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 2rem;
+  --text-display-lg-mobile--line-height: 2.375rem;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 2.25rem;
+  --text-headline-lg--line-height: 2.75rem;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 1.75rem;
+  --text-headline-lg-mobile--line-height: 2.125rem;
+  --text-headline-lg-mobile--letter-spacing: -0.25px;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-headline-md: 1.75rem;
+  --text-headline-md--line-height: 2.25rem;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-lg: 1.375rem;
+  --text-title-lg--line-height: 1.75rem;
+  --text-title-lg--font-weight: 700;
+
+  --text-title-md: 1.125rem;
+  --text-title-md--line-height: 1.5rem;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.75rem;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 1rem;
+  --text-body-md--line-height: 1.5rem;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.25rem;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 0.9375rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 0.8125rem;
+  --text-label-md--line-height: 1.125rem;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 600;
+
+  --text-mono-md: 0.875rem;
+  --text-mono-md--line-height: 1.25rem;
+  --text-mono-md--font-weight: 500;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}

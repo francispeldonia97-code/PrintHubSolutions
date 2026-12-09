@@ -1,0 +1,621 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Dashboard — PrintHub Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="668f05fcfd98c09a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-orange': '#EA580C',
+        'on-accent-orange': '#212121',
+        'accent-orange-container': '#FFF7ED',
+        'on-accent-orange-container': '#9A3412',
+        'accent-yellow': '#FACC15',
+        'on-accent-yellow': '#422006',
+        'accent-yellow-container': '#FEFCE8',
+        'on-accent-yellow-container': '#854D0E',
+        'accent-pink': '#DB2777',
+        'on-accent-pink': '#FFFFFF',
+        'accent-pink-container': '#FDF2F8',
+        'on-accent-pink-container': '#9D174D',
+        'accent-teal': '#0D9488',
+        'on-accent-teal': '#1D1D1D',
+        'accent-teal-container': '#F0FDFA',
+        'on-accent-teal-container': '#115E59',
+        'light-primary': '#002452',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#163A70',
+        'light-on-primary-container': '#87A5E2',
+        'light-secondary': '#545E76',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D7E2FF',
+        'light-on-secondary-container': '#5A647C',
+        'light-tertiary': '#3F1C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5F2E00',
+        'light-on-tertiary-container': '#DD955F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1A1B1F',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#DAD9DF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F8',
+        'light-surface-container': '#EEEDF2',
+        'light-surface-container-high': '#E8E7ED',
+        'light-surface-container-highest': '#E3E2E7',
+        'light-on-surface': '#1A1B1F',
+        'light-surface-variant': '#E0E2ED',
+        'light-on-surface-variant': '#434750',
+        'light-outline': '#747781',
+        'light-outline-variant': '#C4C6D1',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F1F0F5',
+        'light-inverse-primary': '#ACC7FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#ACC7FF',
+        'dark-on-primary': '#042F65',
+        'dark-primary-container': '#163A70',
+        'dark-on-primary-container': '#87A5E2',
+        'dark-secondary': '#BBC6E2',
+        'dark-on-secondary': '#263046',
+        'dark-secondary-container': '#3E4960',
+        'dark-on-secondary-container': '#ADB8D3',
+        'dark-tertiary': '#FFB783',
+        'dark-on-tertiary': '#4F2500',
+        'dark-tertiary-container': '#5F2E00',
+        'dark-on-tertiary-container': '#DD955F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121317',
+        'dark-on-background': '#E3E2E7',
+        'dark-surface': '#121317',
+        'dark-surface-dim': '#121317',
+        'dark-surface-bright': '#38393D',
+        'dark-surface-container-lowest': '#0D0E12',
+        'dark-surface-container-low': '#1A1B1F',
+        'dark-surface-container': '#1E1F23',
+        'dark-surface-container-high': '#292A2E',
+        'dark-surface-container-highest': '#333539',
+        'dark-on-surface': '#E3E2E7',
+        'dark-surface-variant': '#434750',
+        'dark-on-surface-variant': '#C4C6D1',
+        'dark-outline': '#8E909B',
+        'dark-outline-variant': '#434750',
+        'dark-inverse-surface': '#E3E2E7',
+        'dark-inverse-on-surface': '#2F3034',
+        'dark-inverse-primary': '#3F5E96',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-light-surface-container-low">
+
+    <!-- Persistent Staff Sidebar (Desktop) -->
+    <aside class="hidden lg:flex flex-col justify-between w-64 shrink-0 bg-light-surface border-r border-light-outline-variant min-h-screen sticky top-0">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="h-20 px-6 flex items-center gap-gutter-sm border-b border-light-outline-variant">
+          <a href="../home/Home.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-md">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined" aria-hidden="true">print</span>
+            </span>
+            <span class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-tight">PrintHub</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant leading-none">Staff Portal</span>
+            </span>
+          </a>
+        </div>
+
+        <!-- Sidebar Navigation -->
+        <nav aria-label="Staff navigation" class="p-4 flex flex-col gap-1">
+          <button type="button" data-staff-nav="Orders" class="staff-nav-item flex items-center justify-between px-3 py-2.5 rounded-md bg-light-secondary-container text-light-primary font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="label-md">Orders</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">12</span>
+          </button>
+
+          <button type="button" data-staff-nav="Payment Verification" class="staff-nav-item flex items-center justify-between px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-md">Payment Verification</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-full bg-accent-orange-container text-on-accent-orange-container font-label text-label-sm tabular-nums">3</span>
+          </button>
+
+          <button type="button" data-staff-nav="Print Queue" class="staff-nav-item flex items-center justify-between px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">print_connect</span>
+              <span data-design-text-token="label-md">Print Queue</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-full bg-accent-teal-container text-on-accent-teal-container font-label text-label-sm tabular-nums">5</span>
+          </button>
+
+          <button type="button" data-staff-nav="Products" class="staff-nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-md">Products</span>
+          </button>
+
+          <button type="button" data-staff-nav="Inventory" class="staff-nav-item flex items-center justify-between px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">warehouse</span>
+              <span data-design-text-token="label-md">Inventory</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm tabular-nums">3</span>
+          </button>
+
+          <button type="button" data-staff-nav="Purchase Orders" class="staff-nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">local_shipping</span>
+            <span data-design-text-token="label-md">Purchase Orders</span>
+          </button>
+
+          <button type="button" data-staff-nav="Inquiries" class="staff-nav-item flex items-center justify-between px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">support_agent</span>
+              <span data-design-text-token="label-md">Inquiries</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums">4</span>
+          </button>
+
+          <button type="button" data-staff-nav="Reports" class="staff-nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-md">Reports</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Staff User Footer -->
+      <div class="p-4 border-t border-light-outline-variant flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md shrink-0">MR</span>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Marco Reyes</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant truncate">Shift Lead · Katipunan</span>
+          </div>
+        </div>
+        <a href="../home/Home.html" class="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-light-surface-container-low text-light-primary font-label text-label-sm hover:bg-light-surface-container transition-colors">
+          <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">storefront</span>
+          <span data-design-text-token="label-sm">Back to Storefront</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Operations Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="mobile-sidebar-btn" type="button" aria-expanded="false" aria-controls="mobile-sidebar-drawer" aria-label="Toggle staff menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-primary">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <h1 id="staff-page-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface truncate">
+              Orders &amp; Operations
+            </h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hidden sm:block">
+              Katipunan Ave Branch · Tuesday, Dec 8, 2026
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="../document-printing/DocumentPrinting.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-4 sm:px-gutter-lg py-2.5 sm:py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Walk-in order</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Mobile Staff Navigation Drawer -->
+      <div id="mobile-sidebar-drawer" hidden class="lg:hidden bg-light-surface border-b border-light-outline-variant px-4 py-3 flex flex-wrap gap-2">
+        <button type="button" data-staff-nav="Orders" class="px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Orders (12)</button>
+        <button type="button" data-staff-nav="Payment Verification" class="px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Payment Verification (3)</button>
+        <button type="button" data-staff-nav="Print Queue" class="px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Print Queue (5)</button>
+        <button type="button" data-staff-nav="Products" class="px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Products</button>
+        <button type="button" data-staff-nav="Inventory" class="px-3 py-1.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">Inventory (3 Low)</button>
+        <button type="button" data-staff-nav="Purchase Orders" class="px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Purchase Orders</button>
+        <button type="button" data-staff-nav="Inquiries" class="px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Inquiries (4)</button>
+        <button type="button" data-staff-nav="Reports" class="px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Reports</button>
+      </div>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto">
+
+        <!-- KPI Summary Row -->
+        <section aria-label="Shift overview metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+          <div class="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Pending Orders</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">12</span>
+            </div>
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-secondary-container text-light-primary shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">pending_actions</span>
+            </span>
+          </div>
+
+          <div class="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Payment Verification</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-accent-orange-container tabular-nums">3</span>
+            </div>
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-accent-orange-container text-on-accent-orange-container shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">payments</span>
+            </span>
+          </div>
+
+          <div class="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Active Print Queue</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-accent-teal-container tabular-nums">5</span>
+            </div>
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-accent-teal-container text-on-accent-teal-container shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">print</span>
+            </span>
+          </div>
+
+          <div class="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Low-Stock Alerts</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-error tabular-nums">3</span>
+            </div>
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-error-container text-light-on-error-container shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">warning</span>
+            </span>
+          </div>
+        </section>
+
+        <!-- Low-Stock Alerts Section -->
+        <section aria-labelledby="low-stock-heading" class="bg-light-surface rounded-xl border border-light-outline-variant p-5 sm:p-6 flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-error-container text-light-on-error-container">
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">inventory</span>
+              </span>
+              <div>
+                <h2 id="low-stock-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Low-Stock Alerts</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Items below minimum branch reorder threshold</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">3 items need restock</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-teal-container text-on-accent-teal-container font-label text-label-sm">Document Printing</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-error tabular-nums">4 reams left</span>
+                </div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface pt-1">A4 Bond Paper 80gsm (Sub 24)</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Min. threshold: 15 reams</p>
+              </div>
+              <button type="button" class="po-btn w-full py-2 px-3 rounded-full bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-secondary-container transition-colors">
+                Create Purchase Order
+              </button>
+            </div>
+
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-orange-container text-on-accent-orange-container font-label text-label-sm">SnapPrintPH</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-error tabular-nums">1 pack left</span>
+                </div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface pt-1">Glossy Photo Paper 4R (260gsm)</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Min. threshold: 8 packs</p>
+              </div>
+              <button type="button" class="po-btn w-full py-2 px-3 rounded-full bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-secondary-container transition-colors">
+                Create Purchase Order
+              </button>
+            </div>
+
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-yellow-container text-on-accent-yellow-container font-label text-label-sm">Binding &amp; Supplies</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-error tabular-nums">18 pcs left</span>
+                </div>
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface pt-1">Spiral Binding Coils (16mm Black)</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Min. threshold: 50 pcs</p>
+              </div>
+              <button type="button" class="po-btn w-full py-2 px-3 rounded-full bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-secondary-container transition-colors">
+                Create Purchase Order
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pending Orders Table -->
+        <section aria-labelledby="pending-orders-heading" class="bg-light-surface rounded-xl border border-light-outline-variant overflow-hidden flex flex-col">
+          <div class="p-5 sm:p-6 border-b border-light-outline-variant flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <h2 id="pending-orders-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Pending Orders</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Verify payments and move jobs into the print or packing queue</p>
+            </div>
+
+            <!-- Shop Filter Pills & Search -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-shop-filter="all" class="shop-filter-btn px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors">All</button>
+              <button type="button" data-shop-filter="Document Printing" class="shop-filter-btn px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors">Document Printing</button>
+              <button type="button" data-shop-filter="SnapPrintPH" class="shop-filter-btn px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors">SnapPrintPH</button>
+              <button type="button" data-shop-filter="SchoolMate" class="shop-filter-btn px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors">SchoolMate</button>
+              <button type="button" data-shop-filter="Sticker &amp; Tarpaulin" class="shop-filter-btn px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors">Stickers &amp; Tarp</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th class="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">Order ID</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">Customer</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">Shop</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">Job / Items</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">Payment</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">Total</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">Status</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="pending-orders-tbody" class="divide-y divide-light-outline-variant font-body text-body-sm">
+                <tr data-shop="Document Printing" class="order-row hover:bg-light-surface-container-low transition-colors">
+                  <td class="px-5 py-4 font-mono text-mono-md text-light-on-surface whitespace-nowrap">PH-2026-8419</td>
+                  <td class="px-5 py-4 text-light-on-surface font-label text-label-md">Maria Santos</td>
+                  <td class="px-5 py-4">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-teal-container text-on-accent-teal-container font-label text-label-sm whitespace-nowrap">Document Printing</span>
+                  </td>
+                  <td class="px-5 py-4 text-light-on-surface">24p Lab Manual · Spiral Bound</td>
+                  <td class="px-5 py-4 text-light-on-surface-variant">GCash · Ref 892410394</td>
+                  <td class="px-5 py-4 font-label text-label-md text-light-on-surface tabular-nums">₱374.00</td>
+                  <td class="px-5 py-4">
+                    <span class="status-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-primary font-label text-label-sm whitespace-nowrap">Printing</span>
+                  </td>
+                  <td class="px-5 py-4 text-right">
+                    <button type="button" class="row-action-btn px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors whitespace-nowrap">Mark Ready</button>
+                  </td>
+                </tr>
+
+                <tr data-shop="Sticker &amp; Tarpaulin" class="order-row hover:bg-light-surface-container-low transition-colors">
+                  <td class="px-5 py-4 font-mono text-mono-md text-light-on-surface whitespace-nowrap">PH-2026-8420</td>
+                  <td class="px-5 py-4 text-light-on-surface font-label text-label-md">Carlo Mendoza</td>
+                  <td class="px-5 py-4">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-pink-container text-on-accent-pink-container font-label text-label-sm whitespace-nowrap">Sticker &amp; Tarpaulin</span>
+                  </td>
+                  <td class="px-5 py-4 text-light-on-surface">3×5 ft Intramurals Tarpaulin</td>
+                  <td class="px-5 py-4 text-light-on-surface-variant">Maya · Ref 510293844</td>
+                  <td class="px-5 py-4 font-label text-label-md text-light-on-surface tabular-nums">₱450.00</td>
+                  <td class="px-5 py-4">
+                    <span class="status-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-orange-container text-on-accent-orange-container font-label text-label-sm whitespace-nowrap">Verify Payment</span>
+                  </td>
+                  <td class="px-5 py-4 text-right">
+                    <button type="button" class="row-action-btn px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-secondary-container transition-colors whitespace-nowrap">Verify Ref</button>
+                  </td>
+                </tr>
+
+                <tr data-shop="SchoolMate" class="order-row hover:bg-light-surface-container-low transition-colors">
+                  <td class="px-5 py-4 font-mono text-mono-md text-light-on-surface whitespace-nowrap">PH-2026-8421</td>
+                  <td class="px-5 py-4 text-light-on-surface font-label text-label-md">Elena Ramos</td>
+                  <td class="px-5 py-4">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-yellow-container text-on-accent-yellow-container font-label text-label-sm whitespace-nowrap">SchoolMate</span>
+                  </td>
+                  <td class="px-5 py-4 text-light-on-surface">Grade 4 Bundle (15 sets, bulk)</td>
+                  <td class="px-5 py-4 text-light-on-surface-variant">BPI · Ref 994012831</td>
+                  <td class="px-5 py-4 font-label text-label-md text-light-on-surface tabular-nums">₱4,125.00</td>
+                  <td class="px-5 py-4">
+                    <span class="status-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-orange-container text-on-accent-orange-container font-label text-label-sm whitespace-nowrap">Verify Payment</span>
+                  </td>
+                  <td class="px-5 py-4 text-right">
+                    <button type="button" class="row-action-btn px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-secondary-container transition-colors whitespace-nowrap">Verify Ref</button>
+                  </td>
+                </tr>
+
+                <tr data-shop="SnapPrintPH" class="order-row hover:bg-light-surface-container-low transition-colors">
+                  <td class="px-5 py-4 font-mono text-mono-md text-light-on-surface whitespace-nowrap">PH-2026-8422</td>
+                  <td class="px-5 py-4 text-light-on-surface font-label text-label-md">Juan Dela Cruz</td>
+                  <td class="px-5 py-4">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-orange-container text-on-accent-orange-container font-label text-label-sm whitespace-nowrap">SnapPrintPH</span>
+                  </td>
+                  <td class="px-5 py-4 text-light-on-surface">4R Satin Silk (25 pcs)</td>
+                  <td class="px-5 py-4 text-light-on-surface-variant">GCash · Ref 330192841</td>
+                  <td class="px-5 py-4 font-label text-label-md text-light-on-surface tabular-nums">₱325.00</td>
+                  <td class="px-5 py-4">
+                    <span class="status-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-primary font-label text-label-sm whitespace-nowrap">Queued</span>
+                  </td>
+                  <td class="px-5 py-4 text-right">
+                    <button type="button" class="row-action-btn px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors whitespace-nowrap">Start Print</button>
+                  </td>
+                </tr>
+
+                <tr data-shop="Document Printing" class="order-row hover:bg-light-surface-container-low transition-colors">
+                  <td class="px-5 py-4 font-mono text-mono-md text-light-on-surface whitespace-nowrap">PH-2026-8423</td>
+                  <td class="px-5 py-4 text-light-on-surface font-label text-label-md">Ana Villanueva</td>
+                  <td class="px-5 py-4">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-teal-container text-on-accent-teal-container font-label text-label-sm whitespace-nowrap">Document Printing</span>
+                  </td>
+                  <td class="px-5 py-4 text-light-on-surface">Long Reviewer (40p B&amp;W, 3 copies)</td>
+                  <td class="px-5 py-4 text-light-on-surface-variant">Cash on Pickup</td>
+                  <td class="px-5 py-4 font-label text-label-md text-light-on-surface tabular-nums">₱240.00</td>
+                  <td class="px-5 py-4">
+                    <span class="status-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-primary font-label text-label-sm whitespace-nowrap">Queued</span>
+                  </td>
+                  <td class="px-5 py-4 text-right">
+                    <button type="button" class="row-action-btn px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors whitespace-nowrap">Start Print</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const mobileBtn = document.getElementById('mobile-sidebar-btn');
+      const mobileDrawer = document.getElementById('mobile-sidebar-drawer');
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', function () {
+          const isHidden = mobileDrawer.hasAttribute('hidden');
+          if (isHidden) {
+            mobileDrawer.removeAttribute('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileDrawer.setAttribute('hidden', '');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      const pageTitle = document.getElementById('staff-page-title');
+      const navItems = document.querySelectorAll('.staff-nav-item');
+      navItems.forEach(function (item) {
+        item.addEventListener('click', function () {
+          const label = item.getAttribute('data-staff-nav');
+          if (pageTitle && label) {
+            pageTitle.textContent = 'Staff Operations — ' + label;
+          }
+          navItems.forEach(function (n) {
+            n.classList.remove('bg-light-secondary-container', 'text-light-primary');
+            n.classList.add('text-light-on-surface-variant');
+          });
+          item.classList.add('bg-light-secondary-container', 'text-light-primary');
+          item.classList.remove('text-light-on-surface-variant');
+        });
+      });
+
+      const filterBtns = document.querySelectorAll('.shop-filter-btn');
+      const rows = document.querySelectorAll('.order-row');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-shop-filter');
+          filterBtns.forEach(function (b) {
+            b.className = 'shop-filter-btn px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors';
+          });
+          btn.className = 'shop-filter-btn px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors';
+          rows.forEach(function (row) {
+            if (filter === 'all' || row.getAttribute('data-shop') === filter) {
+              row.style.display = '';
+            } else {
+              row.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.row-action-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const row = btn.closest('tr');
+          const badge = row.querySelector('.status-badge');
+          if (btn.textContent.trim() === 'Verify Ref') {
+            badge.textContent = 'Queued';
+            badge.className = 'status-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-primary font-label text-label-sm whitespace-nowrap';
+            btn.textContent = 'Start Print';
+            btn.className = 'row-action-btn px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors whitespace-nowrap';
+          } else if (btn.textContent.trim() === 'Start Print') {
+            badge.textContent = 'Printing';
+            btn.textContent = 'Mark Ready';
+          } else {
+            badge.textContent = 'Ready';
+            badge.className = 'status-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-teal-container text-on-accent-teal-container font-label text-label-sm whitespace-nowrap';
+            btn.textContent = 'Done';
+            btn.disabled = true;
+            btn.className = 'row-action-btn px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm cursor-default whitespace-nowrap';
+          }
+        });
+      });
+
+      document.querySelectorAll('.po-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.textContent = 'PO Drafted';
+          btn.disabled = true;
+          btn.className = 'po-btn w-full py-2 px-3 rounded-full bg-accent-teal-container text-on-accent-teal-container font-label text-label-sm cursor-default';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

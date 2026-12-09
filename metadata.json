@@ -1,0 +1,6 @@
+{
+  "name": "PrintHub Solutions",
+  "description": "Print it, stick it, pack it. All in one place — photo printing, school supplies, stickers & tarpaulins, and document printing in the Philippines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

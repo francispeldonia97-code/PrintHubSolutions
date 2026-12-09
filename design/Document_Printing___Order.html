@@ -1,0 +1,750 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document Printing — PrintHub Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="668f05fcfd98c09a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-orange': '#EA580C',
+        'on-accent-orange': '#212121',
+        'accent-orange-container': '#FFF7ED',
+        'on-accent-orange-container': '#9A3412',
+        'accent-yellow': '#FACC15',
+        'on-accent-yellow': '#422006',
+        'accent-yellow-container': '#FEFCE8',
+        'on-accent-yellow-container': '#854D0E',
+        'accent-pink': '#DB2777',
+        'on-accent-pink': '#FFFFFF',
+        'accent-pink-container': '#FDF2F8',
+        'on-accent-pink-container': '#9D174D',
+        'accent-teal': '#0D9488',
+        'on-accent-teal': '#1D1D1D',
+        'accent-teal-container': '#F0FDFA',
+        'on-accent-teal-container': '#115E59',
+        'light-primary': '#002452',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#163A70',
+        'light-on-primary-container': '#87A5E2',
+        'light-secondary': '#545E76',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D7E2FF',
+        'light-on-secondary-container': '#5A647C',
+        'light-tertiary': '#3F1C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5F2E00',
+        'light-on-tertiary-container': '#DD955F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1A1B1F',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#DAD9DF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F8',
+        'light-surface-container': '#EEEDF2',
+        'light-surface-container-high': '#E8E7ED',
+        'light-surface-container-highest': '#E3E2E7',
+        'light-on-surface': '#1A1B1F',
+        'light-surface-variant': '#E0E2ED',
+        'light-on-surface-variant': '#434750',
+        'light-outline': '#747781',
+        'light-outline-variant': '#C4C6D1',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F1F0F5',
+        'light-inverse-primary': '#ACC7FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#ACC7FF',
+        'dark-on-primary': '#042F65',
+        'dark-primary-container': '#163A70',
+        'dark-on-primary-container': '#87A5E2',
+        'dark-secondary': '#BBC6E2',
+        'dark-on-secondary': '#263046',
+        'dark-secondary-container': '#3E4960',
+        'dark-on-secondary-container': '#ADB8D3',
+        'dark-tertiary': '#FFB783',
+        'dark-on-tertiary': '#4F2500',
+        'dark-tertiary-container': '#5F2E00',
+        'dark-on-tertiary-container': '#DD955F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121317',
+        'dark-on-background': '#E3E2E7',
+        'dark-surface': '#121317',
+        'dark-surface-dim': '#121317',
+        'dark-surface-bright': '#38393D',
+        'dark-surface-container-lowest': '#0D0E12',
+        'dark-surface-container-low': '#1A1B1F',
+        'dark-surface-container': '#1E1F23',
+        'dark-surface-container-high': '#292A2E',
+        'dark-surface-container-highest': '#333539',
+        'dark-on-surface': '#E3E2E7',
+        'dark-surface-variant': '#434750',
+        'dark-on-surface-variant': '#C4C6D1',
+        'dark-outline': '#8E909B',
+        'dark-outline-variant': '#434750',
+        'dark-inverse-surface': '#E3E2E7',
+        'dark-inverse-on-surface': '#2F3034',
+        'dark-inverse-primary': '#3F5E96',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Shared Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 md:h-20 gap-gutter-md">
+
+          <!-- Brand Logo -->
+          <a href="../home/Home.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-md">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined" aria-hidden="true">print</span>
+            </span>
+            <span class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-tight">PrintHub</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant leading-none">Solutions</span>
+            </span>
+          </a>
+
+          <!-- Desktop Navigation -->
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+            <div class="relative">
+              <button id="shops-menu-btn" type="button" aria-expanded="false" aria-controls="shops-dropdown" class="inline-flex items-center gap-gutter-xs px-3 py-2 rounded-md font-label text-label-lg text-light-primary bg-light-surface-container-low hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Shops</span>
+                <span class="material-symbols-outlined text-light-primary" aria-hidden="true">expand_more</span>
+              </button>
+
+              <!-- Shops Dropdown -->
+              <div id="shops-dropdown" hidden class="absolute left-0 mt-2 w-72 rounded-lg bg-light-surface border border-light-outline-variant shadow-lg p-2 z-40">
+                <a href="../home/Home.html#shop-snapprint" class="flex items-center gap-3 p-3 rounded-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span class="w-3 h-3 rounded-full bg-accent-orange shrink-0"></span>
+                  <span class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">SnapPrintPH</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Photo printing</span>
+                  </span>
+                </a>
+                <a href="../home/Home.html#shop-schoolmate" class="flex items-center gap-3 p-3 rounded-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span class="w-3 h-3 rounded-full bg-accent-yellow shrink-0"></span>
+                  <span class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">SchoolMate Supplies</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">School supplies store</span>
+                  </span>
+                </a>
+                <a href="../home/Home.html#shop-stickers" class="flex items-center gap-3 p-3 rounded-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span class="w-3 h-3 rounded-full bg-accent-pink shrink-0"></span>
+                  <span class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Sticker &amp; Tarpaulin Printing</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Custom decals &amp; banners</span>
+                  </span>
+                </a>
+                <a href="#top" class="flex items-center gap-3 p-3 rounded-md bg-accent-teal-container transition-colors duration-state-change">
+                  <span class="w-3 h-3 rounded-full bg-accent-teal shrink-0"></span>
+                  <span class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-accent-teal-container">Document Printing</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-accent-teal-container">Modules, thesis &amp; PDFs</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <a href="../home/Home.html#how-it-works" class="px-3 py-2 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Track Order</span>
+            </a>
+            <a href="#contact" class="px-3 py-2 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Contact</span>
+            </a>
+          </nav>
+
+          <!-- Header Actions: Cart & Login + Mobile Toggle -->
+          <div class="flex items-center gap-gutter-sm">
+            <!-- COMPONENT: button-icon -->
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open shopping cart with 2 items" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-light-primary" aria-hidden="true">shopping_cart</span>
+              <!-- COMPONENT: badge-numeric -->
+              <span id="cart-badge-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">2</span>
+              </span>
+            </button>
+
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Login</span>
+            </button>
+
+            <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" hidden class="md:hidden border-t border-light-outline-variant py-4 flex flex-col gap-gutter-sm">
+          <a href="../home/Home.html#shops" class="px-3 py-2 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-lg">Shops</span>
+          </a>
+          <a href="../home/Home.html#how-it-works" class="px-3 py-2 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-lg">Track Order</span>
+          </a>
+          <a href="#contact" class="px-3 py-2 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+          <a href="#login" class="px-3 py-2 rounded-md font-label text-label-lg text-light-primary hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-lg">Login</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 bg-light-surface-container-low">
+
+      <!-- Shop Banner (Teal Accent) -->
+      <section class="bg-light-surface border-b border-light-outline-variant">
+        <div class="h-2 w-full bg-accent-teal"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <a href="../home/Home.html" class="inline-flex items-center gap-1 font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors">
+                  <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_back</span>
+                  <span data-design-text-token="label-md">All shops</span>
+                </a>
+                <span class="text-light-outline-variant" aria-hidden="true">/</span>
+                <!-- COMPONENT: badge-status-teal -->
+                <span data-component-id="badge-status-teal" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-accent-teal-container text-on-accent-teal-container font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Document Printing</span>
+                </span>
+              </div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">
+                Document Printing Order
+              </h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
+                Upload your PDF or Word files for fast, crisp A4, Short, or Long printing—with optional spiral binding and lamination.
+              </p>
+            </div>
+
+            <div class="inline-flex items-center gap-3 px-4 py-3 rounded-lg bg-accent-teal-container text-on-accent-teal-container self-start md:self-center">
+              <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Same-day pickup</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Ready in 30–60 mins for orders before 5:00 PM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Order Form + Live Price Estimate Panel -->
+      <section class="py-8 md:py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <form id="doc-order-form" class="grid grid-cols-1 lg:grid-cols-12 items-start gap-gutter-xl">
+
+            <!-- Left Column: Print Configuration -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+              <!-- 1. File Upload Card -->
+              <section class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-accent-teal-container text-on-accent-teal-container">
+                      <span class="material-symbols-outlined" aria-hidden="true">upload_file</span>
+                    </span>
+                    <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">1. Upload your document</h2>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">PDF, DOCX up to 50 MB</span>
+                </div>
+
+                <label for="doc-file-input" class="flex flex-col items-center justify-center gap-gutter-sm rounded-lg border-2 border-dashed border-light-outline-variant bg-light-surface-container-low px-gutter-lg py-8 text-center cursor-pointer hover:border-accent-teal hover:bg-accent-teal-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-on-accent-teal-container" style="font-size: 36px;" aria-hidden="true">cloud_upload</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Drop your file here or browse</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">We keep your page order and margins intact.</span>
+                  <input id="doc-file-input" type="file" accept=".pdf,.doc,.docx" class="sr-only">
+                </label>
+
+                <!-- Uploaded File Preview Row -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-accent-teal-container text-on-accent-teal-container shrink-0">
+                      <span class="material-symbols-outlined" aria-hidden="true">description</span>
+                    </span>
+                    <div class="flex flex-col">
+                      <span id="uploaded-file-name" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">BIO101_Lab_Manual_2026.pdf</span>
+                      <span id="uploaded-file-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">3.4 MB · Detected 24 pages</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-gutter-sm">
+                    <label for="page-count-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Pages:</label>
+                    <input id="page-count-input" type="number" min="1" max="1000" value="24" class="w-20 rounded-md border border-light-outline-variant bg-light-surface px-3 py-1.5 font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary">
+                  </div>
+                </div>
+              </section>
+
+              <!-- 2. Paper Size & Print Color -->
+              <section class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-accent-teal-container text-on-accent-teal-container">
+                    <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+                  </span>
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">2. Print specifications</h2>
+                </div>
+
+                <!-- Paper Size -->
+                <div class="flex flex-col gap-gutter-sm">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Paper size</span>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md" role="radiogroup" aria-label="Paper size">
+                    <label class="cursor-pointer">
+                      <input type="radio" name="paper_size" value="short" data-surcharge="0" class="peer sr-only">
+                      <span class="flex flex-col gap-1 p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface peer-checked:border-accent-teal peer-checked:bg-accent-teal-container transition-colors duration-state-change">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Short (Letter)</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">8.5&#34; × 11&#34; · +₱0.00</span>
+                      </span>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="paper_size" value="a4" data-surcharge="0" checked class="peer sr-only">
+                      <span class="flex flex-col gap-1 p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface peer-checked:border-accent-teal peer-checked:bg-accent-teal-container transition-colors duration-state-change">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">A4 Standard</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">8.27&#34; × 11.69&#34; · +₱0.00</span>
+                      </span>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="paper_size" value="long" data-surcharge="0.5" class="peer sr-only">
+                      <span class="flex flex-col gap-1 p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface peer-checked:border-accent-teal peer-checked:bg-accent-teal-container transition-colors duration-state-change">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Long (Legal)</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">8.5&#34; × 13&#34; · +₱0.50/pg</span>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Color vs Black & White -->
+                <div class="flex flex-col gap-gutter-sm">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Color mode</span>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md" role="radiogroup" aria-label="Color mode">
+                    <label class="cursor-pointer">
+                      <input type="radio" name="color_mode" value="bw" data-rate="2" checked class="peer sr-only">
+                      <span class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface peer-checked:border-accent-teal peer-checked:bg-accent-teal-container transition-colors duration-state-change">
+                        <span class="flex flex-col">
+                          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Black &amp; White</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Crisp text &amp; handouts</span>
+                        </span>
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary tabular-nums">₱2.00 / pg</span>
+                      </span>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="color_mode" value="color" data-rate="6" class="peer sr-only">
+                      <span class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface peer-checked:border-accent-teal peer-checked:bg-accent-teal-container transition-colors duration-state-change">
+                        <span class="flex flex-col">
+                          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Full Color</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Charts, photos &amp; covers</span>
+                        </span>
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary tabular-nums">₱6.00 / pg</span>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Number of Copies -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-2 border-t border-light-outline-variant">
+                  <div class="flex flex-col">
+                    <label for="copies-input" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Number of copies</label>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">How many complete sets do you need?</span>
+                  </div>
+                  <div class="inline-flex items-center gap-gutter-sm self-start sm:self-center">
+                    <button id="copies-dec" type="button" aria-label="Decrease number of copies" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface text-light-primary hover:bg-light-surface-container-low transition-colors">
+                      <span class="material-symbols-outlined" aria-hidden="true">remove</span>
+                    </button>
+                    <input id="copies-input" type="number" min="1" max="500" value="3" class="w-20 text-center rounded-md border border-light-outline-variant bg-light-surface py-2 font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-light-primary">
+                    <button id="copies-inc" type="button" aria-label="Increase number of copies" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface text-light-primary hover:bg-light-surface-container-low transition-colors">
+                      <span class="material-symbols-outlined" aria-hidden="true">add</span>
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 3. Finishing Options -->
+              <section class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-accent-teal-container text-on-accent-teal-container">
+                    <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+                  </span>
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">3. Finishing options</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <label class="cursor-pointer">
+                    <input id="finish-spiral" type="checkbox" data-price="45" checked class="peer sr-only">
+                    <span class="flex items-start justify-between gap-gutter-sm p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface peer-checked:border-accent-teal peer-checked:bg-accent-teal-container transition-colors duration-state-change">
+                      <span class="flex flex-col gap-1">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Spiral binding</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Clear acetate front &amp; black back cover</span>
+                      </span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary tabular-nums shrink-0">+₱45.00 / copy</span>
+                    </span>
+                  </label>
+
+                  <label class="cursor-pointer">
+                    <input id="finish-lamination" type="checkbox" data-price="25" class="peer sr-only">
+                    <span class="flex items-start justify-between gap-gutter-sm p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface peer-checked:border-accent-teal peer-checked:bg-accent-teal-container transition-colors duration-state-change">
+                      <span class="flex flex-col gap-1">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Lamination</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Glossy 250mic protective cover sheet</span>
+                      </span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary tabular-nums shrink-0">+₱25.00 / copy</span>
+                    </span>
+                  </label>
+                </div>
+              </section>
+
+            </div>
+
+            <!-- Right Column: Live Price Estimate Panel -->
+            <aside class="lg:col-span-5 lg:sticky lg:top-24">
+              <div class="rounded-xl bg-light-surface border border-light-outline-variant overflow-hidden">
+                <div class="h-1.5 w-full bg-accent-teal"></div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-md">
+
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">Live price estimate</h2>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-accent-teal-container text-on-accent-teal-container">
+                      Instant quote
+                    </span>
+                  </div>
+
+                  <div class="flex flex-col gap-gutter-sm py-gutter-md border-y border-light-outline-variant">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span id="summary-pages-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">24 pages × 3 copies (72 total)</span>
+                      <span id="summary-print-cost" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">₱144.00</span>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span id="summary-paper-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Paper size: A4 Standard · B&amp;W</span>
+                      <span id="summary-paper-cost" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">₱0.00</span>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span id="summary-finishing-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Spiral binding (3 copies)</span>
+                      <span id="summary-finishing-cost" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">₱135.00</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Estimated total</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Includes VAT · Pay at checkout</span>
+                    </div>
+                    <span id="summary-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">₱279.00</span>
+                  </div>
+
+                  <!-- COMPONENT: button-primary -->
+                  <button id="add-to-cart-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-lg">Add to cart</span>
+                  </button>
+
+                  <div id="cart-feedback" hidden role="status" class="flex items-center gap-2 p-3 rounded-lg bg-accent-teal-container text-on-accent-teal-container">
+                    <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">Added to your PrintHub cart.</span>
+                  </div>
+
+                </div>
+              </div>
+            </aside>
+
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer id="contact" class="bg-light-primary text-light-on-primary">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+
+          <div class="md:col-span-5 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface text-light-primary">
+                <span class="material-symbols-outlined" aria-hidden="true">print</span>
+              </span>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-primary">PrintHub Solutions</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary-container max-w-sm text-pretty">
+              Your neighborhood printing and school supplies partner in the Philippines—four specialized shops under one roof.
+            </p>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary">Our Shops</h3>
+            <ul class="flex flex-col gap-2 font-body text-body-sm text-light-secondary-container">
+              <li><a href="../home/Home.html#shop-snapprint" class="hover:text-light-on-primary transition-colors">SnapPrintPH</a></li>
+              <li><a href="../home/Home.html#shop-schoolmate" class="hover:text-light-on-primary transition-colors">SchoolMate Supplies</a></li>
+              <li><a href="../home/Home.html#shop-stickers" class="hover:text-light-on-primary transition-colors">Sticker &amp; Tarpaulin Printing</a></li>
+              <li><a href="#top" class="hover:text-light-on-primary transition-colors">Document Printing</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary">Contact &amp; Hours</h3>
+            <div class="flex flex-col gap-2 font-body text-body-sm text-light-secondary-container">
+              <p class="flex items-center gap-2">
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">location_on</span>
+                <span data-design-text-token="body-sm">142 Katipunan Ave, Quezon City, Metro Manila</span>
+              </p>
+              <p class="flex items-center gap-2">
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">call</span>
+                <span data-design-text-token="body-sm" class="tabular-nums">+63 2 8555 0194</span>
+              </p>
+              <p class="flex items-center gap-2">
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">mail</span>
+                <span data-design-text-token="body-sm">hello@printhub.ph</span>
+              </p>
+              <p class="flex items-center gap-2 pt-1">
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-sm">Mon–Sat: 7:30 AM – 8:00 PM · Sun: 9:00 AM – 5:00 PM</span>
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="border-t border-light-primary-container mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-body text-body-sm text-light-secondary-container">
+          <p data-design-text-token="body-sm">© 2026 PrintHub Solutions. All prices in Philippine Peso (₱).</p>
+          <p data-design-text-token="body-sm">Fast pickup &amp; Metro Manila delivery</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const shopsBtn = document.getElementById('shops-menu-btn');
+      const shopsDropdown = document.getElementById('shops-dropdown');
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      if (shopsBtn && shopsDropdown) {
+        shopsBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isHidden = shopsDropdown.hasAttribute('hidden');
+          if (isHidden) {
+            shopsDropdown.removeAttribute('hidden');
+            shopsBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            shopsDropdown.setAttribute('hidden', '');
+            shopsBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!shopsDropdown.contains(e.target) && !shopsBtn.contains(e.target)) {
+            shopsDropdown.setAttribute('hidden', '');
+            shopsBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            shopsDropdown.setAttribute('hidden', '');
+            shopsBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', function () {
+          const isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            mobileMenu.removeAttribute('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileMenu.setAttribute('hidden', '');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      const fileInput = document.getElementById('doc-file-input');
+      const fileNameEl = document.getElementById('uploaded-file-name');
+      const fileMetaEl = document.getElementById('uploaded-file-meta');
+      const pageCountInput = document.getElementById('page-count-input');
+      const copiesInput = document.getElementById('copies-input');
+      const copiesDec = document.getElementById('copies-dec');
+      const copiesInc = document.getElementById('copies-inc');
+      const finishSpiral = document.getElementById('finish-spiral');
+      const finishLamination = document.getElementById('finish-lamination');
+      const form = document.getElementById('doc-order-form');
+      const cartBadge = document.getElementById('cart-badge-count');
+      const cartFeedback = document.getElementById('cart-feedback');
+
+      function formatPeso(amount) {
+        return '₱' + amount.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function updateEstimate() {
+        const pages = Math.max(1, parseInt(pageCountInput.value || '1', 10));
+        const copies = Math.max(1, parseInt(copiesInput.value || '1', 10));
+        const totalPages = pages * copies;
+
+        const selectedSize = document.querySelector('input[name="paper_size"]:checked');
+        const sizeSurcharge = selectedSize ? parseFloat(selectedSize.dataset.surcharge || '0') : 0;
+        const sizeNames = { short: 'Short (Letter)', a4: 'A4 Standard', long: 'Long (Legal)' };
+        const sizeLabel = selectedSize ? sizeNames[selectedSize.value] : 'A4 Standard';
+
+        const selectedColor = document.querySelector('input[name="color_mode"]:checked');
+        const baseRate = selectedColor ? parseFloat(selectedColor.dataset.rate || '2') : 2;
+        const colorLabel = selectedColor && selectedColor.value === 'color' ? 'Full Color' : 'B&W';
+
+        const printCost = totalPages * baseRate;
+        const paperCost = totalPages * sizeSurcharge;
+
+        let finishingCost = 0;
+        const finishingParts = [];
+        if (finishSpiral && finishSpiral.checked) {
+          finishingCost += copies * parseFloat(finishSpiral.dataset.price || '45');
+          finishingParts.push('Spiral binding');
+        }
+        if (finishLamination && finishLamination.checked) {
+          finishingCost += copies * parseFloat(finishLamination.dataset.price || '25');
+          finishingParts.push('Lamination');
+        }
+
+        const total = printCost + paperCost + finishingCost;
+
+        document.getElementById('summary-pages-label').textContent =
+          pages + ' pages × ' + copies + (copies === 1 ? ' copy (' : ' copies (') + totalPages + ' total)';
+        document.getElementById('summary-print-cost').textContent = formatPeso(printCost);
+        document.getElementById('summary-paper-label').textContent = 'Paper size: ' + sizeLabel + ' · ' + colorLabel;
+        document.getElementById('summary-paper-cost').textContent = formatPeso(paperCost);
+        document.getElementById('summary-finishing-label').textContent =
+          finishingParts.length ? finishingParts.join(' + ') + ' (' + copies + (copies === 1 ? ' copy)' : ' copies)') : 'No finishing selected';
+        document.getElementById('summary-finishing-cost').textContent = formatPeso(finishingCost);
+        document.getElementById('summary-total').textContent = formatPeso(total);
+      }
+
+      if (fileInput) {
+        fileInput.addEventListener('change', function () {
+          if (fileInput.files && fileInput.files[0]) {
+            const f = fileInput.files[0];
+            const mb = Math.max(0.1, f.size / (1024 * 1024)).toFixed(1);
+            fileNameEl.textContent = f.name;
+            fileMetaEl.textContent = mb + ' MB · Ready to print';
+          }
+        });
+      }
+
+      if (copiesDec && copiesInc && copiesInput) {
+        copiesDec.addEventListener('click', function () {
+          const val = Math.max(1, parseInt(copiesInput.value || '1', 10) - 1);
+          copiesInput.value = String(val);
+          updateEstimate();
+        });
+        copiesInc.addEventListener('click', function () {
+          const val = Math.min(500, parseInt(copiesInput.value || '1', 10) + 1);
+          copiesInput.value = String(val);
+          updateEstimate();
+        });
+      }
+
+      document.querySelectorAll('#doc-order-form input').forEach(function (el) {
+        el.addEventListener('input', updateEstimate);
+        el.addEventListener('change', updateEstimate);
+      });
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (cartBadge) {
+            const span = cartBadge.querySelector('span');
+            if (span) {
+              const current = parseInt(span.textContent || '2', 10);
+              span.textContent = String(current + 1);
+            }
+          }
+          if (cartFeedback) {
+            cartFeedback.removeAttribute('hidden');
+          }
+        });
+      }
+
+      updateEstimate();
+    })();
+  </script>
+
+
+</body></html>

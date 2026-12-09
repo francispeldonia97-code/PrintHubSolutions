@@ -1,0 +1,722 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Admin Dashboard — PrintHub Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="668f05fcfd98c09a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-orange': '#EA580C',
+        'on-accent-orange': '#212121',
+        'accent-orange-container': '#FFF7ED',
+        'on-accent-orange-container': '#9A3412',
+        'accent-yellow': '#FACC15',
+        'on-accent-yellow': '#422006',
+        'accent-yellow-container': '#FEFCE8',
+        'on-accent-yellow-container': '#854D0E',
+        'accent-pink': '#DB2777',
+        'on-accent-pink': '#FFFFFF',
+        'accent-pink-container': '#FDF2F8',
+        'on-accent-pink-container': '#9D174D',
+        'accent-teal': '#0D9488',
+        'on-accent-teal': '#1D1D1D',
+        'accent-teal-container': '#F0FDFA',
+        'on-accent-teal-container': '#115E59',
+        'light-primary': '#002452',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#163A70',
+        'light-on-primary-container': '#87A5E2',
+        'light-secondary': '#545E76',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D7E2FF',
+        'light-on-secondary-container': '#5A647C',
+        'light-tertiary': '#3F1C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5F2E00',
+        'light-on-tertiary-container': '#DD955F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1A1B1F',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#DAD9DF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F8',
+        'light-surface-container': '#EEEDF2',
+        'light-surface-container-high': '#E8E7ED',
+        'light-surface-container-highest': '#E3E2E7',
+        'light-on-surface': '#1A1B1F',
+        'light-surface-variant': '#E0E2ED',
+        'light-on-surface-variant': '#434750',
+        'light-outline': '#747781',
+        'light-outline-variant': '#C4C6D1',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F1F0F5',
+        'light-inverse-primary': '#ACC7FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#ACC7FF',
+        'dark-on-primary': '#042F65',
+        'dark-primary-container': '#163A70',
+        'dark-on-primary-container': '#87A5E2',
+        'dark-secondary': '#BBC6E2',
+        'dark-on-secondary': '#263046',
+        'dark-secondary-container': '#3E4960',
+        'dark-on-secondary-container': '#ADB8D3',
+        'dark-tertiary': '#FFB783',
+        'dark-on-tertiary': '#4F2500',
+        'dark-tertiary-container': '#5F2E00',
+        'dark-on-tertiary-container': '#DD955F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121317',
+        'dark-on-background': '#E3E2E7',
+        'dark-surface': '#121317',
+        'dark-surface-dim': '#121317',
+        'dark-surface-bright': '#38393D',
+        'dark-surface-container-lowest': '#0D0E12',
+        'dark-surface-container-low': '#1A1B1F',
+        'dark-surface-container': '#1E1F23',
+        'dark-surface-container-high': '#292A2E',
+        'dark-surface-container-highest': '#333539',
+        'dark-on-surface': '#E3E2E7',
+        'dark-surface-variant': '#434750',
+        'dark-on-surface-variant': '#C4C6D1',
+        'dark-outline': '#8E909B',
+        'dark-outline-variant': '#434750',
+        'dark-inverse-surface': '#E3E2E7',
+        'dark-inverse-on-surface': '#2F3034',
+        'dark-inverse-primary': '#3F5E96',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-light-surface-container-low">
+
+    <!-- Super Admin Sidebar (Desktop) -->
+    <aside class="hidden lg:flex flex-col justify-between w-64 shrink-0 bg-light-surface border-r border-light-outline-variant min-h-screen sticky top-0">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="h-20 px-6 flex items-center gap-gutter-sm border-b border-light-outline-variant">
+          <a href="../home/Home.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-md">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined" aria-hidden="true">admin_panel_settings</span>
+            </span>
+            <span class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary leading-tight">PrintHub</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant leading-none">Super Admin</span>
+            </span>
+          </a>
+        </div>
+
+        <!-- Sidebar Navigation -->
+        <nav aria-label="Admin navigation" class="p-4 flex flex-col gap-1">
+          <a href="#overview" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-secondary-container text-light-primary font-label text-label-md">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Overview</span>
+          </a>
+          <a href="#revenue-by-shop" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-md">Revenue by Shop</span>
+          </a>
+          <a href="#best-sellers" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">trending_up</span>
+            <span data-design-text-token="label-md">Best Sellers</span>
+          </a>
+          <a href="#low-stock" class="flex items-center justify-between px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">inventory</span>
+              <span data-design-text-token="label-md">Low Stock</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm tabular-nums">3</span>
+          </a>
+          <a href="#user-management" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">group</span>
+            <span data-design-text-token="label-md">User Management</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Admin User Footer -->
+      <div class="p-4 border-t border-light-outline-variant flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md shrink-0">AR</span>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Andrea Robles</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant truncate">Owner · All Branches</span>
+          </div>
+        </div>
+        <a href="../staff/StaffDashboard.html" class="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-light-surface-container-low text-light-primary font-label text-label-sm hover:bg-light-surface-container transition-colors">
+          <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-sm">Switch to Staff Portal</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Admin Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="mobile-admin-btn" type="button" aria-expanded="false" aria-controls="mobile-admin-drawer" aria-label="Toggle admin menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-primary">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface truncate">
+              Super Admin Overview
+            </h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hidden sm:block">
+              All 4 PrintHub Shops · Katipunan, España &amp; Taft Branches
+            </p>
+          </div>
+        </div>
+
+        <!-- Period Selector -->
+        <div role="group" aria-label="Reporting period" class="inline-flex items-center p-1 rounded-full bg-light-surface-container-low border border-light-outline-variant shrink-0">
+          <button type="button" data-period="month" class="period-btn px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors">This Month</button>
+          <button type="button" data-period="week" class="period-btn px-3 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors">This Week</button>
+          <button type="button" data-period="today" class="period-btn px-3 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors">Today</button>
+        </div>
+      </header>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-admin-drawer" hidden class="lg:hidden bg-light-surface border-b border-light-outline-variant px-4 py-3 flex flex-wrap gap-2">
+        <a href="#overview" class="px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Overview</a>
+        <a href="#revenue-by-shop" class="px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Revenue by Shop</a>
+        <a href="#best-sellers" class="px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Best Sellers</a>
+        <a href="#low-stock" class="px-3 py-1.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">Low Stock (3)</a>
+        <a href="#user-management" class="px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">User Management</a>
+      </div>
+
+      <!-- Main Workspace -->
+      <main id="overview" class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto">
+
+        <!-- Top KPI Row -->
+        <section aria-label="Executive metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+          <div class="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Total Revenue</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-secondary-container text-light-primary shrink-0">
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">account_balance_wallet</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span id="kpi-revenue" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">₱184,920.00</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-accent-teal-container">+14.2% vs last month</span>
+            </div>
+          </div>
+
+          <div class="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Avg. Turnaround Time</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-accent-teal-container text-on-accent-teal-container shrink-0">
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">timer</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span id="kpi-turnaround" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">48 mins</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-accent-teal-container">6 mins under target</span>
+            </div>
+          </div>
+
+          <div class="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Low-Stock Alerts</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-error-container text-light-on-error-container shrink-0">
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">warning</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-error tabular-nums">3 items</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Across 2 branches</span>
+            </div>
+          </div>
+
+          <div class="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Active Users</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-accent-yellow-container text-on-accent-yellow-container shrink-0">
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">group</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">1,248</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">8 staff · 1,240 buyers</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Revenue by Shop -->
+        <section id="revenue-by-shop" aria-labelledby="rev-shop-heading" class="bg-light-surface rounded-xl border border-light-outline-variant p-6 flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 id="rev-shop-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Revenue by Shop</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Share of total sales across all four PrintHub storefronts</p>
+            </div>
+            <span id="rev-total-pill" data-design-text-token="label-md" class="font-label text-label-md text-light-primary tabular-nums">Total: ₱184,920.00</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <!-- Document Printing -->
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-teal-container text-on-accent-teal-container font-label text-label-sm">Document Printing</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">37%</span>
+              </div>
+              <span id="rev-doc" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tabular-nums">₱68,450.00</span>
+              <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full rounded-full bg-accent-teal" style="width: 37%;"></div>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">412 orders · Avg 35 mins</span>
+            </div>
+
+            <!-- SchoolMate Supplies -->
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-yellow-container text-on-accent-yellow-container font-label text-label-sm">SchoolMate Supplies</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">28%</span>
+              </div>
+              <span id="rev-school" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tabular-nums">₱51,280.00</span>
+              <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full rounded-full bg-accent-yellow" style="width: 28%;"></div>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">196 orders · Avg 25 mins</span>
+            </div>
+
+            <!-- Sticker & Tarpaulin -->
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-pink-container text-on-accent-pink-container font-label text-label-sm">Sticker &amp; Tarpaulin</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">21%</span>
+              </div>
+              <span id="rev-sticker" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tabular-nums">₱39,640.00</span>
+              <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full rounded-full bg-accent-pink" style="width: 21%;"></div>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">84 orders · Avg 3.5 hrs</span>
+            </div>
+
+            <!-- SnapPrintPH -->
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-orange-container text-on-accent-orange-container font-label text-label-sm">SnapPrintPH</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">14%</span>
+              </div>
+              <span id="rev-snap" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tabular-nums">₱25,550.00</span>
+              <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full rounded-full bg-accent-orange" style="width: 14%;"></div>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">164 orders · Avg 30 mins</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Best Sellers + Low Stock Split -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Best Sellers -->
+          <section id="best-sellers" aria-labelledby="best-sellers-heading" class="lg:col-span-7 bg-light-surface rounded-xl border border-light-outline-variant p-6 flex flex-col gap-gutter-md">
+            <div>
+              <h2 id="best-sellers-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Best Sellers</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">Top-performing services and school supply SKUs</p>
+            </div>
+
+            <div class="divide-y divide-light-outline-variant">
+              <div class="py-3.5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-7 h-7 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center font-label text-label-sm tabular-nums shrink-0">1</span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">A4 B&amp;W Module Printing + Spiral Bind</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Document Printing · 310 jobs</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary tabular-nums shrink-0">₱42,150.00</span>
+              </div>
+
+              <div class="py-3.5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-7 h-7 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center font-label text-label-sm tabular-nums shrink-0">2</span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Elementary Starter Bundle (Grade 1–6)</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">SchoolMate Supplies · 84 packs</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary tabular-nums shrink-0">₱29,400.00</span>
+              </div>
+
+              <div class="py-3.5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-7 h-7 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center font-label text-label-sm tabular-nums shrink-0">3</span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">3×5 ft Event Tarpaulin (13oz)</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sticker &amp; Tarpaulin · 52 banners</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary tabular-nums shrink-0">₱23,400.00</span>
+              </div>
+
+              <div class="py-3.5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-7 h-7 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center font-label text-label-sm tabular-nums shrink-0">4</span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">2×2 &amp; 1×1 Rush ID Photo Package</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">SnapPrintPH · 145 sets</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary tabular-nums shrink-0">₱14,500.00</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Low Stock -->
+          <section id="low-stock" aria-labelledby="admin-low-stock-heading" class="lg:col-span-5 bg-light-surface rounded-xl border border-light-outline-variant p-6 flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-2">
+                <h2 id="admin-low-stock-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Low Stock</h2>
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">3 alerts</span>
+              </div>
+
+              <div class="flex flex-col gap-3">
+                <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5 flex items-center justify-between gap-3">
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">A4 Bond Paper 80gsm</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-error tabular-nums">4 reams left (Katipunan)</span>
+                  </div>
+                  <button type="button" class="restock-btn px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-secondary-container shrink-0">Approve PO</button>
+                </div>
+
+                <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5 flex items-center justify-between gap-3">
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Glossy Photo Paper 4R</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-error tabular-nums">1 pack left (Katipunan)</span>
+                  </div>
+                  <button type="button" class="restock-btn px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-secondary-container shrink-0">Approve PO</button>
+                </div>
+
+                <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5 flex items-center justify-between gap-3">
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Spiral Binding Coils 16mm</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-error tabular-nums">18 pcs left (España)</span>
+                  </div>
+                  <button type="button" class="restock-btn px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-secondary-container shrink-0">Approve PO</button>
+                </div>
+              </div>
+            </div>
+
+            <a href="../staff/StaffDashboard.html" class="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline">
+              <span data-design-text-token="label-md">View full inventory in Staff Portal</span>
+              <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">arrow_forward</span>
+            </a>
+          </section>
+
+        </div>
+
+        <!-- User Management -->
+        <section id="user-management" aria-labelledby="user-mgmt-heading" class="bg-light-surface rounded-xl border border-light-outline-variant overflow-hidden flex flex-col">
+          <div class="p-5 sm:p-6 border-b border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 id="user-mgmt-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">User Management</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Manage staff permissions, branch assignments, and customer accounts</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-role-filter="all" class="role-filter-btn px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">All</button>
+              <button type="button" data-role-filter="Staff" class="role-filter-btn px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">Staff</button>
+              <button type="button" data-role-filter="Customer" class="role-filter-btn px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">Customers</button>
+              <button id="add-user-toggle" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="ml-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">person_add</span>
+                <span data-design-text-token="label-lg">Add staff</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Inline Add Staff Form -->
+          <form id="add-staff-form" hidden class="p-5 sm:p-6 bg-light-surface-container-low border-b border-light-outline-variant grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+            <div class="flex flex-col gap-1">
+              <label for="new-staff-name" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Full name</label>
+              <input id="new-staff-name" type="text" required placeholder="Rafael Bautista" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm text-light-on-surface">
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="new-staff-email" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Email</label>
+              <input id="new-staff-email" type="email" required placeholder="rafael@printhub.ph" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm text-light-on-surface">
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="new-staff-branch" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Branch</label>
+              <select id="new-staff-branch" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm text-light-on-surface">
+                <option>Katipunan Ave</option>
+                <option>España Blvd</option>
+                <option>Taft Ave</option>
+              </select>
+            </div>
+            <button type="submit" class="py-2.5 px-4 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Save Staff Account</button>
+          </form>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th class="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">Name</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">Email</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">Role</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">Branch</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">Status</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="user-mgmt-tbody" class="divide-y divide-light-outline-variant font-body text-body-sm">
+                <tr data-role="Staff" class="user-row hover:bg-light-surface-container-low">
+                  <td class="px-5 py-4 font-label text-label-md text-light-on-surface">Andrea Robles</td>
+                  <td class="px-5 py-4 text-light-on-surface-variant">andrea@printhub.ph</td>
+                  <td class="px-5 py-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-primary font-label text-label-sm">Super Admin</span></td>
+                  <td class="px-5 py-4 text-light-on-surface">All Branches</td>
+                  <td class="px-5 py-4"><span class="user-status inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-teal-container text-on-accent-teal-container font-label text-label-sm">Active</span></td>
+                  <td class="px-5 py-4 text-right text-light-on-surface-variant font-label text-label-sm">Owner</td>
+                </tr>
+
+                <tr data-role="Staff" class="user-row hover:bg-light-surface-container-low">
+                  <td class="px-5 py-4 font-label text-label-md text-light-on-surface">Marco Reyes</td>
+                  <td class="px-5 py-4 text-light-on-surface-variant">marco@printhub.ph</td>
+                  <td class="px-5 py-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-teal-container text-on-accent-teal-container font-label text-label-sm">Staff · Shift Lead</span></td>
+                  <td class="px-5 py-4 text-light-on-surface">Katipunan Ave</td>
+                  <td class="px-5 py-4"><span class="user-status inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-teal-container text-on-accent-teal-container font-label text-label-sm">Active</span></td>
+                  <td class="px-5 py-4 text-right">
+                    <button type="button" class="toggle-user-btn font-label text-label-sm text-light-primary hover:underline">Suspend</button>
+                  </td>
+                </tr>
+
+                <tr data-role="Staff" class="user-row hover:bg-light-surface-container-low">
+                  <td class="px-5 py-4 font-label text-label-md text-light-on-surface">Liza Villanueva</td>
+                  <td class="px-5 py-4 text-light-on-surface-variant">liza@printhub.ph</td>
+                  <td class="px-5 py-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-teal-container text-on-accent-teal-container font-label text-label-sm">Staff · Print Tech</span></td>
+                  <td class="px-5 py-4 text-light-on-surface">España Blvd</td>
+                  <td class="px-5 py-4"><span class="user-status inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-teal-container text-on-accent-teal-container font-label text-label-sm">Active</span></td>
+                  <td class="px-5 py-4 text-right">
+                    <button type="button" class="toggle-user-btn font-label text-label-sm text-light-primary hover:underline">Suspend</button>
+                  </td>
+                </tr>
+
+                <tr data-role="Customer" class="user-row hover:bg-light-surface-container-low">
+                  <td class="px-5 py-4 font-label text-label-md text-light-on-surface">Maria Santos</td>
+                  <td class="px-5 py-4 text-light-on-surface-variant">maria.santos@up.edu.ph</td>
+                  <td class="px-5 py-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Customer · Student</span></td>
+                  <td class="px-5 py-4 text-light-on-surface">Katipunan Ave</td>
+                  <td class="px-5 py-4"><span class="user-status inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-teal-container text-on-accent-teal-container font-label text-label-sm">Active</span></td>
+                  <td class="px-5 py-4 text-right">
+                    <button type="button" class="toggle-user-btn font-label text-label-sm text-light-primary hover:underline">Suspend</button>
+                  </td>
+                </tr>
+
+                <tr data-role="Customer" class="user-row hover:bg-light-surface-container-low">
+                  <td class="px-5 py-4 font-label text-label-md text-light-on-surface">Elena Ramos</td>
+                  <td class="px-5 py-4 text-light-on-surface-variant">elena.ramos@deped.gov.ph</td>
+                  <td class="px-5 py-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-yellow-container text-on-accent-yellow-container font-label text-label-sm">Customer · Teacher</span></td>
+                  <td class="px-5 py-4 text-light-on-surface">Taft Ave</td>
+                  <td class="px-5 py-4"><span class="user-status inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-teal-container text-on-accent-teal-container font-label text-label-sm">Active</span></td>
+                  <td class="px-5 py-4 text-right">
+                    <button type="button" class="toggle-user-btn font-label text-label-sm text-light-primary hover:underline">Suspend</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const mobileBtn = document.getElementById('mobile-admin-btn');
+      const mobileDrawer = document.getElementById('mobile-admin-drawer');
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', function () {
+          const isHidden = mobileDrawer.hasAttribute('hidden');
+          if (isHidden) {
+            mobileDrawer.removeAttribute('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileDrawer.setAttribute('hidden', '');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      const periodData = {
+        month: { total: '₱184,920.00', turnaround: '48 mins', doc: '₱68,450.00', school: '₱51,280.00', sticker: '₱39,640.00', snap: '₱25,550.00' },
+        week: { total: '₱46,310.00', turnaround: '44 mins', doc: '₱17,200.00', school: '₱12,840.00', sticker: '₱9,950.00', snap: '₱6,320.00' },
+        today: { total: '₱8,490.00', turnaround: '41 mins', doc: '₱3,240.00', school: '₱2,380.00', sticker: '₱1,750.00', snap: '₱1,120.00' }
+      };
+
+      document.querySelectorAll('.period-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const p = btn.getAttribute('data-period');
+          document.querySelectorAll('.period-btn').forEach(function (b) {
+            b.className = 'period-btn px-3 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors';
+          });
+          btn.className = 'period-btn px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors';
+          const d = periodData[p];
+          if (d) {
+            document.getElementById('kpi-revenue').textContent = d.total;
+            document.getElementById('kpi-turnaround').textContent = d.turnaround;
+            document.getElementById('rev-total-pill').textContent = 'Total: ' + d.total;
+            document.getElementById('rev-doc').textContent = d.doc;
+            document.getElementById('rev-school').textContent = d.school;
+            document.getElementById('rev-sticker').textContent = d.sticker;
+            document.getElementById('rev-snap').textContent = d.snap;
+          }
+        });
+      });
+
+      document.querySelectorAll('.restock-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.textContent = 'Approved';
+          btn.disabled = true;
+          btn.className = 'restock-btn px-3 py-1.5 rounded-full bg-accent-teal-container text-on-accent-teal-container font-label text-label-sm shrink-0';
+        });
+      });
+
+      document.querySelectorAll('.role-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const role = btn.getAttribute('data-role-filter');
+          document.querySelectorAll('.role-filter-btn').forEach(function (b) {
+            b.className = 'role-filter-btn px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm';
+          });
+          btn.className = 'role-filter-btn px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm';
+          document.querySelectorAll('.user-row').forEach(function (row) {
+            row.style.display = (role === 'all' || row.getAttribute('data-role') === role) ? '' : 'none';
+          });
+        });
+      });
+
+      const addToggle = document.getElementById('add-user-toggle');
+      const addForm = document.getElementById('add-staff-form');
+      if (addToggle && addForm) {
+        addToggle.addEventListener('click', function () {
+          if (addForm.hasAttribute('hidden')) {
+            addForm.removeAttribute('hidden');
+          } else {
+            addForm.setAttribute('hidden', '');
+          }
+        });
+
+        addForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = document.getElementById('new-staff-name').value.trim();
+          const email = document.getElementById('new-staff-email').value.trim();
+          const branch = document.getElementById('new-staff-branch').value;
+          if (!name || !email) return;
+          const tr = document.createElement('tr');
+          tr.setAttribute('data-role', 'Staff');
+          tr.className = 'user-row hover:bg-light-surface-container-low';
+          tr.innerHTML = '<td class="px-5 py-4 font-label text-label-md text-light-on-surface"></td>' +
+            '<td class="px-5 py-4 text-light-on-surface-variant"></td>' +
+            '<td class="px-5 py-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-teal-container text-on-accent-teal-container font-label text-label-sm">Staff</span></td>' +
+            '<td class="px-5 py-4 text-light-on-surface"></td>' +
+            '<td class="px-5 py-4"><span class="user-status inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-teal-container text-on-accent-teal-container font-label text-label-sm">Active</span></td>' +
+            '<td class="px-5 py-4 text-right"><button type="button" class="toggle-user-btn font-label text-label-sm text-light-primary hover:underline">Suspend</button></td>';
+          tr.children[0].textContent = name;
+          tr.children[1].textContent = email;
+          tr.children[3].textContent = branch;
+          document.getElementById('user-mgmt-tbody').prepend(tr);
+          addForm.reset();
+          addForm.setAttribute('hidden', '');
+        });
+      }
+
+      document.getElementById('user-mgmt-tbody').addEventListener('click', function (e) {
+        const btn = e.target.closest('.toggle-user-btn');
+        if (!btn) return;
+        const row = btn.closest('tr');
+        const status = row.querySelector('.user-status');
+        if (btn.textContent.trim() === 'Suspend') {
+          status.textContent = 'Suspended';
+          status.className = 'user-status inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm';
+          btn.textContent = 'Activate';
+        } else {
+          status.textContent = 'Active';
+          status.className = 'user-status inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-teal-container text-on-accent-teal-container font-label text-label-sm';
+          btn.textContent = 'Suspend';
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

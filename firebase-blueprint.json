@@ -1,0 +1,193 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public role and branch metadata for a PrintHub user account without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["customer", "staff", "admin"] },
+        "accountType": { "type": "string", "enum": ["Student", "Teacher / Faculty", "Parent / Guardian", "Staff", "Super Admin"] },
+        "branch": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "status": { "type": "string", "enum": ["Active", "Suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "accountType", "branch", "status", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document for user contact details and default delivery address.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 250 },
+        "preferredBranch": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "phone", "address", "preferredBranch", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer print or school supply order placed via PrintHub Checkout.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 4, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "shop": { "type": "string", "enum": ["Document Printing", "SnapPrintPH", "SchoolMate Supplies", "Sticker & Tarpaulin", "Multi-Shop"] },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "itemCount": { "type": "number" },
+        "fulfillment": { "type": "string", "enum": ["pickup", "delivery"] },
+        "fulfillmentLabel": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "deliveryAddress": { "type": "string", "maxLength": 250 },
+        "paymentMethod": { "type": "string", "enum": ["gcash", "maya", "bank", "card", "cash"] },
+        "paymentRef": { "type": "string", "maxLength": 80 },
+        "subtotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["Verify Payment", "Queued", "Printing", "Ready", "Out for delivery", "Completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "ownerId", "customerName", "shop", "summary", "itemCount", "fulfillment", "fulfillmentLabel", "deliveryAddress", "paymentMethod", "paymentRef", "subtotal", "deliveryFee", "total", "status", "createdAt", "updatedAt"]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Line item belonging to a parent Order document.",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shop": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "details": { "type": "string", "minLength": 1, "maxLength": 250 },
+        "quantity": { "type": "number" },
+        "lineTotal": { "type": "number" }
+      },
+      "required": ["itemId", "ownerId", "shop", "title", "details", "quantity", "lineTotal"]
+    },
+    "QuotationRequest": {
+      "title": "QuotationRequest",
+      "description": "Custom Sticker & Tarpaulin quotation request.",
+      "type": "object",
+      "properties": {
+        "quoteId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "productType": { "type": "string", "enum": ["tarpaulin", "sticker"] },
+        "artworkMode": { "type": "string", "enum": ["upload", "layout"] },
+        "artworkName": { "type": "string", "maxLength": 160 },
+        "layoutNotes": { "type": "string", "maxLength": 600 },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "unit": { "type": "string", "enum": ["ft", "in"] },
+        "quantity": { "type": "number" },
+        "estimatedTotal": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending Review", "Quoted", "Approved", "Completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["quoteId", "ownerId", "customerName", "productType", "artworkMode", "artworkName", "layoutNotes", "width", "height", "unit", "quantity", "estimatedTotal", "status", "createdAt", "updatedAt"]
+    },
+    "BulkInquiry": {
+      "title": "BulkInquiry",
+      "description": "SchoolMate Supplies classroom or LGU bulk order inquiry.",
+      "type": "object",
+      "properties": {
+        "inquiryId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contact": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "status": { "type": "string", "enum": ["New", "Replied", "Closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["inquiryId", "ownerId", "contact", "status", "createdAt", "updatedAt"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Branch stock item and purchase order status tracked by Staff and Super Admin.",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "shop": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "branch": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "stockQty": { "type": "number" },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "minThreshold": { "type": "number" },
+        "poStatus": { "type": "string", "enum": ["None", "PO Drafted", "PO Approved"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemId", "name", "shop", "branch", "stockQty", "unit", "minThreshold", "poStatus", "updatedAt"]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Staff and customer directory entries managed in the Super Admin Portal.",
+      "type": "object",
+      "properties": {
+        "memberId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "roleLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "roleType": { "type": "string", "enum": ["Staff", "Customer"] },
+        "branch": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["Active", "Suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberId", "name", "email", "roleLabel", "roleType", "branch", "status", "createdAt", "updatedAt"]
+    },
+    "AdminRegistry": {
+      "title": "AdminRegistry",
+      "description": "Admin UID marker document for RBAC verification.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Non-PII user role and branch profile."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII document for user contact info and delivery address."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders across all PrintHub shops."
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Line items under a parent order."
+    },
+    "/quotes/{quoteId}": {
+      "schema": { "$ref": "#/entities/QuotationRequest" },
+      "description": "Custom Sticker & Tarpaulin quotation requests."
+    },
+    "/bulkInquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/BulkInquiry" },
+      "description": "SchoolMate Supplies bulk order inquiries."
+    },
+    "/inventory/{itemId}": {
+      "schema": { "$ref": "#/entities/InventoryItem" },
+      "description": "Branch inventory stock levels and PO status."
+    },
+    "/teamMembers/{memberId}": {
+      "schema": { "$ref": "#/entities/TeamMember" },
+      "description": "Staff and customer account management records."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRegistry" },
+      "description": "Super Admin RBAC marker collection."
+    }
+  }
+}
