@@ -93,13 +93,48 @@ function redactSecrets(message: string): string {
   return message.replace(/eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g, '[redacted-key]');
 }
 
+const SERVICE_KEY_HELP =
+  'Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (the secret service_role key, not the publishable/anon key) in the Vercel project environment variables, then redeploy.';
+
+function resolveSupabaseUrl(): string {
+  return clean(process.env.SUPABASE_URL) || clean(process.env.NEXT_PUBLIC_SUPABASE_URL) || clean(process.env.VITE_SUPABASE_URL);
+}
+
+function resolveServiceKey(): string {
+  return clean(process.env.SUPABASE_SERVICE_ROLE_KEY);
+}
+
+/** Returns a human-readable problem with the configured key, or null if it looks usable. Never returns the key. */
+function describeKeyProblem(key: string): string | null {
+  if (key.startsWith('sb_publishable_')) {
+    return 'SUPABASE_SERVICE_ROLE_KEY contains a publishable key. Use the secret service_role key.';
+  }
+  const parts = key.split('.');
+  if (parts.length === 3) {
+    try {
+      const payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8')) as { role?: string };
+      if (payload.role && payload.role !== 'service_role') {
+        return `SUPABASE_SERVICE_ROLE_KEY has role "${payload.role}". Use the service_role key.`;
+      }
+    } catch {
+      // not a decodable JWT; let Supabase decide
+    }
+  }
+  return null;
+}
+
 export function getSupabase(): SupabaseClient {
   if (client) return client;
-  const url = clean(process.env.SUPABASE_URL);
-  const key = clean(process.env.SUPABASE_SERVICE_ROLE_KEY);
+  const url = resolveSupabaseUrl();
+  const key = resolveServiceKey();
   if (!url || !key) {
-    connectionError = 'SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are not configured.';
-    throw new Error('Database unavailable. Configure SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY before using PrintHub.');
+    connectionError = `Supabase is not configured. ${SERVICE_KEY_HELP}`;
+    throw new Error(connectionError);
+  }
+  const keyProblem = describeKeyProblem(key);
+  if (keyProblem) {
+    connectionError = keyProblem;
+    throw new Error(keyProblem);
   }
   client = createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
@@ -108,9 +143,9 @@ export function getSupabase(): SupabaseClient {
 }
 
 export async function checkDbConnection(): Promise<{ configured: boolean; connected: boolean; error: string | null }> {
-  const configured = Boolean(clean(process.env.SUPABASE_URL) && clean(process.env.SUPABASE_SERVICE_ROLE_KEY));
+  const configured = Boolean(resolveSupabaseUrl() && resolveServiceKey());
   if (!configured) {
-    return { configured, connected: false, error: 'SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are not configured.' };
+    return { configured, connected: false, error: `Supabase is not configured. ${SERVICE_KEY_HELP}` };
   }
   try {
     const { error } = await getSupabase().from('users').select('uid', { head: true, count: 'exact' }).limit(1);
@@ -181,6 +216,10 @@ export const dbStore = {
 
   async createAuthAccount(account: StoredAuthAccount): Promise<void> {
     check(await getSupabase().from('auth_accounts').insert(toRow(account)));
+  },
+
+  async deleteAuthAccount(uid: string): Promise<void> {
+    check(await getSupabase().from('auth_accounts').delete().eq('uid', uid));
   },
 
   async findUserByUid(uid: string): Promise<StoredUserRecord | null> {

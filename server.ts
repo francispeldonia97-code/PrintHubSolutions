@@ -97,9 +97,14 @@ export async function createApp(): Promise<express.Express> {
         res.status(400).json({ error: 'Enter a valid name and email, and a password with 8–72 bytes.' });
         return;
       }
-      if (await dbStore.findAuthAccountByEmail(email)) {
-        res.status(409).json({ error: 'An account with this email already exists.' });
-        return;
+      const existingAccount = await dbStore.findAuthAccountByEmail(email);
+      if (existingAccount) {
+        // An account row with no profile is a leftover from a registration that failed halfway; clear it so the user can retry.
+        if (await dbStore.findUserByUid(existingAccount.uid)) {
+          res.status(409).json({ error: 'An account with this email already exists.' });
+          return;
+        }
+        await dbStore.deleteAuthAccount(existingAccount.uid);
       }
 
       const role: StoredUserRecord['role'] = 'customer';
@@ -113,7 +118,12 @@ export async function createApp(): Promise<express.Express> {
       };
       const passwordHash = await bcrypt.hash(password, 12);
       await dbStore.createAuthAccount({ uid, email, passwordHash, createdAt: now });
-      await dbStore.upsertUser(profile);
+      try {
+        await dbStore.upsertUser(profile);
+      } catch (profileError) {
+        await dbStore.deleteAuthAccount(uid).catch(() => {});
+        throw profileError;
+      }
       await setSessionCookie(res, uid);
       res.status(201).json({ user: profile });
     } catch (error) {

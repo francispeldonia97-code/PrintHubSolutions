@@ -73,8 +73,13 @@ export const CheckoutPage: React.FC = () => {
       });
       setConfirmedCode(code);
       clearCart();
-    } catch {
-      setFormError('Unable to place order right now. Please try again.');
+    } catch (err) {
+      const message = err instanceof Error ? err.message : '';
+      setFormError(
+        /sign in|authentication required|expired session/i.test(message)
+          ? 'Your session has expired. Please sign in again to place your order.'
+          : 'Unable to place order right now. Please try again.'
+      );
     } finally {
       setSubmitting(false);
     }
