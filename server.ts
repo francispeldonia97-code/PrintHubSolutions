@@ -8,7 +8,7 @@ import { randomUUID } from 'node:crypto';
 import { clearSessionCookie, requireAdmin, requireAuth, requireStaff, setSessionCookie, verifySessionUser } from './server/auth.ts';
 import type { AuthenticatedRequest } from './server/auth.ts';
 import { CONTENT_TYPES, MAX_UPLOAD_BYTES, openFile, saveFile } from './server/files.ts';
-import { checkDbConnection, dbStore, normalizeShopName } from './server/db.ts';
+import { checkDbConnection, dbStore, getSupabase, normalizeShopName } from './server/db.ts';
 import type { StoredOrderItem, StoredOrderRecord, StoredUserRecord } from './server/db.ts';
 import type { OrderStatus } from './src/data/catalog.ts';
 
@@ -78,11 +78,33 @@ export async function createApp(): Promise<express.Express> {
   // Health & DB status endpoint (never exposes URI or secrets)
   app.get('/api/health', async (_req: Request, res: Response) => {
     const status = await checkDbConnection();
-    res.status(status.connected ? 200 : 503).json({
-      ok: status.connected,
+    const sessionSecretOk = (process.env.SESSION_SECRET || '').trim().length >= 32;
+    const problems: string[] = [];
+    if (!sessionSecretOk) problems.push('SESSION_SECRET is missing or shorter than 32 characters (login sessions cannot be created).');
+    const tables: Record<string, string> = {};
+    let bucket = 'unchecked';
+    if (status.connected) {
+      const db = getSupabase();
+      for (const t of ['users', 'auth_accounts', 'orders', 'quotes', 'bulk_inquiries', 'inventory', 'team_members', 'print_files']) {
+        const { error } = await db.from(t).select('*', { head: true, count: 'exact' }).limit(1);
+        tables[t] = error ? `error: ${error.message}` : 'ok';
+        if (error) problems.push(`Table ${t}: ${error.message}`);
+      }
+      const { data, error } = await db.storage.getBucket('print-files');
+      bucket = error || !data ? `error: ${error?.message || 'not found'}` : 'ok';
+      if (bucket !== 'ok') problems.push(`Storage bucket print-files: ${error?.message || 'not found'}`);
+    } else if (status.error) {
+      problems.push(status.error);
+    }
+    const ok = status.connected && problems.length === 0;
+    res.status(ok ? 200 : 503).json({
+      ok,
       database: status.connected ? 'supabase' : 'unavailable',
       configured: status.configured,
-      reason: status.connected ? null : status.error,
+      sessionSecretOk,
+      tables,
+      bucket,
+      reason: ok ? null : problems.join(' | '),
     });
   });
 
