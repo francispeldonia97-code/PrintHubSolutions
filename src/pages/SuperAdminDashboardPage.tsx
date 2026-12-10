@@ -1,12 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { useApp } from '../context/AppContext';
-import {
-  ADMIN_BEST_SELLERS,
-  ADMIN_PERIOD_DATA,
-  formatPeso,
-} from '../data/catalog';
+import { formatPeso } from '../data/catalog';
 
-type PeriodKey = keyof typeof ADMIN_PERIOD_DATA;
+type PeriodKey = 'today' | 'week' | 'month';
 type RoleFilter = 'all' | 'Staff' | 'Customer';
 
 export const SuperAdminDashboardPage: React.FC = () => {
@@ -17,6 +13,8 @@ export const SuperAdminDashboardPage: React.FC = () => {
     addTeamMember,
     toggleTeamMemberStatus,
     navigate,
+    staffOrders,
+    userProfile,
   } = useApp();
 
   const [period, setPeriod] = useState<PeriodKey>('month');
@@ -29,7 +27,46 @@ export const SuperAdminDashboardPage: React.FC = () => {
   const [newStaffEmail, setNewStaffEmail] = useState('');
   const [newStaffBranch, setNewStaffBranch] = useState('Katipunan Ave');
 
-  const periodStats = ADMIN_PERIOD_DATA[period];
+  const periodStats = useMemo(() => {
+    const now = new Date();
+    const start = new Date(now);
+    if (period === 'today') start.setHours(0, 0, 0, 0);
+    else if (period === 'week') start.setDate(now.getDate() - 6);
+    else start.setDate(1);
+    const periodOrders = staffOrders.filter((order) => {
+      const date = new Date(order.dateLabel);
+      return !Number.isNaN(date.getTime()) && date >= start && date <= now;
+    });
+    const revenueOrders = periodOrders.filter((order) => order.status === 'Completed');
+    const sumFor = (shop: string) => revenueOrders.filter((order) => order.shop === shop)
+      .reduce((sum, order) => sum + order.total, 0);
+    const total = revenueOrders.reduce((sum, order) => sum + order.total, 0);
+    const doc = sumFor('Document Printing');
+    const school = sumFor('SchoolMate Supplies');
+    const sticker = sumFor('Sticker & Tarpaulin');
+    const snap = sumFor('SnapPrintPH');
+    const share = (value: number) => total > 0 ? Math.round(value / total * 100) : 0;
+    const meta = (shop: string) => `${revenueOrders.filter((order) => order.shop === shop).length} completed orders`;
+    return {
+      total, label: `${revenueOrders.length} completed orders in selected period`,
+      turnaround: '—', turnaroundNote: 'Turnaround timing is not recorded',
+      doc, docMeta: meta('Document Printing'), docShare: share(doc),
+      school, schoolMeta: meta('SchoolMate Supplies'), schoolShare: share(school),
+      sticker, stickerMeta: meta('Sticker & Tarpaulin'), stickerShare: share(sticker),
+      snap, snapMeta: meta('SnapPrintPH'), snapShare: share(snap),
+    };
+  }, [staffOrders, period]);
+  const adminBestSellers = useMemo(() => {
+    const grouped = new Map<string, { count: number; revenue: number }>();
+    staffOrders.forEach((order) => {
+      const key = order.jobItems.trim();
+      if (!key) return;
+      const current = grouped.get(key) || { count: 0, revenue: 0 };
+      current.count += 1; current.revenue += order.total; grouped.set(key, current);
+    });
+    return [...grouped.entries()].sort((a, b) => b[1].revenue - a[1].revenue).slice(0, 5)
+      .map(([title, data], index) => ({ rank: index + 1, title, meta: `${data.count} orders`, revenue: data.revenue }));
+  }, [staffOrders]);
   const lowStockRemaining = useMemo(
     () => inventoryItems.filter((item) => item.poStatus !== 'PO Approved').length,
     [inventoryItems]
@@ -141,10 +178,10 @@ export const SuperAdminDashboardPage: React.FC = () => {
             </span>
             <div className="flex flex-col min-w-0">
               <span className="font-label text-label-md text-light-on-surface truncate">
-                Andrea Robles
+                {userProfile.displayName}
               </span>
               <span className="font-label text-label-sm text-light-on-surface-variant truncate">
-                Owner · All Branches
+                Administrator · {userProfile.branch}
               </span>
             </div>
           </div>
@@ -342,7 +379,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
                   {lowStockRemaining} items
                 </span>
                 <span className="font-label text-label-sm text-light-on-surface-variant">
-                  Across 2 branches
+                  Across {new Set(inventoryItems.map((item) => item.branch)).size} branches
                 </span>
               </div>
             </div>
@@ -350,7 +387,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
             <div className="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex flex-col justify-between gap-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-label text-label-sm text-light-on-surface-variant">
-                  Active Users
+                  Team Directory
                 </span>
                 <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-accent-yellow-container text-on-accent-yellow-container shrink-0">
                   <span className="material-symbols-outlined" style={{ fontSize: 18 }} aria-hidden="true">
@@ -360,10 +397,10 @@ export const SuperAdminDashboardPage: React.FC = () => {
               </div>
               <div className="flex flex-col gap-0.5 min-w-0">
                 <span className="font-headline text-headline-md text-light-on-surface tabular-nums">
-                  {(1243 + teamMembers.length).toLocaleString('en-PH')}
+                  {teamMembers.length.toLocaleString('en-PH')}
                 </span>
                 <span className="font-label text-label-sm text-light-on-surface-variant">
-                  {teamMembers.filter((m) => m.roleType === 'Staff').length + 5} staff · 1,240 buyers
+                  {teamMembers.filter((m) => m.roleType === 'Staff').length} staff · {teamMembers.filter((m) => m.roleType === 'Customer').length} customers
                 </span>
               </div>
             </div>
@@ -397,14 +434,14 @@ export const SuperAdminDashboardPage: React.FC = () => {
                     Document Printing
                   </span>
                   <span className="font-label text-label-sm text-light-on-surface-variant tabular-nums">
-                    37%
+                    {periodStats.docShare}%
                   </span>
                 </div>
                 <span className="font-title text-title-lg text-light-on-surface tabular-nums">
                   {formatPeso(periodStats.doc)}
                 </span>
                 <div className="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
-                  <div className="h-full rounded-full bg-accent-teal w-[37%]" />
+                  <div className="h-full rounded-full bg-accent-teal" style={{ width: `${periodStats.docShare}%` }} />
                 </div>
                 <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
                   {periodStats.docMeta}
@@ -418,14 +455,14 @@ export const SuperAdminDashboardPage: React.FC = () => {
                     SchoolMate Supplies
                   </span>
                   <span className="font-label text-label-sm text-light-on-surface-variant tabular-nums">
-                    28%
+                    {periodStats.schoolShare}%
                   </span>
                 </div>
                 <span className="font-title text-title-lg text-light-on-surface tabular-nums">
                   {formatPeso(periodStats.school)}
                 </span>
                 <div className="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
-                  <div className="h-full rounded-full bg-accent-yellow w-[28%]" />
+                  <div className="h-full rounded-full bg-accent-yellow" style={{ width: `${periodStats.schoolShare}%` }} />
                 </div>
                 <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
                   {periodStats.schoolMeta}
@@ -439,14 +476,14 @@ export const SuperAdminDashboardPage: React.FC = () => {
                     Sticker &amp; Tarpaulin
                   </span>
                   <span className="font-label text-label-sm text-light-on-surface-variant tabular-nums">
-                    21%
+                    {periodStats.stickerShare}%
                   </span>
                 </div>
                 <span className="font-title text-title-lg text-light-on-surface tabular-nums">
                   {formatPeso(periodStats.sticker)}
                 </span>
                 <div className="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
-                  <div className="h-full rounded-full bg-accent-pink w-[21%]" />
+                  <div className="h-full rounded-full bg-accent-pink" style={{ width: `${periodStats.stickerShare}%` }} />
                 </div>
                 <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
                   {periodStats.stickerMeta}
@@ -460,14 +497,14 @@ export const SuperAdminDashboardPage: React.FC = () => {
                     SnapPrintPH
                   </span>
                   <span className="font-label text-label-sm text-light-on-surface-variant tabular-nums">
-                    14%
+                    {periodStats.snapShare}%
                   </span>
                 </div>
                 <span className="font-title text-title-lg text-light-on-surface tabular-nums">
                   {formatPeso(periodStats.snap)}
                 </span>
                 <div className="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
-                  <div className="h-full rounded-full bg-accent-orange w-[14%]" />
+                  <div className="h-full rounded-full bg-accent-orange" style={{ width: `${periodStats.snapShare}%` }} />
                 </div>
                 <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
                   {periodStats.snapMeta}
@@ -493,13 +530,13 @@ export const SuperAdminDashboardPage: React.FC = () => {
                 </p>
               </div>
 
-              {ADMIN_BEST_SELLERS.length === 0 ? (
+              {adminBestSellers.length === 0 ? (
                 <p className="py-6 text-center font-body text-body-sm text-light-on-surface-variant">
                   Best-seller data will appear after real customer orders are recorded.
                 </p>
               ) : (
                 <div className="divide-y divide-light-outline-variant">
-                {ADMIN_BEST_SELLERS.map((item) => (
+                {adminBestSellers.map((item) => (
                   <div
                     key={item.rank}
                     className="py-3.5 flex items-center justify-between gap-4"
@@ -543,6 +580,9 @@ export const SuperAdminDashboardPage: React.FC = () => {
                 </div>
 
                 <div className="flex flex-col gap-3">
+                  {inventoryItems.length === 0 && (
+                    <p className="py-5 text-center text-light-on-surface-variant">No inventory records yet.</p>
+                  )}
                   {inventoryItems.map((item) => {
                     const isApproved = item.poStatus === 'PO Approved';
                     return (
@@ -778,6 +818,9 @@ export const SuperAdminDashboardPage: React.FC = () => {
                       </tr>
                     );
                   })}
+                  {filteredMembers.length === 0 && (
+                    <tr><td colSpan={6} className="px-5 py-8 text-center text-light-on-surface-variant">No team members found.</td></tr>
+                  )}
                 </tbody>
               </table>
             </div>

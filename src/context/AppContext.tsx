@@ -57,6 +57,8 @@ interface BootstrapResponse {
   staffOrders?: Array<TrackingOrder & { paymentRef?: string; fileAssets?: Array<{ publicId: string; resourceType: 'image' | 'raw'; originalFilename: string; format?: string }> }>;
   inventory?: InventoryAlertItem[];
   teamMembers?: DirectoryMember[];
+  quotes?: Array<{ quoteId: string; customerName: string; productType: 'tarpaulin' | 'sticker'; width: number; height: number; unit: 'ft' | 'in'; quantity: number; estimatedTotal: number; status: string; createdAt: string }>;
+  inquiries?: Array<{ inquiryId: string; contact: string; status: string; createdAt: string }>;
 }
 
 interface AppContextValue {
@@ -109,6 +111,8 @@ interface AppContextValue {
   approvePurchaseOrder: (itemId: string) => Promise<void>;
 
   teamMembers: DirectoryMember[];
+  quoteRequests: NonNullable<BootstrapResponse['quotes']>;
+  bulkInquiries: NonNullable<BootstrapResponse['inquiries']>;
   addTeamMember: (input: { name: string; email: string; branch: string }) => Promise<void>;
   toggleTeamMemberStatus: (memberId: string) => Promise<void>;
 }
@@ -235,6 +239,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [staffOrders, setStaffOrders] = useState<StaffOrderRow[]>([]);
   const [inventoryItems, setInventoryItems] = useState<InventoryAlertItem[]>([]);
   const [teamMembers, setTeamMembers] = useState<DirectoryMember[]>([]);
+  const [quoteRequests, setQuoteRequests] = useState<NonNullable<BootstrapResponse['quotes']>>([]);
+  const [bulkInquiries, setBulkInquiries] = useState<NonNullable<BootstrapResponse['inquiries']>>([]);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -289,6 +295,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setStaffOrders(liveRows);
       setInventoryItems(data.inventory || []);
       setTeamMembers(data.teamMembers || []);
+      setQuoteRequests(data.quotes || []);
+      setBulkInquiries(data.inquiries || []);
       return data.user;
     },
     []
@@ -541,10 +549,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const submitQuoteRequest = useCallback(
     async (input: QuoteSubmissionInput): Promise<string> => {
       if (sessionUser?.authenticated) {
-        const { quote } = await apiFetch<{ quote: { quoteId: string } }>('/api/quotes', {
+        const { quote } = await apiFetch<{ quote: NonNullable<BootstrapResponse['quotes']>[number] }>('/api/quotes', {
           method: 'POST',
           body: input,
         });
+        setQuoteRequests((prev) => [quote, ...prev]);
         return quote.quoteId;
       }
       throw new Error('Please sign in before submitting a quotation request.');
@@ -555,13 +564,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const submitBulkInquiry = useCallback(
     async (contact: string): Promise<string> => {
       if (sessionUser?.authenticated) {
-        const { inquiry } = await apiFetch<{ inquiry: { inquiryId: string } }>(
+        const { inquiry } = await apiFetch<{ inquiry: NonNullable<BootstrapResponse['inquiries']>[number] }>(
           '/api/bulk-inquiries',
           {
             method: 'POST',
             body: { contact },
           }
         );
+        setBulkInquiries((prev) => [inquiry, ...prev]);
         return inquiry.inquiryId;
       }
       throw new Error('Please sign in before submitting a bulk inquiry.');
@@ -581,95 +591,54 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       else if (target.status === 'Ready') nextStatus = 'Completed';
       else return;
 
-      setStaffOrders((prev) =>
-        prev.map((row) => (row.orderId === orderId ? { ...row, status: nextStatus } : row))
-      );
-
-      setTrackingOrders((prev) => {
-        const existing = prev[orderId];
-        if (!existing) return prev;
-        return {
-          ...prev,
-          [orderId]: {
-            ...existing,
-            status: nextStatus,
-            step3Done: nextStatus === 'Ready' || nextStatus === 'Completed',
-            step4Done: nextStatus === 'Ready' || nextStatus === 'Completed',
-          },
-        };
-      });
-
-      if (sessionUser?.authenticated && isStaffUser) {
-        await apiFetch(`/api/staff/orders/${encodeURIComponent(orderId)}/status`, {
-          method: 'PATCH',
-        }).catch((err) => {
-          console.error('Unable to update order status in the database:', err);
-        });
+      if (!sessionUser?.authenticated || !isStaffUser) {
+        throw new Error('Staff authentication is required to update orders.');
       }
+      const { order } = await apiFetch<{ order: TrackingOrder }>(
+        `/api/staff/orders/${encodeURIComponent(orderId)}/status`, { method: 'PATCH' }
+      );
+      setStaffOrders((prev) => prev.map((row) => row.orderId === orderId
+        ? { ...row, status: order.status } : row));
+      setTrackingOrders((prev) => ({ ...prev, [orderId]: order }));
     },
     [sessionUser, isStaffUser, staffOrders]
   );
 
   const draftPurchaseOrder = useCallback(
     async (itemId: string) => {
-      setInventoryItems((prev) =>
-        prev.map((item) =>
-          item.itemId === itemId ? { ...item, poStatus: 'PO Drafted' } : item
-        )
-      );
-
-      if (sessionUser?.authenticated && isStaffUser) {
-        await apiFetch(`/api/staff/inventory/${encodeURIComponent(itemId)}/draft-po`, {
-          method: 'POST',
-        }).catch((err) => {
-          console.error('Unable to draft PO in the database:', err);
-        });
+      if (!sessionUser?.authenticated || !isStaffUser) {
+        throw new Error('Staff authentication is required to draft purchase orders.');
       }
+      const { item } = await apiFetch<{ item: InventoryAlertItem }>(
+        `/api/staff/inventory/${encodeURIComponent(itemId)}/draft-po`, { method: 'POST' }
+      );
+      setInventoryItems((prev) => prev.map((row) => row.itemId === itemId ? item : row));
     },
     [sessionUser, isStaffUser]
   );
 
   const approvePurchaseOrder = useCallback(
     async (itemId: string) => {
-      setInventoryItems((prev) =>
-        prev.map((item) =>
-          item.itemId === itemId ? { ...item, poStatus: 'PO Approved' } : item
-        )
-      );
-
-      if (sessionUser?.authenticated && isSuperAdmin) {
-        await apiFetch(`/api/admin/inventory/${encodeURIComponent(itemId)}/approve-po`, {
-          method: 'POST',
-        }).catch((err) => {
-          console.error('Unable to approve PO in the database:', err);
-        });
+      if (!sessionUser?.authenticated || !isSuperAdmin) {
+        throw new Error('Administrator authentication is required to approve purchase orders.');
       }
+      const { item } = await apiFetch<{ item: InventoryAlertItem }>(
+        `/api/admin/inventory/${encodeURIComponent(itemId)}/approve-po`, { method: 'POST' }
+      );
+      setInventoryItems((prev) => prev.map((row) => row.itemId === itemId ? item : row));
     },
     [sessionUser, isSuperAdmin]
   );
 
   const addTeamMember = useCallback(
     async (input: { name: string; email: string; branch: string }) => {
-      if (sessionUser?.authenticated && isSuperAdmin) {
-        const { member } = await apiFetch<{ member: DirectoryMember }>('/api/admin/team', {
-          method: 'POST',
-          body: input,
-        });
-        setTeamMembers((prev) => [member, ...prev]);
-        return;
+      if (!sessionUser?.authenticated || !isSuperAdmin) {
+        throw new Error('Administrator authentication is required to add team members.');
       }
-
-      const memberId = sanitizeId(`mem-${input.name.toLowerCase()}-${Date.now()}`);
-      const newMember: DirectoryMember = {
-        memberId,
-        name: input.name.trim(),
-        email: input.email.trim(),
-        roleLabel: 'Staff · Associate',
-        roleType: 'Staff',
-        branch: input.branch,
-        status: 'Active',
-      };
-      setTeamMembers((prev) => [newMember, ...prev]);
+      const { member } = await apiFetch<{ member: DirectoryMember }>('/api/admin/team', {
+        method: 'POST', body: input,
+      });
+      setTeamMembers((prev) => [member, ...prev]);
     },
     [sessionUser, isSuperAdmin]
   );
@@ -681,17 +650,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const nextStatus: 'Active' | 'Suspended' =
         target.status === 'Active' ? 'Suspended' : 'Active';
 
-      setTeamMembers((prev) =>
-        prev.map((m) => (m.memberId === memberId ? { ...m, status: nextStatus } : m))
-      );
-
-      if (sessionUser?.authenticated && isSuperAdmin) {
-        await apiFetch(`/api/admin/team/${encodeURIComponent(memberId)}/status`, {
-          method: 'PATCH',
-        }).catch((err) => {
-          console.error('Unable to toggle member status in the database:', err);
-        });
+      if (!sessionUser?.authenticated || !isSuperAdmin) {
+        throw new Error('Administrator authentication is required to update team members.');
       }
+      const { member } = await apiFetch<{ member: DirectoryMember }>(
+        `/api/admin/team/${encodeURIComponent(memberId)}/status`, { method: 'PATCH' }
+      );
+      setTeamMembers((prev) => prev.map((row) => row.memberId === memberId ? member : row));
     },
     [sessionUser, isSuperAdmin, teamMembers]
   );
@@ -733,6 +698,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     draftPurchaseOrder,
     approvePurchaseOrder,
     teamMembers,
+    quoteRequests,
+    bulkInquiries,
     addTeamMember,
     toggleTeamMemberStatus,
   };

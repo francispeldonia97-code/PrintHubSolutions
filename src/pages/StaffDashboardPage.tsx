@@ -75,6 +75,9 @@ export const StaffDashboardPage: React.FC = () => {
     draftPurchaseOrder,
     isSuperAdmin,
     navigate,
+    userProfile,
+    quoteRequests,
+    bulkInquiries,
   } = useApp();
 
   const completedOrders = staffOrders.filter((order) => order.status === 'Completed');
@@ -115,13 +118,13 @@ export const StaffDashboardPage: React.FC = () => {
   }, [activeNav, shopFilter, staffOrders]);
 
   const navItems: Array<{ key: StaffNavKey; icon: string; badge?: number; badgeTone?: string }> = [
-    { key: 'Orders', icon: 'receipt_long', badge: staffOrders.length + 7, badgeTone: 'bg-light-primary text-light-on-primary' },
+    { key: 'Orders', icon: 'receipt_long', badge: staffOrders.filter((order) => order.status !== 'Completed').length, badgeTone: 'bg-light-primary text-light-on-primary' },
     { key: 'Payment Verification', icon: 'verified', badge: verifyCount, badgeTone: 'bg-accent-orange-container text-on-accent-orange-container' },
     { key: 'Print Queue', icon: 'print_connect', badge: printQueueCount, badgeTone: 'bg-accent-teal-container text-on-accent-teal-container' },
     { key: 'Products', icon: 'inventory_2' },
     { key: 'Inventory', icon: 'warehouse', badge: lowStockCount, badgeTone: 'bg-light-error-container text-light-on-error-container' },
     { key: 'Purchase Orders', icon: 'local_shipping' },
-    { key: 'Inquiries', icon: 'support_agent', badge: 4, badgeTone: 'bg-light-surface-container text-light-on-surface-variant' },
+    { key: 'Inquiries', icon: 'support_agent' },
     { key: 'Reports', icon: 'bar_chart' },
   ];
 
@@ -200,14 +203,14 @@ export const StaffDashboardPage: React.FC = () => {
         <div className="p-4 border-t border-light-outline-variant flex flex-col gap-2.5">
           <div className="flex items-center gap-3">
             <span className="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md shrink-0">
-              MR
+              {userProfile.displayName.split(/\s+/).map((part) => part[0] || '').join('').slice(0, 2).toUpperCase()}
             </span>
             <div className="flex flex-col min-w-0">
               <span className="font-label text-label-md text-light-on-surface truncate">
-                Marco Reyes
+                {userProfile.displayName}
               </span>
               <span className="font-label text-label-sm text-light-on-surface-variant truncate">
-                Shift Lead · Katipunan
+                {userProfile.role === 'admin' ? 'Administrator' : 'Staff'} · {userProfile.branch}
               </span>
             </div>
           </div>
@@ -319,7 +322,7 @@ export const StaffDashboardPage: React.FC = () => {
                   Pending Orders
                 </span>
                 <span className="font-headline text-headline-md text-light-primary tabular-nums">
-                  {staffOrders.length + 7}
+                  {staffOrders.filter((order) => order.status !== 'Completed').length}
                 </span>
               </div>
               <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-secondary-container text-light-primary shrink-0">
@@ -421,29 +424,29 @@ export const StaffDashboardPage: React.FC = () => {
 
           {activeNav === 'Inquiries' && (
             <section className="bg-light-surface rounded-xl border border-light-outline-variant p-5 sm:p-6 flex flex-col gap-gutter-md">
-              <h2 className="font-title text-title-lg text-light-on-surface">
-                Bulk School &amp; Custom Quotation Inquiries
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-1">
-                  <span className="font-mono text-label-sm text-light-primary">QT-2026-4102</span>
-                  <span className="font-label text-label-lg text-light-on-surface">
-                    4×8 ft Intramurals Tarpaulin (Eyelets, 13oz)
-                  </span>
-                  <span className="font-body text-body-sm text-light-on-surface-variant">
-                    Ateneo Grade School PTA · Est. ₱720.00
-                  </span>
+              <h2 className="font-title text-title-lg text-light-on-surface">Bulk School &amp; Custom Quotation Inquiries</h2>
+              {quoteRequests.length === 0 && bulkInquiries.length === 0 ? (
+                <p className="py-6 text-center font-body text-body-sm text-light-on-surface-variant">No inquiries yet.</p>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {quoteRequests.map((quote) => (
+                    <article key={quote.quoteId} className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-1">
+                      <span className="font-mono text-label-sm text-light-primary">{quote.quoteId}</span>
+                      <span className="font-label text-label-lg text-light-on-surface">{quote.customerName} · {quote.productType}</span>
+                      <span className="font-body text-body-sm text-light-on-surface-variant">{quote.width} × {quote.height} {quote.unit} · {quote.quantity} pcs · {formatPeso(quote.estimatedTotal)}</span>
+                      <span className="font-body text-body-sm text-light-on-surface-variant">{quote.status} · {new Date(quote.createdAt).toLocaleString()}</span>
+                    </article>
+                  ))}
+                  {bulkInquiries.map((inquiry) => (
+                    <article key={inquiry.inquiryId} className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-1">
+                      <span className="font-mono text-label-sm text-light-primary">{inquiry.inquiryId}</span>
+                      <span className="font-label text-label-lg text-light-on-surface">Bulk inquiry</span>
+                      <span className="font-body text-body-sm text-light-on-surface-variant">Contact: {inquiry.contact}</span>
+                      <span className="font-body text-body-sm text-light-on-surface-variant">{inquiry.status} · {new Date(inquiry.createdAt).toLocaleString()}</span>
+                    </article>
+                  ))}
                 </div>
-                <div className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-1">
-                  <span className="font-mono text-label-sm text-light-primary">BLK-2026-1908</span>
-                  <span className="font-label text-label-lg text-light-on-surface">
-                    45 Sets Senior High &amp; College Kit (Bulk)
-                  </span>
-                  <span className="font-body text-body-sm text-light-on-surface-variant">
-                    Miriam College Senior High · Contact: registrar@mc.edu.ph
-                  </span>
-                </div>
-              </div>
+              )}
             </section>
           )}
 
@@ -490,6 +493,9 @@ export const StaffDashboardPage: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+              {inventoryItems.length === 0 && (
+                <p className="col-span-full py-6 text-center text-light-on-surface-variant">No inventory records yet.</p>
+              )}
               {inventoryItems.map((item) => {
                 const isDrafted = item.poStatus !== 'None';
                 return (

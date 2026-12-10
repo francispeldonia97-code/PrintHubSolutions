@@ -8,7 +8,7 @@ import { randomUUID } from 'node:crypto';
 import { clearSessionCookie, requireAdmin, requireAuth, requireStaff, setSessionCookie, verifySessionUser } from './server/auth.ts';
 import type { AuthenticatedRequest } from './server/auth.ts';
 import { CONTENT_TYPES, MAX_UPLOAD_BYTES, openFile, saveFile } from './server/files.ts';
-import { checkDbConnection, dbStore, getSupabase, normalizeShopName } from './server/db.ts';
+import { checkDbConnection, dbStore, normalizeShopName } from './server/db.ts';
 import type { StoredOrderItem, StoredOrderRecord, StoredUserRecord } from './server/db.ts';
 import type { OrderStatus } from './src/data/catalog.ts';
 
@@ -78,33 +78,11 @@ export async function createApp(): Promise<express.Express> {
   // Health & DB status endpoint (never exposes URI or secrets)
   app.get('/api/health', async (_req: Request, res: Response) => {
     const status = await checkDbConnection();
-    const sessionSecretOk = (process.env.SESSION_SECRET || '').trim().length >= 32;
-    const problems: string[] = [];
-    if (!sessionSecretOk) problems.push('SESSION_SECRET is missing or shorter than 32 characters (login sessions cannot be created).');
-    const tables: Record<string, string> = {};
-    let bucket = 'unchecked';
-    if (status.connected) {
-      const db = getSupabase();
-      for (const t of ['users', 'auth_accounts', 'orders', 'quotes', 'bulk_inquiries', 'inventory', 'team_members', 'print_files']) {
-        const { error } = await db.from(t).select('*', { head: true, count: 'exact' }).limit(1);
-        tables[t] = error ? `error: ${error.message}` : 'ok';
-        if (error) problems.push(`Table ${t}: ${error.message}`);
-      }
-      const { data, error } = await db.storage.getBucket('print-files');
-      bucket = error || !data ? `error: ${error?.message || 'not found'}` : 'ok';
-      if (bucket !== 'ok') problems.push(`Storage bucket print-files: ${error?.message || 'not found'}`);
-    } else if (status.error) {
-      problems.push(status.error);
-    }
-    const ok = status.connected && problems.length === 0;
-    res.status(ok ? 200 : 503).json({
-      ok,
+    res.status(status.connected ? 200 : 503).json({
+      ok: status.connected,
       database: status.connected ? 'supabase' : 'unavailable',
       configured: status.configured,
-      sessionSecretOk,
-      tables,
-      bucket,
-      reason: ok ? null : problems.join(' | '),
+      reason: status.connected ? null : status.error,
     });
   });
 
@@ -119,14 +97,9 @@ export async function createApp(): Promise<express.Express> {
         res.status(400).json({ error: 'Enter a valid name and email, and a password with 8–72 bytes.' });
         return;
       }
-      const existingAccount = await dbStore.findAuthAccountByEmail(email);
-      if (existingAccount) {
-        // An account row with no profile is a leftover from a registration that failed halfway; clear it so the user can retry.
-        if (await dbStore.findUserByUid(existingAccount.uid)) {
-          res.status(409).json({ error: 'An account with this email already exists.' });
-          return;
-        }
-        await dbStore.deleteAuthAccount(existingAccount.uid);
+      if (await dbStore.findAuthAccountByEmail(email)) {
+        res.status(409).json({ error: 'An account with this email already exists.' });
+        return;
       }
 
       const role: StoredUserRecord['role'] = 'customer';
@@ -140,12 +113,7 @@ export async function createApp(): Promise<express.Express> {
       };
       const passwordHash = await bcrypt.hash(password, 12);
       await dbStore.createAuthAccount({ uid, email, passwordHash, createdAt: now });
-      try {
-        await dbStore.upsertUser(profile);
-      } catch (profileError) {
-        await dbStore.deleteAuthAccount(uid).catch(() => {});
-        throw profileError;
-      }
+      await dbStore.upsertUser(profile);
       await setSessionCookie(res, uid);
       res.status(201).json({ user: profile });
     } catch (error) {
@@ -298,6 +266,8 @@ export async function createApp(): Promise<express.Express> {
     const staffOrders = isStaff ? (await dbStore.listAllOrders()).map((order) => ({ ...order, fileAssets: order.items.flatMap((item) => item.fileAssets || []) })) : undefined;
     const inventory = isStaff ? await dbStore.listInventory() : undefined;
     const teamMembers = isAdmin ? await dbStore.listTeamMembers() : undefined;
+    const quotes = isStaff ? await dbStore.listAllQuotes() : undefined;
+    const inquiries = isStaff ? await dbStore.listAllBulkInquiries() : undefined;
 
     res.json({
       user,
@@ -305,6 +275,8 @@ export async function createApp(): Promise<express.Express> {
       staffOrders,
       inventory,
       teamMembers,
+      quotes,
+      inquiries,
     });
   });
 

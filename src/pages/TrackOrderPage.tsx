@@ -64,7 +64,7 @@ export const TrackOrderPage: React.FC = () => {
   const normalizedKey = activeTrackingCode.trim().toUpperCase();
   const currentOrder = trackingOrders[normalizedKey] || null;
 
-  const sampleCodes = Object.keys(trackingOrders).slice(0, 4);
+  const recentOrderCodes = Object.keys(trackingOrders).slice(0, 4);
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -79,7 +79,7 @@ export const TrackOrderPage: React.FC = () => {
     }
   };
 
-  const handleSelectSample = (code: string) => {
+  const handleSelectRecentOrder = (code: string) => {
     setNotFoundCode(null);
     setInputCode(code);
     setActiveTrackingCode(code);
@@ -141,15 +141,15 @@ export const TrackOrderPage: React.FC = () => {
             </p>
           )}
 
-          <div className="flex flex-wrap items-center gap-2">
+          {recentOrderCodes.length > 0 && <div className="flex flex-wrap items-center gap-2">
             <span className="font-label text-label-sm text-light-on-surface-variant">
               Recent order codes:
             </span>
-            {sampleCodes.map((code) => (
+            {recentOrderCodes.map((code) => (
               <button
                 key={code}
                 type="button"
-                onClick={() => handleSelectSample(code)}
+                onClick={() => handleSelectRecentOrder(code)}
                 className={`px-3 py-1 rounded-full border font-mono text-mono-md transition-colors cursor-pointer ${
                   currentOrder?.orderId === code
                     ? 'bg-light-secondary-container border-light-primary text-light-primary'
@@ -159,7 +159,7 @@ export const TrackOrderPage: React.FC = () => {
                 {code}
               </button>
             ))}
-          </div>
+          </div>}
         </div>
       </section>
 
