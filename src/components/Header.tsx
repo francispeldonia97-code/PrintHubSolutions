@@ -19,6 +19,10 @@ export const Header: React.FC = () => {
   const shopsRef = useRef<HTMLDivElement | null>(null);
   const accountRef = useRef<HTMLDivElement | null>(null);
 
+  const role = sessionUser ? userProfile.role : undefined;
+  const isStaff = role === 'staff' || role === 'admin';
+  const isAdmin = role === 'admin';
+
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       const target = e.target as Node;
@@ -56,17 +60,32 @@ export const Header: React.FC = () => {
     navigate(nextRoute);
   };
 
+  const goFromAccount = (nextRoute: AppRoute) => {
+    setAccountOpen(false);
+    navigate(nextRoute);
+  };
+
+  const goFromMobile = (nextRoute: AppRoute) => {
+    setMobileMenuOpen(false);
+    navigate(nextRoute);
+  };
+
   const buttonLabel = sessionUser
     ? userProfile.displayName.split(' ')[0]
     : route === 'customer'
       ? userProfile.displayName
       : 'Login';
 
+  const menuItemClass =
+    'w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-left font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low transition-colors';
+
+  const mobileItemClass =
+    'px-3 py-2 rounded-md text-left font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low';
+
   return (
     <header className="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20 gap-gutter-md">
-          {/* Brand Logo */}
           <button
             type="button"
             onClick={() => navigate('home')}
@@ -87,7 +106,6 @@ export const Header: React.FC = () => {
             </span>
           </button>
 
-          {/* Desktop Navigation */}
           <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-gutter-lg">
             <div className="relative" ref={shopsRef}>
               <button
@@ -175,7 +193,6 @@ export const Header: React.FC = () => {
             </button>
           </nav>
 
-          {/* Header Actions: Cart & Login/Portal + Mobile Toggle */}
           <div className="flex items-center gap-gutter-sm shrink-0">
             <button
               type="button"
@@ -217,58 +234,36 @@ export const Header: React.FC = () => {
 
               {accountOpen && (
                 <div className="absolute right-0 mt-2 w-60 rounded-lg bg-light-surface border border-light-outline-variant shadow-lg p-2 z-40">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAccountOpen(false);
-                      navigate('auth');
-                    }}
-                    className="w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-left font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low transition-colors"
-                  >
+                  <button type="button" onClick={() => goFromAccount('auth')} className={menuItemClass}>
                     <span className="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">
                       login
                     </span>
                     <span>{sessionUser ? 'Account & Sign out' : 'Sign in / Register'}</span>
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAccountOpen(false);
-                      navigate('customer');
-                    }}
-                    className="w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-left font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low transition-colors"
-                  >
-                    <span className="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">
-                      person
-                    </span>
-                    <span>Customer Dashboard</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAccountOpen(false);
-                      navigate('staff');
-                    }}
-                    className="w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-left font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low transition-colors"
-                  >
-                    <span className="material-symbols-outlined text-accent-teal text-[18px]" aria-hidden="true">
-                      badge
-                    </span>
-                    <span>Staff Portal</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAccountOpen(false);
-                      navigate('admin');
-                    }}
-                    className="w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-left font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low transition-colors"
-                  >
-                    <span className="material-symbols-outlined text-accent-pink text-[18px]" aria-hidden="true">
-                      admin_panel_settings
-                    </span>
-                    <span>Super Admin</span>
-                  </button>
+                  {sessionUser && (
+                    <button type="button" onClick={() => goFromAccount('customer')} className={menuItemClass}>
+                      <span className="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">
+                        person
+                      </span>
+                      <span>Customer Dashboard</span>
+                    </button>
+                  )}
+                  {isStaff && (
+                    <button type="button" onClick={() => goFromAccount('staff')} className={menuItemClass}>
+                      <span className="material-symbols-outlined text-accent-teal text-[18px]" aria-hidden="true">
+                        badge
+                      </span>
+                      <span>Staff Portal</span>
+                    </button>
+                  )}
+                  {isAdmin && (
+                    <button type="button" onClick={() => goFromAccount('admin')} className={menuItemClass}>
+                      <span className="material-symbols-outlined text-accent-pink text-[18px]" aria-hidden="true">
+                        admin_panel_settings
+                      </span>
+                      <span>Super Admin</span>
+                    </button>
+                  )}
                 </div>
               )}
             </div>
@@ -287,7 +282,6 @@ export const Header: React.FC = () => {
           </div>
         </div>
 
-        {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
           <div className="md:hidden border-t border-light-outline-variant py-4 flex flex-col gap-gutter-sm">
             <div className="px-3 py-1 font-label text-label-sm text-light-on-surface-variant">
@@ -307,64 +301,40 @@ export const Header: React.FC = () => {
             <div className="border-t border-light-outline-variant my-1" />
             <button
               type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                navigate('track');
-              }}
+              onClick={() => goFromMobile('track')}
               className="px-3 py-2 rounded-md text-left font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low"
             >
               Track Order
             </button>
             <button
               type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                navigate('checkout');
-              }}
+              onClick={() => goFromMobile('checkout')}
               className="px-3 py-2 rounded-md text-left font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low"
             >
               Checkout ({cartCount})
             </button>
             <button
               type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                navigate('auth');
-              }}
+              onClick={() => goFromMobile('auth')}
               className="px-3 py-2 rounded-md text-left font-label text-label-lg text-light-primary hover:bg-light-surface-container-low"
             >
               {sessionUser ? 'Account' : 'Login / Register'}
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                navigate('customer');
-              }}
-              className="px-3 py-2 rounded-md text-left font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low"
-            >
-              Customer Dashboard
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                navigate('staff');
-              }}
-              className="px-3 py-2 rounded-md text-left font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low"
-            >
-              Staff Portal
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                navigate('admin');
-              }}
-              className="px-3 py-2 rounded-md text-left font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low"
-            >
-              Super Admin
-            </button>
+            {sessionUser && (
+              <button type="button" onClick={() => goFromMobile('customer')} className={mobileItemClass}>
+                Customer Dashboard
+              </button>
+            )}
+            {isStaff && (
+              <button type="button" onClick={() => goFromMobile('staff')} className={mobileItemClass}>
+                Staff Portal
+              </button>
+            )}
+            {isAdmin && (
+              <button type="button" onClick={() => goFromMobile('admin')} className={mobileItemClass}>
+                Super Admin
+              </button>
+            )}
           </div>
         )}
       </div>

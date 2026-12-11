@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { CartDrawer } from './components/CartDrawer';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { AppRoute } from './data/catalog';
 import { AppProvider, useApp } from './context/AppContext';
 import { AuthPage } from './pages/AuthPage';
 import { CheckoutPage } from './pages/CheckoutPage';
@@ -16,8 +17,32 @@ import { StickerTarpaulinPage } from './pages/StickerTarpaulinPage';
 import { SuperAdminDashboardPage } from './pages/SuperAdminDashboardPage';
 import { TrackOrderPage } from './pages/TrackOrderPage';
 
+const ROLE_ACCESS: Partial<Record<AppRoute, string[]>> = {
+  staff: ['staff', 'admin'],
+  admin: ['admin'],
+};
+
 const AppContent: React.FC = () => {
-  const { route } = useApp();
+  const { route, navigate, sessionUser, userProfile, authLoading } = useApp();
+  console.log({ route, authLoading, hasSession: !!sessionUser, role: userProfile.role });
+  const allowedRoles = ROLE_ACCESS[route];
+const waiting = authLoading && !sessionUser;
+const hasAccess =
+  !allowedRoles || (!!sessionUser && allowedRoles.includes(userProfile.role));
+
+useEffect(() => {
+  if (allowedRoles && !waiting && !hasAccess) {
+    navigate(sessionUser ? 'home' : 'auth');
+  }
+}, [allowedRoles, waiting, hasAccess, sessionUser, navigate]);
+
+if (allowedRoles && (waiting || !hasAccess)) {
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-light-surface text-light-on-surface-variant font-body">
+      Loading…
+    </div>
+  );
+}
 
   if (route === 'staff') {
     return (

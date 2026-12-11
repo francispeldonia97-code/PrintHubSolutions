@@ -73,6 +73,7 @@ interface AppContextValue {
   authError: string | null;
   userProfile: UserProfileData;
   userPrivate: UserPrivateData;
+  authLoading: boolean;
   isSuperAdmin: boolean;
   isStaffUser: boolean;
   signInWithEmail: (email: string, password: string) => Promise<void>;
@@ -227,7 +228,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [sessionUser, setSessionUser] = useState<SessionUser | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
-
+  const [authLoading, setAuthLoading] = useState(true);
   const [userProfile, setUserProfile] = useState<UserProfileData>(DEFAULT_PROFILE);
   const [userPrivate, setUserPrivate] = useState<UserPrivateData>(DEFAULT_PRIVATE);
 
@@ -672,6 +673,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     authError,
     userProfile,
     userPrivate,
+    authLoading,
     isSuperAdmin,
     isStaffUser,
     signInWithEmail,
