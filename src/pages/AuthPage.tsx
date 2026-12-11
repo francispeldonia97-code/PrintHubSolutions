@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { UserProfileData, useApp } from '../context/AppContext';
 
 export const AuthPage: React.FC = () => {
@@ -8,11 +8,16 @@ export const AuthPage: React.FC = () => {
     userProfile,
     signInWithEmail,
     registerWithEmail,
+    fetchSetupStatus,
+    setupFirstAdmin,
     signOutUser,
     navigate,
   } = useApp();
 
-  const [mode, setMode] = useState<'signin' | 'register'>('signin');
+  const [mode, setMode] = useState<'signin' | 'register' | 'setup'>('signin');
+  const [needsSetup, setNeedsSetup] = useState(false);
+  const [setupKeyConfigured, setSetupKeyConfigured] = useState(true);
+  const [setupKey, setSetupKey] = useState('');
   const [signinEmail, setSigninEmail] = useState('');
   const [signinPassword, setSigninPassword] = useState('');
   const [regName, setRegName] = useState('');
@@ -25,6 +30,16 @@ export const AuthPage: React.FC = () => {
   const [busy, setBusy] = useState(false);
   const [formNotice, setFormNotice] = useState<string | null>(null);
 
+  useEffect(() => {
+    let active = true;
+    void fetchSetupStatus().then((status) => {
+      if (!active) return;
+      setNeedsSetup(status.needsSetup);
+      setSetupKeyConfigured(status.setupKeyConfigured);
+    });
+    return () => { active = false; };
+  }, [fetchSetupStatus]);
+
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     setFormNotice(null);
@@ -32,6 +47,13 @@ export const AuthPage: React.FC = () => {
     try {
       if (mode === 'signin') {
         await signInWithEmail(signinEmail.trim(), signinPassword);
+      } else if (mode === 'setup') {
+        await setupFirstAdmin({
+          displayName: regName.trim(),
+          email: regEmail.trim(),
+          password: regPassword,
+          setupKey: setupKey.trim(),
+        });
       } else {
         await registerWithEmail({
           displayName: regName.trim(),
@@ -76,19 +98,21 @@ export const AuthPage: React.FC = () => {
 
         <div className="flex flex-col gap-1 text-center">
           <h1 className="font-headline text-headline-md text-light-on-surface text-balance">
-            {mode === 'register' ? 'Create your PrintHub account' : 'Sign in to PrintHub'}
+            {mode === 'setup' ? 'Create the administrator account' : mode === 'register' ? 'Create your PrintHub account' : 'Sign in to PrintHub'}
           </h1>
           <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
-            {mode === 'register'
-              ? 'Save school supply lists, reorder prints, and track deliveries.'
-              : 'Access your active orders, saved school lists, and official receipts.'}
+            {mode === 'setup'
+              ? 'One-time setup. This can only be done once; after that, administrators create other admin accounts from the dashboard.'
+              : mode === 'register'
+                ? 'Save school supply lists, reorder prints, and track deliveries.'
+                : 'Access your active orders, saved school lists, and official receipts.'}
           </p>
         </div>
 
         <div
           role="tablist"
           aria-label="Authentication mode"
-          className="grid grid-cols-2 p-1 rounded-full bg-light-surface-container-low border border-light-outline-variant"
+          className={`grid ${needsSetup ? 'grid-cols-3' : 'grid-cols-2'} p-1 rounded-full bg-light-surface-container-low border border-light-outline-variant`}
         >
           <button
             role="tab"
@@ -112,7 +136,26 @@ export const AuthPage: React.FC = () => {
           >
             Create account
           </button>
+          {needsSetup && (
+            <button
+              role="tab"
+              type="button"
+              aria-selected={mode === 'setup'}
+              onClick={() => { setMode('setup'); setFormNotice(null); }}
+              className={`py-2.5 px-4 rounded-full font-label text-label-md transition-colors duration-state-change cursor-pointer ${
+                mode === 'setup' ? 'bg-light-primary text-light-on-primary' : 'text-light-on-surface-variant hover:text-light-on-surface'
+              }`}
+            >
+              Admin setup
+            </button>
+          )}
         </div>
+
+        {mode === 'setup' && !setupKeyConfigured && (
+          <div role="status" className="px-4 py-3 rounded-lg font-body text-body-sm bg-light-error-container text-light-on-error-container">
+            Setup is disabled until ADMIN_SETUP_KEY is set on the server.
+          </div>
+        )}
 
         {(authError || formNotice) && (
           <div role="status" className="px-4 py-3 rounded-lg font-body text-body-sm bg-light-error-container text-light-on-error-container">
@@ -121,6 +164,13 @@ export const AuthPage: React.FC = () => {
         )}
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-gutter-md">
+          {mode === 'setup' && (
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="setup-name" className="font-label text-label-md text-light-on-surface">Full name</label>
+              <input id="setup-name" type="text" required maxLength={100} value={regName} onChange={(e) => setRegName(e.target.value)} placeholder="Your full name" className="w-full rounded-md border border-light-outline-variant bg-light-surface px-4 py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary" />
+            </div>
+          )}
+
           {mode === 'register' && (
             <>
               <div className="flex flex-col gap-1.5">
@@ -170,8 +220,15 @@ export const AuthPage: React.FC = () => {
             </div>
           </div>
 
+          {mode === 'setup' && (
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="setup-key" className="font-label text-label-md text-light-on-surface">Setup key</label>
+              <input id="setup-key" type="password" required maxLength={200} value={setupKey} onChange={(e) => setSetupKey(e.target.value)} placeholder="The ADMIN_SETUP_KEY set on the server" className="w-full rounded-md border border-light-outline-variant bg-light-surface px-4 py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary" />
+            </div>
+          )}
+
           <button type="submit" disabled={busy} className="w-full mt-2 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
-            <span>{busy ? 'Please wait...' : mode === 'signin' ? 'Sign in with email' : 'Create account'}</span>
+            <span>{busy ? 'Please wait...' : mode === 'signin' ? 'Sign in with email' : mode === 'setup' ? 'Create administrator' : 'Create account'}</span>
           </button>
         </form>
 
@@ -184,8 +241,12 @@ export const AuthPage: React.FC = () => {
             </button>
           </div>
           <div className="flex items-center justify-between text-light-on-surface-variant">
-            <button type="button" onClick={() => navigate('staff')} className="font-label text-label-sm hover:text-light-primary underline cursor-pointer">Staff Portal</button>
-            <button type="button" onClick={() => navigate('admin')} className="font-label text-label-sm hover:text-light-primary underline cursor-pointer">Super Admin Dashboard</button>
+            {sessionUser && (userProfile.role === 'staff' || userProfile.role === 'admin') && (
+              <button type="button" onClick={() => navigate('staff')} className="font-label text-label-sm hover:text-light-primary underline cursor-pointer">Staff Portal</button>
+            )}
+            {sessionUser && userProfile.role === 'admin' && (
+              <button type="button" onClick={() => navigate('admin')} className="font-label text-label-sm hover:text-light-primary underline cursor-pointer">Admin Dashboard</button>
+            )}
           </div>
         </div>
       </div>

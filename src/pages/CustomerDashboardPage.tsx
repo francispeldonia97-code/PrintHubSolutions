@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useApp } from '../context/AppContext';
+import { printReceipt } from '../lib/print';
 import {
   ShopName,
   formatPeso,
@@ -372,7 +373,14 @@ export const CustomerDashboardPage: React.FC = () => {
                       <td className="px-6 py-4 font-label text-label-md text-light-on-surface tabular-nums">
                         {formatPeso(row.total)}
                       </td>
-                      <td className="px-6 py-4 text-right">
+                      <td className="px-6 py-4 text-right whitespace-nowrap">
+                        <button
+                          type="button"
+                          onClick={() => void printReceipt(row).catch(() => window.alert('Unable to open the print dialog.'))}
+                          className="mr-4 font-label text-label-md text-light-primary hover:underline cursor-pointer"
+                        >
+                          Print receipt
+                        </button>
                         <button
                           type="button"
                           onClick={() => navigate(row.shop === 'Document Printing' ? 'documents' : row.shop === 'SnapPrintPH' ? 'snapprint' : row.shop === 'Sticker & Tarpaulin' ? 'stickers' : row.shop === 'SchoolMate Supplies' ? 'schoolmate' : 'home')}

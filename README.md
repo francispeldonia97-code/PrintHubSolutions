@@ -25,7 +25,7 @@ See `DEPLOYMENT_CHECKLIST.md` for the full setup. Add every required environment
 ## Important production limitations
 
 - Email address verification and self-service password reset are not implemented yet. Do not open public registration to real customers until email verification and account recovery are added.
-- New registrations are always customers. Promote the first owner account to `admin` directly in the Supabase Table Editor (`users` table). Staff accounts must also be provisioned by an administrator in Supabase; the public registration form cannot grant elevated roles.
+- New registrations are always customers. The first admin is created once from the **Admin setup** tab on the login page, using the `ADMIN_SETUP_KEY` environment variable; that tab disappears as soon as an admin exists. After that, admins create other admin accounts from the Super Admin dashboard (Team → Add admin). The public registration form cannot grant elevated roles.
 - Payment collection is not integrated with a payment gateway. GCash/Maya/bank references require manual staff verification.
 - Inventory and team collections start empty. Add real branch, inventory, and staff data before relying on those dashboards.
 - Uploaded files are stored in Supabase Storage and count toward your project's storage quota. Only staff and admin accounts can download them.

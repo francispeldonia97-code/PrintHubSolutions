@@ -4,12 +4,12 @@ import express from 'express';
 import type { NextFunction, Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import rateLimit from 'express-rate-limit';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import { clearSessionCookie, requireAdmin, requireAuth, requireStaff, setSessionCookie, verifySessionUser } from './server/auth.ts';
 import type { AuthenticatedRequest } from './server/auth.ts';
 import { CONTENT_TYPES, MAX_UPLOAD_BYTES, openFile, saveFile } from './server/files.ts';
-import { checkDbConnection, dbStore, normalizeShopName } from './server/db.ts';
-import type { StoredOrderItem, StoredOrderRecord, StoredUserRecord } from './server/db.ts';
+import { AdminExistsError, checkDbConnection, dbStore, DuplicateEmailError, normalizeShopName } from './server/db.ts';
+import type { StoredOrderItem, StoredOrderRecord } from './server/db.ts';
 import type { OrderStatus } from './src/data/catalog.ts';
 
 const VALID_ORDER_CODE = /^[A-Z0-9-]{4,32}$/;
@@ -65,13 +65,56 @@ function paymentLabelForMethod(method: 'gcash' | 'maya' | 'bank' | 'card' | 'cas
   }
 }
 
+function parseNewAdminBody(body: Record<string, unknown> | undefined):
+  | { ok: true; displayName: string; email: string; phone: string; password: string }
+  | { ok: false } {
+  const displayName = sanitizeString(body?.displayName, 100);
+  const email = sanitizeString(body?.email, 160).toLowerCase();
+  const phone = sanitizeString(body?.phone, 40);
+  const password = typeof body?.password === 'string' ? body.password : '';
+  if (
+    !displayName ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+    password.length < 8 ||
+    new TextEncoder().encode(password).length > 72
+  ) {
+    return { ok: false };
+  }
+  return { ok: true, displayName, email, phone, password };
+}
+
+function setupKeyMatches(provided: unknown): boolean {
+  const expected = process.env.ADMIN_SETUP_KEY || '';
+  if (!expected || typeof provided !== 'string') return false;
+  const a = createHash('sha256').update(provided).digest();
+  const b = createHash('sha256').update(expected).digest();
+  return timingSafeEqual(a, b);
+}
+
 export async function createApp(): Promise<express.Express> {
   const app = express();
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '1mb' }));
-  const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false });
-  app.use('/api/auth/login', authLimiter);
-  app.use('/api/auth/register', authLimiter);
+  // Separate limits so registering and logging in don't use up each other's allowance.
+  // Successful logins aren't counted; only failed attempts count toward the limit.
+  const loginLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+    skipSuccessfulRequests: true,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { error: 'Too many failed login attempts. Please wait 15 minutes and try again.' },
+  });
+  const registerLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { error: 'Too many sign-up attempts. Please wait 15 minutes and try again.' },
+  });
+  app.use('/api/auth/login', loginLimiter);
+  app.use('/api/auth/register', registerLimiter);
+  app.use('/api/setup', registerLimiter);
 
   // Supabase is called lazily by the first data operation. No in-memory production fallback.
 
@@ -102,27 +145,99 @@ export async function createApp(): Promise<express.Express> {
         return;
       }
 
-      const role: StoredUserRecord['role'] = 'customer';
-      const finalAccountType: StoredUserRecord['accountType'] = accountType;
+      // New registrations are always customers; the database function enforces this.
       const uid = randomUUID();
-      const now = new Date().toISOString();
-      const profile: StoredUserRecord = {
-        uid, displayName, email, phone, address: '', preferredBranch: 'Main Branch',
-        role, accountType: finalAccountType, branch: 'Main Branch',
-        status: 'Active', createdAt: now, updatedAt: now,
-      };
       const passwordHash = await bcrypt.hash(password, 12);
-      await dbStore.createAuthAccount({ uid, email, passwordHash, createdAt: now });
-      await dbStore.upsertUser(profile);
+      const profile = await dbStore.createAccount({ uid, email, passwordHash, displayName, phone, accountType });
       await setSessionCookie(res, uid);
       res.status(201).json({ user: profile });
     } catch (error) {
-  console.error('Registration failed:', error);
-  res.status(503).json({
-    error: 'Registration is temporarily unavailable. Please try again.',
-    debug: error instanceof Error ? error.message : String(error),
+      if (error instanceof DuplicateEmailError) {
+        res.status(409).json({ error: 'An account with this email already exists.' });
+        return;
+      }
+      console.error('Registration failed:', error);
+      res.status(503).json({ error: 'Registration is temporarily unavailable. Please try again.' });
+    }
   });
-}
+
+  // One-time setup: is the very first admin account still to be created?
+  app.get('/api/setup/status', async (_req: Request, res: Response) => {
+    try {
+      const exists = await dbStore.adminExists();
+      res.json({ needsSetup: !exists, setupKeyConfigured: Boolean(process.env.ADMIN_SETUP_KEY) });
+    } catch (error) {
+      console.error('Setup status failed:', error);
+      res.json({ needsSetup: false, setupKeyConfigured: false });
+    }
+  });
+
+  // One-time setup: create the first admin. Works only while no admin exists.
+  app.post('/api/setup/admin', async (req: Request, res: Response) => {
+    try {
+      if (!process.env.ADMIN_SETUP_KEY) {
+        res.status(503).json({ error: 'First-time setup is disabled. Set ADMIN_SETUP_KEY on the server first.' });
+        return;
+      }
+      if (await dbStore.adminExists()) {
+        res.status(409).json({ error: 'Setup is already complete. An administrator already exists.' });
+        return;
+      }
+      if (!setupKeyMatches(req.body?.setupKey)) {
+        res.status(403).json({ error: 'Invalid setup key.' });
+        return;
+      }
+      const parsed = parseNewAdminBody(req.body);
+      if (!parsed.ok) {
+        res.status(400).json({ error: 'Enter a valid name and email, and a password with 8–72 bytes.' });
+        return;
+      }
+      const uid = randomUUID();
+      const passwordHash = await bcrypt.hash(parsed.password, 12);
+      const user = await dbStore.createAdminAccount(
+        { uid, email: parsed.email, passwordHash, displayName: parsed.displayName, phone: parsed.phone },
+        true
+      );
+      await setSessionCookie(res, uid);
+      res.status(201).json({ user });
+    } catch (error) {
+      if (error instanceof AdminExistsError) {
+        res.status(409).json({ error: 'Setup is already complete. An administrator already exists.' });
+        return;
+      }
+      if (error instanceof DuplicateEmailError) {
+        res.status(409).json({ error: 'An account with this email already exists.' });
+        return;
+      }
+      console.error('Admin setup failed:', error);
+      res.status(503).json({ error: 'Setup is temporarily unavailable. Please try again.' });
+    }
+  });
+
+  // Admin-only: create another admin account.
+  app.post('/api/admin/admins', requireAuth, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      const parsed = parseNewAdminBody(req.body);
+      if (!parsed.ok) {
+        res.status(400).json({ error: 'Enter a valid name and email, and a password with 8–72 bytes.' });
+        return;
+      }
+      const uid = randomUUID();
+      const passwordHash = await bcrypt.hash(parsed.password, 12);
+      const user = await dbStore.createAdminAccount(
+        { uid, email: parsed.email, passwordHash, displayName: parsed.displayName, phone: parsed.phone },
+        false
+      );
+      const member = await dbStore.findTeamMemberById(`mem-${user.uid}`);
+      res.status(201).json({ user, member });
+    } catch (error) {
+      if (error instanceof DuplicateEmailError) {
+        res.status(409).json({ error: 'An account with this email already exists.' });
+        return;
+      }
+      console.error('Create admin failed:', error);
+      res.status(503).json({ error: 'Could not create the admin account. Please try again.' });
+    }
   });
 
   app.post('/api/auth/login', async (req: Request, res: Response) => {
@@ -195,7 +310,14 @@ export async function createApp(): Promise<express.Express> {
       res.status(404).json({ error: 'File not found.' });
       return;
     }
-    res.attachment(file.filename);
+    // ?inline=1 lets staff preview/print PDFs and common images in the browser.
+    // Other types (Word, HEIC, TIFF) always download.
+    const INLINE_TYPES = new Set(['application/pdf', 'image/jpeg', 'image/png', 'image/webp']);
+    if (req.query.inline === '1' && INLINE_TYPES.has(file.contentType)) {
+      res.set('Content-Disposition', `inline; filename*=UTF-8''${encodeURIComponent(file.filename)}`);
+    } else {
+      res.attachment(file.filename);
+    }
     res.set({
       'Content-Type': file.contentType,
       'Content-Length': String(file.length),
@@ -297,15 +419,22 @@ export async function createApp(): Promise<express.Express> {
       return;
     }
 
-    const updated = await dbStore.updateUserProfileFields(user.uid, {
-      displayName,
-      email,
-      phone,
-      address,
-      preferredBranch,
-    });
-
-    res.json({ user: updated });
+    try {
+      const updated = await dbStore.updateUserProfileFields(user.uid, {
+        displayName,
+        email,
+        phone,
+        address,
+        preferredBranch,
+      });
+      res.json({ user: updated });
+    } catch (error) {
+      if (error instanceof DuplicateEmailError) {
+        res.status(409).json({ error: 'That email is already used by another account.' });
+        return;
+      }
+      throw error;
+    }
   });
 
   // Place a new order
@@ -578,7 +707,7 @@ export async function createApp(): Promise<express.Express> {
     requireAdmin,
     async (req: AuthenticatedRequest, res: Response) => {
       const name = sanitizeString(req.body?.name, 100);
-      const email = sanitizeString(req.body?.email, 160);
+      const email = sanitizeString(req.body?.email, 160).toLowerCase();
       const branch = sanitizeString(req.body?.branch, 100);
 
       if (!name || !email || !branch) {
@@ -618,6 +747,10 @@ export async function createApp(): Promise<express.Express> {
       const target = members.find((m) => m.memberId === memberId);
       if (!target) {
         res.status(404).json({ error: 'Member not found' });
+        return;
+      }
+      if (target.memberId === `mem-${req.authUser!.uid}`) {
+        res.status(400).json({ error: 'You cannot suspend your own account' });
         return;
       }
       if (target.roleLabel === 'Super Admin') {

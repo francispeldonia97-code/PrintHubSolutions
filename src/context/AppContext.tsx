@@ -115,6 +115,9 @@ interface AppContextValue {
   quoteRequests: NonNullable<BootstrapResponse['quotes']>;
   bulkInquiries: NonNullable<BootstrapResponse['inquiries']>;
   addTeamMember: (input: { name: string; email: string; branch: string }) => Promise<void>;
+  createAdminAccount: (input: { displayName: string; email: string; password: string }) => Promise<void>;
+  fetchSetupStatus: () => Promise<{ needsSetup: boolean; setupKeyConfigured: boolean }>;
+  setupFirstAdmin: (input: { displayName: string; email: string; password: string; setupKey: string }) => Promise<void>;
   toggleTeamMemberStatus: (memberId: string) => Promise<void>;
 }
 
@@ -631,6 +634,47 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [sessionUser, isSuperAdmin]
   );
 
+  const fetchSetupStatus = useCallback(async () => {
+    try {
+      return await apiFetch<{ needsSetup: boolean; setupKeyConfigured: boolean }>('/api/setup/status');
+    } catch {
+      return { needsSetup: false, setupKeyConfigured: false };
+    }
+  }, []);
+
+  const setupFirstAdmin = useCallback(
+    async (input: { displayName: string; email: string; password: string; setupKey: string }) => {
+      setAuthError(null);
+      try {
+        const { user } = await apiFetch<{ user: UserProfileData & UserPrivateData }>('/api/setup/admin', {
+          method: 'POST', body: input,
+        });
+        const sessionUser: SessionUser = { uid: user.uid, email: user.email, authenticated: true };
+        setSessionUser(sessionUser);
+        await bootstrapFromApi(sessionUser);
+        navigate('admin');
+      } catch (err) {
+        const message = err instanceof Error ? err.message : 'Unable to complete setup right now.';
+        setAuthError(message);
+        throw err;
+      }
+    },
+    [bootstrapFromApi, navigate]
+  );
+
+  const createAdminAccount = useCallback(
+    async (input: { displayName: string; email: string; password: string }) => {
+      if (!sessionUser?.authenticated || !isSuperAdmin) {
+        throw new Error('Administrator authentication is required to create admin accounts.');
+      }
+      const { member } = await apiFetch<{ member: DirectoryMember | null }>('/api/admin/admins', {
+        method: 'POST', body: input,
+      });
+      if (member) setTeamMembers((prev) => [member, ...prev]);
+    },
+    [sessionUser, isSuperAdmin]
+  );
+
   const addTeamMember = useCallback(
     async (input: { name: string; email: string; branch: string }) => {
       if (!sessionUser?.authenticated || !isSuperAdmin) {
@@ -703,6 +747,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     quoteRequests,
     bulkInquiries,
     addTeamMember,
+    createAdminAccount,
+    fetchSetupStatus,
+    setupFirstAdmin,
     toggleTeamMemberStatus,
   };
 

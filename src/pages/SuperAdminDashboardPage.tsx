@@ -11,6 +11,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
     approvePurchaseOrder,
     teamMembers,
     addTeamMember,
+    createAdminAccount,
     toggleTeamMemberStatus,
     navigate,
     staffOrders,
@@ -26,6 +27,13 @@ export const SuperAdminDashboardPage: React.FC = () => {
   const [newStaffName, setNewStaffName] = useState('');
   const [newStaffEmail, setNewStaffEmail] = useState('');
   const [newStaffBranch, setNewStaffBranch] = useState('Katipunan Ave');
+
+  const [adminFormOpen, setAdminFormOpen] = useState(false);
+  const [newAdminName, setNewAdminName] = useState('');
+  const [newAdminEmail, setNewAdminEmail] = useState('');
+  const [newAdminPassword, setNewAdminPassword] = useState('');
+  const [adminFormMessage, setAdminFormMessage] = useState<{ kind: 'error' | 'success'; text: string } | null>(null);
+  const [adminFormBusy, setAdminFormBusy] = useState(false);
 
   const periodStats = useMemo(() => {
     const now = new Date();
@@ -83,6 +91,27 @@ export const SuperAdminDashboardPage: React.FC = () => {
     const el = document.getElementById(sectionId);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleAddAdminSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAdminFormMessage(null);
+    setAdminFormBusy(true);
+    try {
+      await createAdminAccount({
+        displayName: newAdminName.trim(),
+        email: newAdminEmail.trim(),
+        password: newAdminPassword,
+      });
+      setAdminFormMessage({ kind: 'success', text: `Admin account created for ${newAdminEmail.trim()}. They can sign in right away.` });
+      setNewAdminName('');
+      setNewAdminEmail('');
+      setNewAdminPassword('');
+    } catch (error) {
+      setAdminFormMessage({ kind: 'error', text: error instanceof Error ? error.message : 'Could not create the admin account.' });
+    } finally {
+      setAdminFormBusy(false);
     }
   };
 
@@ -676,8 +705,81 @@ export const SuperAdminDashboardPage: React.FC = () => {
                   </span>
                   <span>Add staff</span>
                 </button>
+                <button
+                  type="button"
+                  onClick={() => { setAdminFormOpen((v) => !v); setAdminFormMessage(null); }}
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full border border-light-primary text-light-primary font-label text-label-lg hover:bg-light-surface-container-low transition-colors cursor-pointer"
+                >
+                  <span className="material-symbols-outlined" style={{ fontSize: 18 }} aria-hidden="true">
+                    admin_panel_settings
+                  </span>
+                  <span>Add admin</span>
+                </button>
               </div>
             </div>
+
+            {/* Inline Add Admin Form */}
+            {adminFormOpen && (
+              <form
+                onSubmit={handleAddAdminSubmit}
+                className="p-5 sm:p-6 bg-light-surface-container-low border-b border-light-outline-variant grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
+              >
+                <div className="flex flex-col gap-1">
+                  <label htmlFor="new-admin-name" className="font-label text-label-sm text-light-on-surface">Full name</label>
+                  <input
+                    id="new-admin-name"
+                    type="text"
+                    required
+                    maxLength={100}
+                    value={newAdminName}
+                    onChange={(e) => setNewAdminName(e.target.value)}
+                    className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm text-light-on-surface"
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <label htmlFor="new-admin-email" className="font-label text-label-sm text-light-on-surface">Email</label>
+                  <input
+                    id="new-admin-email"
+                    type="email"
+                    required
+                    maxLength={160}
+                    value={newAdminEmail}
+                    onChange={(e) => setNewAdminEmail(e.target.value)}
+                    className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm text-light-on-surface"
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <label htmlFor="new-admin-password" className="font-label text-label-sm text-light-on-surface">Temporary password</label>
+                  <input
+                    id="new-admin-password"
+                    type="password"
+                    required
+                    minLength={8}
+                    maxLength={72}
+                    autoComplete="new-password"
+                    placeholder="At least 8 characters"
+                    value={newAdminPassword}
+                    onChange={(e) => setNewAdminPassword(e.target.value)}
+                    className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm text-light-on-surface"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={adminFormBusy}
+                  className="py-2.5 px-4 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container disabled:opacity-50 cursor-pointer"
+                >
+                  {adminFormBusy ? 'Creating…' : 'Create admin account'}
+                </button>
+                {adminFormMessage && (
+                  <p
+                    role="status"
+                    className={`sm:col-span-4 font-body text-body-sm ${adminFormMessage.kind === 'error' ? 'text-light-error' : 'text-light-primary'}`}
+                  >
+                    {adminFormMessage.text}
+                  </p>
+                )}
+              </form>
+            )}
 
             {/* Inline Add Staff Form */}
             {addFormOpen && (

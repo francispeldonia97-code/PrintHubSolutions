@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useApp } from '../context/AppContext';
+import { printJobTicket, printUploadedFile } from '../lib/print';
 import {
   OrderStatus,
   SCHOOLMATE_PRODUCTS,
@@ -95,6 +96,27 @@ export const StaffDashboardPage: React.FC = () => {
     () => staffOrders.filter((o) => o.status === 'Verify Payment').length,
     [staffOrders]
   );
+  const [printNotice, setPrintNotice] = useState<string | null>(null);
+
+  const handlePrintFile = async (file: Parameters<typeof printUploadedFile>[0]) => {
+    setPrintNotice(null);
+    try {
+      const message = await printUploadedFile(file);
+      if (message) setPrintNotice(message);
+    } catch (error) {
+      setPrintNotice(error instanceof Error ? error.message : 'Unable to print this file.');
+    }
+  };
+
+  const handlePrintTicket = async (order: Parameters<typeof printJobTicket>[0]) => {
+    setPrintNotice(null);
+    try {
+      await printJobTicket(order);
+    } catch (error) {
+      setPrintNotice(error instanceof Error ? error.message : 'Unable to print the job ticket.');
+    }
+  };
+
   const printQueueCount = useMemo(
     () => staffOrders.filter((o) => o.status === 'Queued' || o.status === 'Printing').length,
     [staffOrders]
@@ -583,6 +605,18 @@ export const StaffDashboardPage: React.FC = () => {
               </div>
             </div>
 
+            {printNotice && (
+              <div
+                role="status"
+                className="mx-5 mt-4 px-4 py-3 rounded-lg bg-light-secondary-container text-light-on-secondary-container font-body text-body-sm flex items-start justify-between gap-3"
+              >
+                <span>{printNotice}</span>
+                <button type="button" onClick={() => setPrintNotice(null)} className="font-label text-label-sm underline cursor-pointer shrink-0">
+                  Dismiss
+                </button>
+              </div>
+            )}
+
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
@@ -651,17 +685,31 @@ export const StaffDashboardPage: React.FC = () => {
                             <div>{row.jobItems}</div>
                             {row.fileAssets && row.fileAssets.length > 0 && (
                               <div className="mt-2 flex flex-wrap gap-2">
-                                {row.fileAssets.map((asset, index) => (
-                                  <a
-                                    key={`${row.orderId}-file-${index}`}
-                                    href={`/api/uploads/access?publicId=${encodeURIComponent(asset.publicId)}&resourceType=${asset.resourceType}&format=${encodeURIComponent(asset.format || '')}`}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="text-xs text-light-primary underline"
-                                  >
-                                    Open {asset.originalFilename || `file ${index + 1}`}
-                                  </a>
-                                ))}
+
+{row.fileAssets.map((asset, index) => (
+  <div
+    key={`${row.orderId}-file-${index}`}
+    className="flex items-center gap-2"
+  >
+    <a
+      href={`/api/uploads/access?publicId=${encodeURIComponent(asset.publicId)}&resourceType=${asset.resourceType}&format=${encodeURIComponent(asset.format || '')}`}
+      target="_blank"
+      rel="noreferrer"
+      className="text-xs text-light-primary underline"
+    >
+      Open {asset.originalFilename || `file ${index + 1}`}
+    </a>
+
+    <button
+      type="button"
+      onClick={() => void handlePrintFile(asset)}
+      className="text-xs text-light-primary underline cursor-pointer"
+    >
+      Print
+    </button>
+  </div>
+))}
+
                               </div>
                             )}
                           </td>
@@ -681,6 +729,13 @@ export const StaffDashboardPage: React.FC = () => {
                             </span>
                           </td>
                           <td className="px-5 py-4 text-right">
+                            <button
+                              type="button"
+                              onClick={() => void handlePrintTicket(row)}
+                              className="mr-2 px-3 py-1.5 rounded-full border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-surface-container-low whitespace-nowrap cursor-pointer"
+                            >
+                              Print ticket
+                            </button>
                             <button
                               type="button"
                               disabled={row.status === 'Completed'}

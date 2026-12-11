@@ -158,6 +158,26 @@ function fromRows<T>(rows: Row[] | null | undefined): T[] {
   return (rows || []).map((row) => fromRow<T>(row) as T);
 }
 
+export class DuplicateEmailError extends Error {
+  constructor() {
+    super('An account with this email already exists.');
+    this.name = 'DuplicateEmailError';
+  }
+}
+
+export class AdminExistsError extends Error {
+  constructor() {
+    super('An administrator already exists.');
+    this.name = 'AdminExistsError';
+  }
+}
+
+function throwDbError(error: { message: string; code?: string }): never {
+  if (error.code === '23505') throw new DuplicateEmailError();
+  if (error.code === 'PH001') throw new AdminExistsError();
+  throw new Error(`Supabase error: ${error.message}`);
+}
+
 function check<T>(result: { data: T; error: { message: string } | null }): T {
   if (result.error) throw new Error(`Supabase error: ${result.error.message}`);
   return result.data;
@@ -179,8 +199,59 @@ export const dbStore = {
     return fromRow<StoredAuthAccount>(data);
   },
 
-  async createAuthAccount(account: StoredAuthAccount): Promise<void> {
-    check(await getSupabase().from('auth_accounts').insert(toRow(account)));
+  /** Creates the login and profile rows in one transaction. Throws DuplicateEmailError if the email is taken. */
+  async createAccount(input: {
+    uid: string;
+    email: string;
+    passwordHash: string;
+    displayName: string;
+    phone: string;
+    accountType: StoredUserRecord['accountType'];
+  }): Promise<StoredUserRecord> {
+    const result = await getSupabase().rpc('create_account', {
+      p_uid: input.uid,
+      p_email: input.email.trim().toLowerCase(),
+      p_password_hash: input.passwordHash,
+      p_display_name: input.displayName,
+      p_phone: input.phone,
+      p_account_type: input.accountType,
+    });
+    if (result.error) throwDbError(result.error);
+    return fromRow<StoredUserRecord>(result.data as Row) as StoredUserRecord;
+  },
+
+  async adminExists(): Promise<boolean> {
+    const { count, error } = await getSupabase()
+      .from('users')
+      .select('uid', { head: true, count: 'exact' })
+      .eq('role', 'admin');
+    if (error) throw new Error(`Supabase error: ${error.message}`);
+    return (count ?? 0) > 0;
+  },
+
+  /**
+   * Creates an admin account (login + profile + team row) in one transaction.
+   * With firstOnly, it throws AdminExistsError if any admin already exists.
+   */
+  async createAdminAccount(
+    input: { uid: string; email: string; passwordHash: string; displayName: string; phone: string },
+    firstOnly: boolean
+  ): Promise<StoredUserRecord> {
+    const result = await getSupabase().rpc('create_admin_account', {
+      p_uid: input.uid,
+      p_email: input.email.trim().toLowerCase(),
+      p_password_hash: input.passwordHash,
+      p_display_name: input.displayName,
+      p_phone: input.phone,
+      p_first_only: firstOnly,
+    });
+    if (result.error) throwDbError(result.error);
+    return fromRow<StoredUserRecord>(result.data as Row) as StoredUserRecord;
+  },
+
+  async findTeamMemberById(memberId: string): Promise<DirectoryMember | null> {
+    const data = check(await getSupabase().from('team_members').select('*').eq('member_id', memberId).maybeSingle());
+    return fromRow<DirectoryMember>(data);
   },
 
   async findUserByUid(uid: string): Promise<StoredUserRecord | null> {
@@ -209,27 +280,16 @@ export const dbStore = {
       preferredBranch: string;
     }
   ): Promise<StoredUserRecord | null> {
-    const now = new Date().toISOString();
-    const email = updates.email.trim().toLowerCase();
-    const db = getSupabase();
-    check(await db.from('auth_accounts').update({ email }).eq('uid', uid));
-    const data = check(
-      await db
-        .from('users')
-        .update({
-          display_name: updates.displayName,
-          email,
-          phone: updates.phone,
-          address: updates.address,
-          preferred_branch: updates.preferredBranch,
-          branch: updates.preferredBranch,
-          updated_at: now,
-        })
-        .eq('uid', uid)
-        .select('*')
-        .maybeSingle()
-    );
-    return fromRow<StoredUserRecord>(data);
+    const result = await getSupabase().rpc('update_user_profile', {
+      p_uid: uid,
+      p_display_name: updates.displayName,
+      p_email: updates.email.trim().toLowerCase(),
+      p_phone: updates.phone,
+      p_address: updates.address,
+      p_preferred_branch: updates.preferredBranch,
+    });
+    if (result.error) throwDbError(result.error);
+    return fromRow<StoredUserRecord>(result.data as Row | null);
   },
 
   async findOrdersByOwner(ownerId: string): Promise<StoredOrderRecord[]> {
@@ -339,7 +399,7 @@ export const dbStore = {
   },
 
   async createTeamMember(member: DirectoryMember): Promise<DirectoryMember> {
-    check(await getSupabase().from('team_members').insert(toRow(member)));
+    check(await getSupabase().from('team_members').insert(toRow({ ...member, email: member.email.trim().toLowerCase() })));
     return member;
   },
 

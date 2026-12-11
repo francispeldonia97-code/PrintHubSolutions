@@ -23,6 +23,7 @@ No separate file storage service is needed: uploads go to the private `print-fil
 | `SUPABASE_URL` | Your Supabase Project URL |
 | `SUPABASE_SERVICE_ROLE_KEY` | Your Supabase service_role key |
 | `SESSION_SECRET` | A random secret of at least 32 characters |
+| `ADMIN_SETUP_KEY` | A long random key used once for first-admin setup |
 
 Generate a session secret locally with:
 
@@ -34,16 +35,11 @@ openssl rand -base64 48
 
 ## 3. First-run setup
 
-1. Open the deployed site and register the owner's email/password account.
-2. In Supabase, open **Table Editor → users**.
-3. Find the new user row by email.
-4. Change these columns manually:
-   - `role`: `admin`
-   - `account_type`: `Super Admin`
-   - `branch`: `All Branches`
-5. Sign out and sign back in. The account will now receive the Super Admin dashboard.
-6. Add real staff and inventory records. To provision a staff login, create the user's account first, then update that user's `users` row to `role = staff`, `account_type = Staff`, and the correct `branch`.
-7. Test customer registration, login, logout, order placement, tracking, staff status updates, and file uploads.
+1. Add `ADMIN_SETUP_KEY` (a long random value) to the environment variables and redeploy.
+2. Open the deployed site, go to the login page, and choose the **Admin setup** tab. Enter your name, email, a password, and the setup key. This works only once; the tab disappears after the first admin exists.
+3. You are signed in to the Super Admin dashboard. Create other admins from Team → **Add admin**.
+4. Add real staff and inventory records. To provision a staff login, create the user's account first, then update that user's `users` row to `role = staff`, `account_type = Staff`, and the correct `branch`.
+5. Test customer registration, login, logout, order placement, tracking, staff status updates, and file uploads.
 
 ## 4. API health check
 

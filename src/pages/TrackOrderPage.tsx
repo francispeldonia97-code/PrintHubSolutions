@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { OrderStatus, TrackingOrder, formatPeso } from '../data/catalog';
+import { printReceipt } from '../lib/print';
 
 function paymentDisplayName(method: TrackingOrder['paymentMethod']): string {
   switch (method) {
@@ -184,6 +185,17 @@ export const TrackOrderPage: React.FC = () => {
                 </span>
                 <span>{statusPillLabel(currentOrder.status)}</span>
               </span>
+            </div>
+
+            <div>
+              <button
+                type="button"
+                onClick={() => void printReceipt(currentOrder).catch(() => window.alert('Unable to open the print dialog.'))}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-light-primary text-light-primary font-label text-label-md hover:bg-light-surface-container-low cursor-pointer"
+              >
+                <span className="material-symbols-outlined" style={{ fontSize: 18 }} aria-hidden="true">print</span>
+                <span>Print receipt</span>
+              </button>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
