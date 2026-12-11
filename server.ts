@@ -117,9 +117,12 @@ export async function createApp(): Promise<express.Express> {
       await setSessionCookie(res, uid);
       res.status(201).json({ user: profile });
     } catch (error) {
-      console.error('Registration failed:', error);
-      res.status(503).json({ error: 'Registration is temporarily unavailable. Please try again.' });
-    }
+  console.error('Registration failed:', error);
+  res.status(503).json({
+    error: 'Registration is temporarily unavailable. Please try again.',
+    debug: error instanceof Error ? error.message : String(error),
+  });
+}
   });
 
   app.post('/api/auth/login', async (req: Request, res: Response) => {

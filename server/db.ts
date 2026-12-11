@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import 'dotenv/config';
 import type {
   DirectoryMember,
   InventoryAlertItem,
@@ -85,18 +86,17 @@ export interface StoredBulkInquiryRecord {
 let client: SupabaseClient | null = null;
 let connectionError: string | null = null;
 
-function clean(value: string | undefined): string {
+function  clean(value: string | undefined): string {
   return (value || '').trim().replace(/^['"]|['"]$/g, '').trim();
 }
 
 function redactSecrets(message: string): string {
   return message.replace(/eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g, '[redacted-key]');
 }
-
 export function getSupabase(): SupabaseClient {
   if (client) return client;
-  const url = clean(process.env.SUPABASE_URL);
-  const key = clean(process.env.SUPABASE_SERVICE_ROLE_KEY);
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) {
     connectionError = 'SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are not configured.';
     throw new Error('Database unavailable. Configure SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY before using PrintHub.');
