@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AppRoute, SHOPS } from '../data/catalog';
 import { useApp } from '../context/AppContext';
+import { ThemeToggle } from './ThemeToggle';
 
 export const Header: React.FC = () => {
   const {
@@ -194,6 +195,7 @@ export const Header: React.FC = () => {
           </nav>
 
           <div className="flex items-center gap-gutter-sm shrink-0">
+            <ThemeToggle />
             <button
               type="button"
               onClick={() => setCartDrawerOpen(true)}

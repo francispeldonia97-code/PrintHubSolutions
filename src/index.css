@@ -152,3 +152,59 @@
   direction: ltr;
   vertical-align: middle;
 }
+
+/* Dark mode: the utilities read these variables, so overriding them recolors the whole site. */
+:root { color-scheme: light; }
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-accent-orange-container: #431A07;
+  --color-on-accent-orange-container: #FDBA74;
+  --color-accent-yellow-container: #3B2E05;
+  --color-on-accent-yellow-container: #FDE68A;
+  --color-accent-pink-container: #4A0D2B;
+  --color-on-accent-pink-container: #F9A8D4;
+  --color-accent-teal-container: #06332F;
+  --color-on-accent-teal-container: #99F6E4;
+  --color-light-primary: #ACC7FF;
+  --color-light-on-primary: #002452;
+  --color-light-primary-container: #C9DAFF;
+  --color-light-on-primary-container: #163A70;
+  --color-light-secondary: #BCC6E2;
+  --color-light-on-secondary: #263047;
+  --color-light-secondary-container: #2C3A5A;
+  --color-light-on-secondary-container: #D7E2FF;
+  --color-light-error: #FFB4AB;
+  --color-light-on-error: #690005;
+  --color-light-error-container: #7A0A10;
+  --color-on-error-container: #FFDAD6;
+  --color-light-on-error-container: #FFDAD6;
+  --color-light-background: #121317;
+  --color-light-on-background: #E3E2E7;
+  --color-light-surface: #121317;
+  --color-light-surface-dim: #121317;
+  --color-light-surface-bright: #38393E;
+  --color-light-surface-container-lowest: #0D0E12;
+  --color-light-surface-container-low: #1C1D22;
+  --color-light-surface-container: #222328;
+  --color-light-surface-container-high: #2B2C31;
+  --color-light-surface-container-highest: #35363C;
+  --color-light-on-surface: #E3E2E7;
+  --color-light-surface-variant: #434750;
+  --color-light-on-surface-variant: #C4C6D1;
+  --color-light-outline: #8E909B;
+  --color-light-outline-variant: #3A3D47;
+  --color-light-inverse-surface: #E3E2E7;
+  --color-light-inverse-on-surface: #2F3034;
+  --color-light-inverse-primary: #3F5E96;
+}
+
+/* The footer stays a dark navy band in both modes. */
+:root[data-theme='dark'] .site-footer {
+  --color-light-primary: #0A1C3D;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-surface: #FFFFFF;
+  --color-light-primary-container: #24406E;
+  --color-light-secondary-container: #D7E2FF;
+}

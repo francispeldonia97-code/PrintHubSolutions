@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useApp } from '../context/AppContext';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { formatPeso } from '../data/catalog';
 import { OlapExplorer } from '../components/OlapExplorer';
 
@@ -313,6 +314,10 @@ export const SuperAdminDashboardPage: React.FC = () => {
             </div>
           </div>
 
+          <div className="flex items-center gap-gutter-sm shrink-0">
+          <div className="hidden sm:block">
+              <ThemeToggle />
+            </div>
           {/* Period Selector */}
           <div
             role="group"
@@ -339,6 +344,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
                 {btn.label}
               </button>
             ))}
+          </div>
           </div>
         </header>
 
@@ -394,6 +400,9 @@ export const SuperAdminDashboardPage: React.FC = () => {
             >
               Staff Portal
             </button>
+            <div className="sm:hidden">
+              <ThemeToggle />
+            </div>
           </div>
         )}
 

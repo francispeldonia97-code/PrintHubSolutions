@@ -6,7 +6,7 @@ export const Footer: React.FC = () => {
   const { navigate } = useApp();
 
   return (
-    <footer id="contact" className="bg-light-primary text-light-on-primary">
+    <footer id="contact" className="site-footer bg-light-primary text-light-on-primary">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
           <div className="md:col-span-5 flex flex-col gap-gutter-md">

@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useApp } from '../context/AppContext';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { printJobTicket, printUploadedFile } from '../lib/print';
 import {
   OrderStatus,
@@ -288,6 +289,9 @@ export const StaffDashboardPage: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-gutter-sm shrink-0">
+            <div className="hidden sm:block">
+              <ThemeToggle />
+            </div>
             <button
               type="button"
               onClick={() => navigate('documents')}
@@ -328,6 +332,9 @@ export const StaffDashboardPage: React.FC = () => {
             >
               Back to Storefront
             </button>
+            <div className="sm:hidden">
+              <ThemeToggle />
+            </div>
           </div>
         )}
 
