@@ -98,7 +98,7 @@ export const Header: React.FC = () => {
             </span>
             <span className="flex flex-col">
               <span className="font-title text-title-md text-light-primary leading-tight whitespace-nowrap">
-                PrintHub
+                Campus Print
               </span>
               <span className="font-label text-label-sm text-light-on-surface-variant leading-none whitespace-nowrap">
                 Solutions

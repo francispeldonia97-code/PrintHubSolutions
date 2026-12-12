@@ -562,7 +562,7 @@ export const DocumentPrintingPage: React.FC = () => {
                           check_circle
                         </span>
                         <span className="font-body text-body-sm">
-                          Added to your PrintHub cart.
+                          Added to your Campus Print cart.
                         </span>
                       </div>
                       <button

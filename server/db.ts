@@ -99,7 +99,7 @@ export function getSupabase(): SupabaseClient {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) {
     connectionError = 'SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are not configured.';
-    throw new Error('Database unavailable. Configure SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY before using PrintHub.');
+    throw new Error('Database unavailable. Configure SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY before using Campus Print.');
   }
   client = createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
@@ -165,6 +165,15 @@ export class DuplicateEmailError extends Error {
   }
 }
 
+export class DbRuleError extends Error {
+  status: number;
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = 'DbRuleError';
+    this.status = status;
+  }
+}
+
 export class AdminExistsError extends Error {
   constructor() {
     super('An administrator already exists.');
@@ -175,7 +184,20 @@ export class AdminExistsError extends Error {
 function throwDbError(error: { message: string; code?: string }): never {
   if (error.code === '23505') throw new DuplicateEmailError();
   if (error.code === 'PH001') throw new AdminExistsError();
+  if (error.code === 'PH002') throw new DbRuleError('Team member not found.', 404);
+  if (error.code === 'PH003') throw new DbRuleError('Only staff members can have a login.', 400);
+  if (error.code === 'PH004') throw new DbRuleError('A temporary password is required to create this login.', 400);
   throw new Error(`Supabase error: ${error.message}`);
+}
+
+/** Marks which team entries have a real login account (matched by email). */
+async function attachLoginFlag(members: DirectoryMember[]): Promise<DirectoryMember[]> {
+  if (members.length === 0) return members;
+  const emails = [...new Set(members.map((m) => m.email.trim().toLowerCase()))];
+  const { data, error } = await getSupabase().from('users').select('email').in('email', emails);
+  if (error) throw new Error(`Supabase error: ${error.message}`);
+  const withLogin = new Set(((data as Array<{ email: string }>) || []).map((row) => row.email.trim().toLowerCase()));
+  return members.map((m) => ({ ...m, hasLogin: withLogin.has(m.email.trim().toLowerCase()) }));
 }
 
 function check<T>(result: { data: T; error: { message: string } | null }): T {
@@ -318,7 +340,8 @@ export const dbStore = {
 
   async findTeamMemberById(memberId: string): Promise<DirectoryMember | null> {
     const data = check(await getSupabase().from('team_members').select('*').eq('member_id', memberId).maybeSingle());
-    return fromRow<DirectoryMember>(data);
+    const member = fromRow<DirectoryMember>(data);
+    return member ? (await attachLoginFlag([member]))[0] : null;
   },
 
   async findUserByUid(uid: string): Promise<StoredUserRecord | null> {
@@ -462,7 +485,21 @@ export const dbStore = {
 
   async listTeamMembers(): Promise<DirectoryMember[]> {
     const data = check(await getSupabase().from('team_members').select('*').limit(100));
-    return fromRows<DirectoryMember>(data);
+    return attachLoginFlag(fromRows<DirectoryMember>(data));
+  },
+
+  /** Gives a login-less team entry a real staff login (or links an account that already exists). */
+  async createLoginForMember(memberId: string, uid: string, passwordHash: string | null): Promise<DirectoryMember | null> {
+    const result = await getSupabase().rpc('create_login_for_member', {
+      p_uid: uid,
+      p_member_id: memberId,
+      p_password_hash: passwordHash,
+    });
+    if (result.error) throwDbError(result.error);
+    const member = fromRow<DirectoryMember>(
+      check(await getSupabase().from('team_members').select('*').eq('member_id', memberId).maybeSingle())
+    );
+    return member ? (await attachLoginFlag([member]))[0] : null;
   },
 
   async createTeamMember(member: DirectoryMember): Promise<DirectoryMember> {
@@ -485,14 +522,26 @@ export const dbStore = {
       await db.from('team_members').update({ status }).eq('member_id', memberId).select('*').maybeSingle()
     );
     if (existing.roleType === 'Staff') {
+      // Block (or restore) the login by email, and also by account id when the team entry was
+      // created together with the login (member ids look like "mem-<account id>"). The id match
+      // still works if the email on the team entry differs from the one the person signs in with.
       check(
         await db
           .from('users')
           .update({ status, updated_at: now })
           .eq('email', existing.email.trim().toLowerCase())
       );
+      if (memberId.startsWith('mem-')) {
+        check(
+          await db
+            .from('users')
+            .update({ status, updated_at: now })
+            .eq('uid', memberId.slice(4))
+        );
+      }
     }
-    return fromRow<DirectoryMember>(updated);
+    const member = fromRow<DirectoryMember>(updated);
+    return member ? (await attachLoginFlag([member]))[0] : null;
   },
 };
 

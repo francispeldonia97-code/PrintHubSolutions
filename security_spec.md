@@ -1,4 +1,4 @@
-# PrintHub Solutions Security Specification
+# Campus Print Security Specification
 
 ## Authentication
 - Email/password accounts are stored in MongoDB.

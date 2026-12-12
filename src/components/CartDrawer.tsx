@@ -58,7 +58,7 @@ export const CartDrawer: React.FC = () => {
                 </span>
               </span>
               <p className="font-title text-title-md text-light-on-surface">
-                Your PrintHub cart is empty
+                Your Campus Print cart is empty
               </p>
               <p className="font-body text-body-sm text-light-on-surface-variant max-w-xs">
                 Upload a document, customize photo prints, or add school supplies to get started.

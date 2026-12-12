@@ -13,6 +13,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
     teamMembers,
     addTeamMember,
     createAdminAccount,
+    createStaffLogin,
     toggleTeamMemberStatus,
     navigate,
     staffOrders,
@@ -31,6 +32,40 @@ export const SuperAdminDashboardPage: React.FC = () => {
   const [staffFormMessage, setStaffFormMessage] = useState<{ kind: 'error' | 'success'; text: string } | null>(null);
   const [staffFormBusy, setStaffFormBusy] = useState(false);
   const [newStaffBranch, setNewStaffBranch] = useState('Katipunan Ave');
+
+  const [teamActionError, setTeamActionError] = useState<string | null>(null);
+  const [loginTargetId, setLoginTargetId] = useState<string | null>(null);
+  const [loginPassword, setLoginPassword] = useState('');
+  const [loginBusy, setLoginBusy] = useState(false);
+  const [loginNotice, setLoginNotice] = useState<string | null>(null);
+
+  const handleCreateLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!loginTargetId) return;
+    setTeamActionError(null);
+    setLoginNotice(null);
+    setLoginBusy(true);
+    try {
+      await createStaffLogin(loginTargetId, loginPassword);
+      const who = teamMembers.find((m) => m.memberId === loginTargetId);
+      setLoginNotice(`Login ready for ${who?.email ?? 'this staff member'}. They can sign in now and open the Staff Portal.`);
+      setLoginTargetId(null);
+      setLoginPassword('');
+    } catch (error) {
+      setTeamActionError(error instanceof Error ? error.message : 'Could not create the login.');
+    } finally {
+      setLoginBusy(false);
+    }
+  };
+
+  const handleToggleMember = async (memberId: string) => {
+    setTeamActionError(null);
+    try {
+      await toggleTeamMemberStatus(memberId);
+    } catch (error) {
+      setTeamActionError(error instanceof Error ? error.message : 'Could not update this team member.');
+    }
+  };
 
   const [adminFormOpen, setAdminFormOpen] = useState(false);
   const [newAdminName, setNewAdminName] = useState('');
@@ -162,7 +197,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
               </span>
               <span className="flex flex-col">
                 <span className="font-title text-title-md text-light-primary leading-tight">
-                  PrintHub
+                  Campus Print
                 </span>
                 <span className="font-label text-label-sm text-light-on-surface-variant leading-none">
                   Super Admin
@@ -273,7 +308,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
                 Super Admin Overview
               </h1>
               <p className="font-body text-body-sm text-light-on-surface-variant hidden sm:block">
-                All 4 PrintHub Shops · Katipunan, España &amp; Taft Branches
+                All 4 Campus Print Shops · Katipunan, España &amp; Taft Branches
               </p>
             </div>
           </div>
@@ -469,7 +504,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
                   Revenue by Shop
                 </h2>
                 <p className="font-body text-body-sm text-light-on-surface-variant">
-                  Share of total sales across all four PrintHub storefronts
+                  Share of total sales across all four Campus Print storefronts
                 </p>
               </div>
               <span className="font-label text-label-md text-light-primary tabular-nums">
@@ -889,6 +924,64 @@ export const SuperAdminDashboardPage: React.FC = () => {
               </form>
             )}
 
+            {loginNotice && (
+              <div role="status" className="mx-gutter-md sm:mx-gutter-lg mt-gutter-md px-4 py-3 rounded-lg bg-light-secondary-container text-light-primary font-body text-body-sm">
+                {loginNotice}
+              </div>
+            )}
+
+            {loginTargetId && (
+              <form
+                onSubmit={handleCreateLogin}
+                className="p-gutter-md sm:p-gutter-lg bg-light-surface-container-low border-b border-light-outline-variant flex flex-col sm:flex-row sm:items-end gap-gutter-md"
+              >
+                <div className="flex flex-col gap-gutter-xs flex-1">
+                  <label htmlFor="staff-login-password" className="font-label text-label-sm text-light-on-surface">
+                    Temporary password for {teamMembers.find((m) => m.memberId === loginTargetId)?.name} ({teamMembers.find((m) => m.memberId === loginTargetId)?.email})
+                  </label>
+                  <input
+                    id="staff-login-password"
+                    type="password"
+                    minLength={8}
+                    maxLength={72}
+                    autoComplete="new-password"
+                    placeholder="At least 8 characters (leave empty if they already registered)"
+                    value={loginPassword}
+                    onChange={(e) => setLoginPassword(e.target.value)}
+                    className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm text-light-on-surface"
+                  />
+                </div>
+                <div className="flex items-center gap-gutter-sm">
+                  <button
+                    type="submit"
+                    disabled={loginBusy}
+                    className="py-2.5 px-4 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container disabled:opacity-50 cursor-pointer"
+                  >
+                    {loginBusy ? 'Creating…' : 'Create login'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setLoginTargetId(null); setLoginPassword(''); }}
+                    className="py-2.5 px-4 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {teamActionError && (
+              <div
+                role="alert"
+                className="mx-gutter-md sm:mx-gutter-lg mt-gutter-md px-4 py-3 rounded-lg bg-light-error-container text-light-on-error-container font-body text-body-sm flex items-start justify-between gap-gutter-md"
+              >
+                <span>{teamActionError}</span>
+                <button type="button" onClick={() => setTeamActionError(null)} className="font-label text-label-sm underline cursor-pointer shrink-0">
+                  Dismiss
+                </button>
+              </div>
+            )}
+
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
@@ -958,13 +1051,24 @@ export const SuperAdminDashboardPage: React.FC = () => {
                               Owner
                             </span>
                           ) : (
+                            <>
+                            {member.roleType === 'Staff' && member.hasLogin === false && (
+                              <button
+                                type="button"
+                                onClick={() => { setLoginTargetId(member.memberId); setLoginPassword(''); setTeamActionError(null); setLoginNotice(null); }}
+                                className="mr-gutter-md font-label text-label-sm text-light-primary hover:underline cursor-pointer"
+                              >
+                                Create login
+                              </button>
+                            )}
                             <button
                               type="button"
-                              onClick={() => void toggleTeamMemberStatus(member.memberId)}
+                              onClick={() => void handleToggleMember(member.memberId)}
                               className="font-label text-label-sm text-light-primary hover:underline cursor-pointer"
                             >
                               {isSuspended ? 'Activate' : 'Suspend'}
                             </button>
+                            </>
                           )}
                         </td>
                       </tr>

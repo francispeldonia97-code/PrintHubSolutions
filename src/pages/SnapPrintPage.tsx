@@ -439,7 +439,7 @@ export const SnapPrintPage: React.FC = () => {
                           check_circle
                         </span>
                         <span className="font-body text-body-sm">
-                          Added photo prints to your PrintHub cart.
+                          Added photo prints to your Campus Print cart.
                         </span>
                       </div>
                       <button

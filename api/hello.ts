@@ -9,7 +9,7 @@ export default function handler(
   res.setHeader('Content-Type', 'application/json');
 
   res.end(JSON.stringify({
-    message: 'PrintHub API is working!',
+    message: 'Campus Print API is working!',
     method: req.method
   }));
 }

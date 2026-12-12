@@ -57,7 +57,7 @@ export class ErrorBoundary extends React.Component<
               }}
               className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors"
             >
-              Return to PrintHub Home
+              Return to Campus Print Home
             </button>
           </div>
         </div>

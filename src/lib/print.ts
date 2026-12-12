@@ -99,7 +99,7 @@ const PAYMENT_NAMES: Record<TrackingOrder['paymentMethod'], string> = {
 /** Customer-facing order receipt. */
 export function printReceipt(order: TrackingOrder): Promise<void> {
   const body = `
-    <h1>PrintHub Solutions</h1>
+    <h1>Campus Print</h1>
     <div class="muted">Order receipt</div>
     <div class="box">
       <div class="muted">Tracking code</div>
@@ -117,7 +117,7 @@ export function printReceipt(order: TrackingOrder): Promise<void> {
       ${row('Status', order.status)}
       <tr><td class="k">Total</td><td class="total">${esc(formatPeso(order.total))}</td></tr>
     </table>
-    <p class="muted" style="margin-top:20px">Track this order anytime with your tracking code. Thank you for printing with PrintHub.</p>`;
+    <p class="muted" style="margin-top:20px">Track this order anytime with your tracking code. Thank you for printing with Campus Print.</p>`;
   return printInHiddenFrame({ srcdoc: pageHtml(`Receipt ${order.orderId}`, body) });
 }
 
@@ -125,7 +125,7 @@ export function printReceipt(order: TrackingOrder): Promise<void> {
 export function printJobTicket(order: StaffOrderRow): Promise<void> {
   const files = (order.fileAssets || []).map((f) => f.originalFilename || 'file').join(', ');
   const body = `
-    <h1>PrintHub job ticket</h1>
+    <h1>Campus Print job ticket</h1>
     <div class="box">
       <div class="muted">Order</div>
       <div class="code">${esc(order.orderId)}</div>

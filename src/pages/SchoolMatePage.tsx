@@ -48,7 +48,7 @@ export const SchoolMatePage: React.FC = () => {
       quantity: 1,
       unitPrice: price,
     });
-    setToastMessage(`Added "${title}" to your PrintHub cart.`);
+    setToastMessage(`Added "${title}" to your Campus Print cart.`);
   };
 
   return (

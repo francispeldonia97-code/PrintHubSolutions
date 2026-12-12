@@ -106,7 +106,7 @@ export const TrackOrderPage: React.FC = () => {
               Track your order
             </h1>
             <p className="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
-              Enter your PrintHub tracking code to check printing, packing, and pickup or delivery progress.
+              Enter your Campus Print tracking code to check printing, packing, and pickup or delivery progress.
             </p>
           </div>
 

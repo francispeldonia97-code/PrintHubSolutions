@@ -98,7 +98,7 @@ export const AuthPage: React.FC = () => {
 
         <div className="flex flex-col gap-gutter-xs text-center">
           <h1 className="font-headline text-headline-md text-light-on-surface text-balance">
-            {mode === 'setup' ? 'Create the administrator account' : mode === 'register' ? 'Create your PrintHub account' : 'Sign in to PrintHub'}
+            {mode === 'setup' ? 'Create the administrator account' : mode === 'register' ? 'Create your Campus Print account' : 'Sign in to Campus Print'}
           </h1>
           <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
             {mode === 'setup'
@@ -201,7 +201,7 @@ export const AuthPage: React.FC = () => {
             <div className="flex items-center justify-between">
               <label htmlFor={mode === 'signin' ? 'signin-password' : 'reg-password'} className="font-label text-label-md text-light-on-surface">Password</label>
               {mode === 'signin' && (
-                <button type="button" onClick={() => setFormNotice('Password reset is not enabled yet. Please contact the PrintHub administrator for help.')} className="font-label text-label-sm text-light-primary hover:underline cursor-pointer">Forgot password?</button>
+                <button type="button" onClick={() => setFormNotice('Password reset is not enabled yet. Please contact the Campus Print administrator for help.')} className="font-label text-label-sm text-light-primary hover:underline cursor-pointer">Forgot password?</button>
               )}
             </div>
             <div className="relative">

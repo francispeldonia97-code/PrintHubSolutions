@@ -83,6 +83,8 @@ export interface DirectoryMember {
   roleType: 'Staff' | 'Customer';
   branch: string;
   status: 'Active' | 'Suspended';
+  /** True when this person has a real login account. Entries made by the old form do not. */
+  hasLogin?: boolean;
 }
 
 
@@ -109,7 +111,7 @@ export const PHOTOS: Record<PhotoSlot, { src: string; fallbackSrc: string; alt: 
     src: '/images/home/hero.jpg',
     fallbackSrc: IMAGES.hero,
     alt: 'Printed photos, stickers, notebooks and study handouts arranged on a clean desk',
-    label: 'PrintHub Solutions',
+    label: 'Campus Print',
     icon: 'print',
   },
   documents: {

@@ -3,9 +3,9 @@ import { useApp } from '../context/AppContext';
 import { formatPeso } from '../data/catalog';
 
 const INSTRUCTION_MAP: Record<'gcash' | 'maya' | 'bank', string> = {
-  gcash: 'Send payment to GCash: 0917-555-0194 (PrintHub Solutions)',
-  maya: 'Send payment to Maya: 0917-555-0194 (PrintHub Solutions)',
-  bank: 'Transfer to BPI Account: 3049-1182-45 (PrintHub Solutions)',
+  gcash: 'Send payment to GCash: 0917-555-0194 (Campus Print)',
+  maya: 'Send payment to Maya: 0917-555-0194 (Campus Print)',
+  bank: 'Transfer to BPI Account: 3049-1182-45 (Campus Print)',
 };
 
 export const CheckoutPage: React.FC = () => {
@@ -421,7 +421,7 @@ export const CheckoutPage: React.FC = () => {
                         onClick={() => navigate('home', { hashSection: 'shops' })}
                         className="font-label text-label-md text-light-primary underline cursor-pointer"
                       >
-                        Browse PrintHub shops
+                        Browse Campus Print shops
                       </button>
                     </div>
                   ) : (

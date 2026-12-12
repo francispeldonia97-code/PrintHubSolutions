@@ -1,4 +1,4 @@
--- PrintHub Solutions: Supabase (Postgres) schema
+-- Campus Print: Supabase (Postgres) schema
 -- Run this once in Supabase Dashboard -> SQL Editor -> New query -> Run.
 --
 -- The Express server talks to Supabase with the SERVICE ROLE key, which bypasses
@@ -324,6 +324,56 @@ begin
 end;
 $$;
 
+-- Gives an existing team-list entry (made by the old "Add staff" form, which created no login)
+-- a real staff login. If that email already has an account, that account is made staff instead
+-- (an admin is never downgraded). Error codes: PH002 not found, PH003 not staff, PH004 password needed.
+create or replace function public.create_login_for_member(
+  p_uid text,
+  p_member_id text,
+  p_password_hash text default null
+) returns public.users
+language plpgsql security definer set search_path = public as $$
+declare
+  m public.team_members;
+  existing public.users;
+  result public.users;
+begin
+  select * into m from public.team_members where member_id = p_member_id;
+  if not found then
+    raise exception 'Team member not found.' using errcode = 'PH002';
+  end if;
+  if m.role_type <> 'Staff' then
+    raise exception 'Only staff members can have a login.' using errcode = 'PH003';
+  end if;
+
+  select * into existing from public.users where lower(email) = lower(m.email);
+  if found then
+    if existing.role = 'admin' then
+      return existing;
+    end if;
+    update public.users
+       set role = 'staff', account_type = 'Staff', status = m.status,
+           branch = m.branch, preferred_branch = m.branch
+     where uid = existing.uid
+     returning * into result;
+    return result;
+  end if;
+
+  if p_password_hash is null or p_password_hash = '' then
+    raise exception 'A temporary password is required to create this login.' using errcode = 'PH004';
+  end if;
+
+  insert into public.auth_accounts (uid, email, password_hash)
+  values (p_uid, m.email, p_password_hash);
+
+  insert into public.users (uid, display_name, email, account_type, role, status, branch, preferred_branch)
+  values (p_uid, m.name, m.email, 'Staff', 'staff', m.status, m.branch, m.branch)
+  returning * into result;
+
+  return result;
+end;
+$$;
+
 -- Only the server (service role) may call these.
 revoke all on function public.create_account(text, text, text, text, text, text) from public, anon, authenticated;
 revoke all on function public.update_user_profile(text, text, text, text, text, text) from public, anon, authenticated;
@@ -331,6 +381,8 @@ grant execute on function public.create_account(text, text, text, text, text, te
 grant execute on function public.update_user_profile(text, text, text, text, text, text) to service_role;
 revoke all on function public.create_staff_account(text, text, text, text, text) from public, anon, authenticated;
 grant execute on function public.create_staff_account(text, text, text, text, text) to service_role;
+revoke all on function public.create_login_for_member(text, text, text) from public, anon, authenticated;
+grant execute on function public.create_login_for_member(text, text, text) to service_role;
 revoke all on function public.create_admin_account(text, text, text, text, text, boolean) from public, anon, authenticated;
 grant execute on function public.create_admin_account(text, text, text, text, text, boolean) to service_role;
 

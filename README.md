@@ -1,6 +1,6 @@
-# PrintHub Solutions
+# Campus Print
 
-PrintHub Solutions is a Vite + React + TypeScript storefront with an Express API, Supabase (Postgres) persistence, email/password authentication, and private file uploads stored in Supabase Storage.
+Campus Print is a Vite + React + TypeScript storefront with an Express API, Supabase (Postgres) persistence, email/password authentication, and private file uploads stored in Supabase Storage.
 
 ## Stack
 

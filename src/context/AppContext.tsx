@@ -116,6 +116,7 @@ interface AppContextValue {
   bulkInquiries: NonNullable<BootstrapResponse['inquiries']>;
   addTeamMember: (input: { name: string; email: string; branch: string; password: string }) => Promise<void>;
   createAdminAccount: (input: { displayName: string; email: string; password: string }) => Promise<void>;
+  createStaffLogin: (memberId: string, password: string) => Promise<void>;
   fetchSetupStatus: () => Promise<{ needsSetup: boolean; setupKeyConfigured: boolean }>;
   setupFirstAdmin: (input: { displayName: string; email: string; password: string; setupKey: string }) => Promise<void>;
   toggleTeamMemberStatus: (memberId: string) => Promise<void>;
@@ -707,6 +708,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [sessionUser, isSuperAdmin]
   );
 
+  const createStaffLogin = useCallback(
+    async (memberId: string, password: string) => {
+      if (!sessionUser?.authenticated || !isSuperAdmin) {
+        throw new Error('Administrator authentication is required to create staff logins.');
+      }
+      const { member } = await apiFetch<{ member: DirectoryMember | null }>(
+        `/api/admin/team/${encodeURIComponent(memberId)}/login`,
+        { method: 'POST', body: { password } }
+      );
+      if (member) setTeamMembers((prev) => prev.map((row) => (row.memberId === memberId ? member : row)));
+    },
+    [sessionUser, isSuperAdmin]
+  );
+
   const toggleTeamMemberStatus = useCallback(
     async (memberId: string) => {
       const target = teamMembers.find((m) => m.memberId === memberId);
@@ -767,6 +782,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     bulkInquiries,
     addTeamMember,
     createAdminAccount,
+    createStaffLogin,
     fetchSetupStatus,
     setupFirstAdmin,
     toggleTeamMemberStatus,

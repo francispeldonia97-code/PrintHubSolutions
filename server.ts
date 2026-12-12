@@ -8,7 +8,7 @@ import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import { clearSessionCookie, requireAdmin, requireAuth, requireStaff, setSessionCookie, verifySessionUser } from './server/auth.ts';
 import type { AuthenticatedRequest } from './server/auth.ts';
 import { CONTENT_TYPES, MAX_UPLOAD_BYTES, openFile, saveFile } from './server/files.ts';
-import { AdminExistsError, checkDbConnection, dbStore, DuplicateEmailError, normalizeShopName } from './server/db.ts';
+import { AdminExistsError, checkDbConnection, dbStore, DbRuleError, DuplicateEmailError, normalizeShopName } from './server/db.ts';
 import type { StoredOrderItem, StoredOrderRecord } from './server/db.ts';
 import type { OrderStatus } from './src/data/catalog.ts';
 
@@ -808,6 +808,41 @@ export async function createApp(): Promise<express.Express> {
     }
   );
 
+  // Super Admin: give a login-less team entry a real staff login (or link an account that already exists)
+  app.post(
+    '/api/admin/team/:memberId/login',
+    requireAuth,
+    requireAdmin,
+    async (req: AuthenticatedRequest, res: Response) => {
+      const memberId = sanitizeString(req.params.memberId, 64);
+      if (!VALID_SAFE_ID.test(memberId)) {
+        res.status(400).json({ error: 'Invalid member ID' });
+        return;
+      }
+      try {
+        const password = typeof req.body?.password === 'string' ? req.body.password : '';
+        if (password && (password.length < 8 || new TextEncoder().encode(password).length > 72)) {
+          res.status(400).json({ error: 'The password must be 8–72 bytes.' });
+          return;
+        }
+        const passwordHash = password ? await bcrypt.hash(password, 12) : null;
+        const member = await dbStore.createLoginForMember(memberId, randomUUID(), passwordHash);
+        res.status(201).json({ member });
+      } catch (error) {
+        if (error instanceof DbRuleError) {
+          res.status(error.status).json({ error: error.message });
+          return;
+        }
+        if (error instanceof DuplicateEmailError) {
+          res.status(409).json({ error: 'An account with this email already exists.' });
+          return;
+        }
+        console.error('Create login for member failed:', error);
+        res.status(503).json({ error: 'Could not create the login. Please try again.' });
+      }
+    }
+  );
+
   // Super Admin: Toggle Active / Suspended status for a non-owner member
   app.patch(
     '/api/admin/team/:memberId/status',
@@ -837,8 +872,13 @@ export async function createApp(): Promise<express.Express> {
 
       const nextStatus: 'Active' | 'Suspended' =
         target.status === 'Active' ? 'Suspended' : 'Active';
-      const updated = await dbStore.updateTeamMemberStatus(memberId, nextStatus);
-      res.json({ member: updated });
+      try {
+        const updated = await dbStore.updateTeamMemberStatus(memberId, nextStatus);
+        res.json({ member: updated });
+      } catch (error) {
+        console.error('Updating team member status failed:', error);
+        res.status(503).json({ error: 'Could not update this team member in the database. Please try again.' });
+      }
     }
   );
 
@@ -874,6 +914,6 @@ if (!process.env.VERCEL) {
       });
     }
     const port = Number(process.env.PORT) || 3000;
-    app.listen(port, '0.0.0.0', () => console.log(`PrintHub Solutions server running on port ${port}`));
+    app.listen(port, '0.0.0.0', () => console.log(`Campus Print server running on port ${port}`));
   })();
 }

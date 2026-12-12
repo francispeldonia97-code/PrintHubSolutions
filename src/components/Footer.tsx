@@ -17,7 +17,7 @@ export const Footer: React.FC = () => {
                 </span>
               </span>
               <span className="font-title text-title-lg text-light-on-primary">
-                PrintHub Solutions
+                Campus Print
               </span>
             </div>
             <p className="font-body text-body-sm text-light-secondary-container max-w-sm text-pretty">
@@ -91,7 +91,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="border-t border-light-primary-container mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-body text-body-sm text-light-secondary-container">
-          <p>© 2026 PrintHub Solutions. All prices in Philippine Peso (₱).</p>
+          <p>© 2026 Campus Print. All prices in Philippine Peso (₱).</p>
           <div className="flex flex-wrap items-center gap-gutter-md">
             <button
               type="button"
