@@ -6,6 +6,7 @@ import {
   formatPeso,
 } from '../data/catalog';
 import { useApp } from '../context/AppContext';
+import { ShopPhoto } from '../components/ShopPhoto';
 
 type CategoryFilter = 'all' | SchoolMateProduct['category'];
 
@@ -62,7 +63,7 @@ export const SchoolMatePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigate('home', { hashSection: 'shops' })}
-                  className="inline-flex items-center gap-1 font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors"
+                  className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors"
                 >
                   <span
                     className="material-symbols-outlined"
@@ -108,9 +109,9 @@ export const SchoolMatePage: React.FC = () => {
 
           {/* Bulk Order Request Drawer */}
           {bulkOpen && (
-            <div className="mt-6 rounded-xl bg-accent-yellow-container border border-light-outline-variant p-gutter-lg">
+            <div className="mt-6 rounded-xl bg-accent-yellow-container border border-light-outline-variant p-gutter-md sm:p-gutter-lg">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col gap-gutter-xs">
                   <h2 className="font-title text-title-md text-on-accent-yellow-container">
                     School &amp; Teacher Bulk Order
                   </h2>
@@ -152,10 +153,10 @@ export const SchoolMatePage: React.FC = () => {
       </section>
 
       {/* Grade-Level Bundles Section */}
-      <section className="py-10 md:py-12">
+      <section className="py-8 md:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-gutter-lg">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-gutter-xs">
               <h2 className="font-headline text-headline-md text-light-primary">
                 Grade-level bundles
               </h2>
@@ -205,17 +206,19 @@ export const SchoolMatePage: React.FC = () => {
               </article>
             ))}
           </div>
+
+          <ShopPhoto slot="schoolmate" />
         </div>
       </section>
 
       {/* Categories + Individual Product Cards */}
-      <section className="pb-14 md:pb-20">
+      <section className="pb-8 md:pb-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-gutter-lg">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
             <h2 className="font-headline text-headline-md text-light-primary">Browse supplies</h2>
 
             <div
-              className="flex flex-wrap items-center gap-2"
+              className="flex flex-wrap items-center gap-gutter-sm"
               role="tablist"
               aria-label="Product categories"
             >
@@ -246,7 +249,7 @@ export const SchoolMatePage: React.FC = () => {
               role="status"
               className="flex items-center justify-between gap-gutter-sm px-4 py-3 rounded-lg bg-accent-yellow-container text-on-accent-yellow-container border border-light-outline-variant"
             >
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-gutter-sm">
                 <span
                   className="material-symbols-outlined"
                   style={{ fontSize: '20px' }}
@@ -270,7 +273,7 @@ export const SchoolMatePage: React.FC = () => {
             {visibleProducts.map((product) => (
               <article
                 key={product.id}
-                className="h-full rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md"
+                className="h-full rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col justify-between gap-gutter-md"
               >
                 <div className="flex flex-col gap-gutter-xs">
                   <span className="font-label text-label-sm text-on-accent-yellow-container bg-accent-yellow-container px-2.5 py-0.5 rounded-full self-start">

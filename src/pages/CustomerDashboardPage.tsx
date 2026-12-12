@@ -68,15 +68,21 @@ export const CustomerDashboardPage: React.FC = () => {
     }
   };
 
-  const extraOrdersSpend = customerOrders.reduce((sum, o) => sum + o.total, 0);
+  // Everything below comes from this account's own orders. Nothing is hardcoded.
+  const currentYear = new Date().getFullYear();
+  const completedOrders = customerOrders.filter((order) => order.status === 'Completed');
+  const activeOrders = customerOrders.filter((order) => order.status !== 'Completed');
+  const spentThisYear = completedOrders
+    .filter((order) => new Date(order.dateLabel).getFullYear() === currentYear)
+    .reduce((sum, order) => sum + order.total, 0);
 
   return (
     <div className="flex-1 bg-light-surface-container-low">
       {/* Account Overview Header Band */}
       <section className="bg-light-surface border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex flex-col gap-gutter-lg">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 flex flex-col gap-gutter-lg">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-gutter-md">
               <div className="w-14 h-14 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-lg shrink-0">
                 {getInitials(userProfile.displayName)}
               </div>
@@ -104,13 +110,13 @@ export const CustomerDashboardPage: React.FC = () => {
 
           {/* Glanceable Metrics */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
-            <div className="bg-light-surface-container-low rounded-lg border border-light-outline-variant p-5 flex items-center justify-between">
-              <div className="flex flex-col gap-1">
+            <div className="bg-light-surface-container-low rounded-lg border border-light-outline-variant p-gutter-md flex items-center justify-between">
+              <div className="flex flex-col gap-gutter-xs">
                 <span className="font-label text-label-md text-light-on-surface-variant">
                   Active Orders
                 </span>
                 <span className="font-headline text-headline-md text-light-primary tabular-nums">
-                  {customerOrders.length}
+                  {activeOrders.length}
                 </span>
               </div>
               <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-secondary-container text-light-primary">
@@ -120,13 +126,13 @@ export const CustomerDashboardPage: React.FC = () => {
               </span>
             </div>
 
-            <div className="bg-light-surface-container-low rounded-lg border border-light-outline-variant p-5 flex items-center justify-between">
-              <div className="flex flex-col gap-1">
+            <div className="bg-light-surface-container-low rounded-lg border border-light-outline-variant p-gutter-md flex items-center justify-between">
+              <div className="flex flex-col gap-gutter-xs">
                 <span className="font-label text-label-md text-light-on-surface-variant">
                   Completed Orders
                 </span>
                 <span className="font-headline text-headline-md text-light-on-surface tabular-nums">
-                  14
+                  {completedOrders.length}
                 </span>
               </div>
               <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-accent-teal-container text-on-accent-teal-container">
@@ -136,13 +142,13 @@ export const CustomerDashboardPage: React.FC = () => {
               </span>
             </div>
 
-            <div className="bg-light-surface-container-low rounded-lg border border-light-outline-variant p-5 flex items-center justify-between">
-              <div className="flex flex-col gap-1">
+            <div className="bg-light-surface-container-low rounded-lg border border-light-outline-variant p-gutter-md flex items-center justify-between">
+              <div className="flex flex-col gap-gutter-xs">
                 <span className="font-label text-label-md text-light-on-surface-variant">
-                  Total Spent (2026)
+                  Total Spent ({currentYear})
                 </span>
                 <span className="font-headline text-headline-md text-light-on-surface tabular-nums">
-                  {formatPeso(4820 + extraOrdersSpend)}
+                  {formatPeso(spentThisYear)}
                 </span>
               </div>
               <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-accent-yellow-container text-on-accent-yellow-container">
@@ -156,7 +162,7 @@ export const CustomerDashboardPage: React.FC = () => {
       </section>
 
       {/* Dashboard Tabs & Content */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex flex-col gap-gutter-lg">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 flex flex-col gap-gutter-lg">
         {/* Section Navigation Tabs */}
         <div
           role="tablist"
@@ -168,7 +174,7 @@ export const CustomerDashboardPage: React.FC = () => {
             role="tab"
             aria-selected={activeTab === 'active'}
             onClick={() => setActiveTab('active')}
-            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full font-label text-label-md transition-colors duration-state-change cursor-pointer ${
+            className={`inline-flex items-center gap-gutter-sm px-4 py-2.5 rounded-full font-label text-label-md transition-colors duration-state-change cursor-pointer ${
               activeTab === 'active'
                 ? 'bg-light-primary text-light-on-primary'
                 : 'bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface'
@@ -177,7 +183,7 @@ export const CustomerDashboardPage: React.FC = () => {
             <span className="material-symbols-outlined" style={{ fontSize: 18 }} aria-hidden="true">
               local_shipping
             </span>
-            <span>Active Orders ({customerOrders.length})</span>
+            <span>Active Orders ({activeOrders.length})</span>
           </button>
 
           <button
@@ -185,7 +191,7 @@ export const CustomerDashboardPage: React.FC = () => {
             role="tab"
             aria-selected={activeTab === 'history'}
             onClick={() => setActiveTab('history')}
-            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full font-label text-label-md transition-colors duration-state-change cursor-pointer ${
+            className={`inline-flex items-center gap-gutter-sm px-4 py-2.5 rounded-full font-label text-label-md transition-colors duration-state-change cursor-pointer ${
               activeTab === 'history'
                 ? 'bg-light-primary text-light-on-primary'
                 : 'bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface'
@@ -202,7 +208,7 @@ export const CustomerDashboardPage: React.FC = () => {
             role="tab"
             aria-selected={activeTab === 'invoices'}
             onClick={() => setActiveTab('invoices')}
-            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full font-label text-label-md transition-colors duration-state-change cursor-pointer ${
+            className={`inline-flex items-center gap-gutter-sm px-4 py-2.5 rounded-full font-label text-label-md transition-colors duration-state-change cursor-pointer ${
               activeTab === 'invoices'
                 ? 'bg-light-primary text-light-on-primary'
                 : 'bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface'
@@ -219,7 +225,7 @@ export const CustomerDashboardPage: React.FC = () => {
             role="tab"
             aria-selected={activeTab === 'profile'}
             onClick={() => setActiveTab('profile')}
-            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full font-label text-label-md transition-colors duration-state-change cursor-pointer ${
+            className={`inline-flex items-center gap-gutter-sm px-4 py-2.5 rounded-full font-label text-label-md transition-colors duration-state-change cursor-pointer ${
               activeTab === 'profile'
                 ? 'bg-light-primary text-light-on-primary'
                 : 'bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface'
@@ -235,15 +241,15 @@ export const CustomerDashboardPage: React.FC = () => {
         {/* TAB PANEL 1: Active Orders */}
         {activeTab === 'active' && (
           <div role="tabpanel" className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
-            {customerOrders.map((order) => {
+            {activeOrders.map((order) => {
               const isReady = order.status === 'Ready' || order.status === 'Out for delivery';
               return (
                 <article
                   key={order.orderId}
-                  className="bg-light-surface rounded-xl border border-light-outline-variant p-6 flex flex-col justify-between gap-gutter-md"
+                  className="bg-light-surface rounded-xl border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col justify-between gap-gutter-md"
                 >
                   <div className="flex flex-col gap-gutter-sm">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
                       <span
                         className={`inline-flex items-center px-3 py-1 rounded-full font-label text-label-sm ${shopBadgeClasses(
                           order.shop
@@ -252,7 +258,7 @@ export const CustomerDashboardPage: React.FC = () => {
                         {order.shop}
                       </span>
                       <span
-                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label text-label-sm ${
+                        className={`inline-flex items-center gap-gutter-sm px-3 py-1 rounded-full font-label text-label-sm ${
                           isReady
                             ? 'bg-accent-teal-container text-on-accent-teal-container'
                             : 'bg-light-secondary-container text-light-primary'
@@ -275,7 +281,7 @@ export const CustomerDashboardPage: React.FC = () => {
                       </span>
                     </div>
 
-                    <div className="flex items-baseline justify-between gap-4 pt-1">
+                    <div className="flex items-baseline justify-between gap-gutter-md pt-1">
                       <h2 className="font-title text-title-md text-light-on-surface">
                         {order.summary}
                       </h2>
@@ -293,7 +299,7 @@ export const CustomerDashboardPage: React.FC = () => {
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-light-outline-variant flex items-center justify-between gap-4">
+                  <div className="pt-4 border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
                     <span className="font-body text-body-sm text-light-on-surface-variant">
                       {order.step4Time === 'Ready now'
                         ? 'Ready at Counter 2'
@@ -302,7 +308,7 @@ export const CustomerDashboardPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => navigate('track', { trackingCode: order.orderId })}
-                      className="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline shrink-0 cursor-pointer"
+                      className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline shrink-0 cursor-pointer"
                     >
                       <span>{isReady ? 'View pickup pass' : 'Track order'}</span>
                       <span
@@ -317,6 +323,14 @@ export const CustomerDashboardPage: React.FC = () => {
                 </article>
               );
             })}
+            {activeOrders.length === 0 && (
+              <div
+                role="status"
+                className="lg:col-span-2 rounded-xl border border-dashed border-light-outline-variant bg-light-surface p-gutter-xl text-center font-body text-body-md text-light-on-surface-variant"
+              >
+                You have no active orders right now.
+              </div>
+            )}
           </div>
         )}
 
@@ -330,36 +344,36 @@ export const CustomerDashboardPage: React.FC = () => {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-light-outline-variant bg-light-surface-container-low">
-                    <th className="px-6 py-4 font-label text-label-md text-light-on-surface-variant">
+                    <th className="px-5 py-4 font-label text-label-md text-light-on-surface-variant">
                       Order ID
                     </th>
-                    <th className="px-6 py-4 font-label text-label-md text-light-on-surface-variant">
+                    <th className="px-5 py-4 font-label text-label-md text-light-on-surface-variant">
                       Shop
                     </th>
-                    <th className="px-6 py-4 font-label text-label-md text-light-on-surface-variant">
+                    <th className="px-5 py-4 font-label text-label-md text-light-on-surface-variant">
                       Items
                     </th>
-                    <th className="px-6 py-4 font-label text-label-md text-light-on-surface-variant">
+                    <th className="px-5 py-4 font-label text-label-md text-light-on-surface-variant">
                       Date
                     </th>
-                    <th className="px-6 py-4 font-label text-label-md text-light-on-surface-variant">
+                    <th className="px-5 py-4 font-label text-label-md text-light-on-surface-variant">
                       Total
                     </th>
-                    <th className="px-6 py-4 font-label text-label-md text-light-on-surface-variant text-right">
+                    <th className="px-5 py-4 font-label text-label-md text-light-on-surface-variant text-right">
                       Action
                     </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-light-outline-variant font-body text-body-sm">
-                  {customerOrders.map((row) => (
+                  {completedOrders.map((row) => (
                     <tr
                       key={row.orderId}
                       className="hover:bg-light-surface-container-low transition-colors"
                     >
-                      <td className="px-6 py-4 font-mono text-mono-md text-light-on-surface">
+                      <td className="px-5 py-4 font-mono text-mono-md text-light-on-surface">
                         {row.orderId}
                       </td>
-                      <td className="px-6 py-4">
+                      <td className="px-5 py-4">
                         <span
                           className={`inline-flex items-center px-2.5 py-0.5 rounded-full font-label text-label-sm ${shopBadgeClasses(
                             row.shop
@@ -368,12 +382,12 @@ export const CustomerDashboardPage: React.FC = () => {
                           {row.shop}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-light-on-surface">{row.summary}</td>
-                      <td className="px-6 py-4 text-light-on-surface-variant">{row.dateLabel}</td>
-                      <td className="px-6 py-4 font-label text-label-md text-light-on-surface tabular-nums">
+                      <td className="px-5 py-4 text-light-on-surface">{row.summary}</td>
+                      <td className="px-5 py-4 text-light-on-surface-variant">{row.dateLabel}</td>
+                      <td className="px-5 py-4 font-label text-label-md text-light-on-surface tabular-nums">
                         {formatPeso(row.total)}
                       </td>
-                      <td className="px-6 py-4 text-right whitespace-nowrap">
+                      <td className="px-5 py-4 text-right whitespace-nowrap">
                         <button
                           type="button"
                           onClick={() => void printReceipt(row).catch(() => window.alert('Unable to open the print dialog.'))}
@@ -391,10 +405,10 @@ export const CustomerDashboardPage: React.FC = () => {
                       </td>
                     </tr>
                   ))}
-                  {customerOrders.length === 0 && (
+                  {completedOrders.length === 0 && (
                     <tr>
-                      <td colSpan={6} className="px-6 py-8 text-center text-light-on-surface-variant">
-                        You have no orders yet.
+                      <td colSpan={6} className="px-5 py-8 text-center text-light-on-surface-variant">
+                        You have no completed orders yet.
                       </td>
                     </tr>
                   )}
@@ -406,7 +420,7 @@ export const CustomerDashboardPage: React.FC = () => {
 
         {/* TAB PANEL 3: Invoices */}
         {activeTab === 'invoices' && (
-          <div role="tabpanel" className="bg-light-surface rounded-xl border border-light-outline-variant p-8 text-center">
+          <div role="tabpanel" className="bg-light-surface rounded-xl border border-light-outline-variant p-gutter-xl text-center">
             <h2 className="font-title text-title-lg text-light-on-surface">No invoices available</h2>
             <p className="mt-2 font-body text-body-sm text-light-on-surface-variant">
               Invoices will appear here when invoice generation is connected to your orders.
@@ -418,10 +432,10 @@ export const CustomerDashboardPage: React.FC = () => {
         {activeTab === 'profile' && (
           <div
             role="tabpanel"
-            className="bg-light-surface rounded-xl border border-light-outline-variant p-6 sm:p-8 max-w-3xl"
+            className="bg-light-surface rounded-xl border border-light-outline-variant p-gutter-md sm:p-gutter-lg max-w-3xl"
           >
             <form onSubmit={handleSaveProfile} className="flex flex-col gap-gutter-lg">
-              <div className="flex flex-col gap-1">
+              <div className="flex flex-col gap-gutter-xs">
                 <h2 className="font-title text-title-lg text-light-on-surface">
                   Profile Settings
                 </h2>
@@ -431,7 +445,7 @@ export const CustomerDashboardPage: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-gutter-sm">
                   <label htmlFor="prof-name" className="font-label text-label-md text-light-on-surface">
                     Full name
                   </label>
@@ -444,7 +458,7 @@ export const CustomerDashboardPage: React.FC = () => {
                     className="w-full rounded-md border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
                   />
                 </div>
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-gutter-sm">
                   <label htmlFor="prof-email" className="font-label text-label-md text-light-on-surface">
                     Email address
                   </label>
@@ -457,7 +471,7 @@ export const CustomerDashboardPage: React.FC = () => {
                     className="w-full rounded-md border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
                   />
                 </div>
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-gutter-sm">
                   <label htmlFor="prof-phone" className="font-label text-label-md text-light-on-surface">
                     Mobile number
                   </label>
@@ -470,7 +484,7 @@ export const CustomerDashboardPage: React.FC = () => {
                     className="w-full rounded-md border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"
                   />
                 </div>
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-gutter-sm">
                   <label htmlFor="prof-branch" className="font-label text-label-md text-light-on-surface">
                     Preferred pickup branch
                   </label>
@@ -487,7 +501,7 @@ export const CustomerDashboardPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-gutter-sm">
                 <label htmlFor="prof-address" className="font-label text-label-md text-light-on-surface">
                   Default delivery address
                 </label>
@@ -500,7 +514,7 @@ export const CustomerDashboardPage: React.FC = () => {
                 />
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-light-outline-variant">
+              <div className="flex flex-wrap items-center justify-between gap-gutter-md pt-2 border-t border-light-outline-variant">
                 {savedNotice && (
                   <span role="status" className="font-label text-label-md text-on-accent-teal-container">
                     Profile settings saved.

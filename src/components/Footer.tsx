@@ -28,7 +28,7 @@ export const Footer: React.FC = () => {
 
           <div className="md:col-span-3 flex flex-col gap-gutter-sm">
             <h3 className="font-label text-label-lg text-light-on-primary">Our Shops</h3>
-            <ul className="flex flex-col gap-2 font-body text-body-sm text-light-secondary-container">
+            <ul className="flex flex-col gap-gutter-sm font-body text-body-sm text-light-secondary-container">
               {SHOPS.map((shop) => (
                 <li key={shop.id}>
                   <button
@@ -45,8 +45,8 @@ export const Footer: React.FC = () => {
 
           <div className="md:col-span-4 flex flex-col gap-gutter-sm">
             <h3 className="font-label text-label-lg text-light-on-primary">Contact &amp; Hours</h3>
-            <div className="flex flex-col gap-2 font-body text-body-sm text-light-secondary-container">
-              <p className="flex items-center gap-2">
+            <div className="flex flex-col gap-gutter-sm font-body text-body-sm text-light-secondary-container">
+              <p className="flex items-center gap-gutter-sm">
                 <span
                   className="material-symbols-outlined"
                   style={{ fontSize: '18px' }}
@@ -56,7 +56,7 @@ export const Footer: React.FC = () => {
                 </span>
                 <span>142 Katipunan Ave, Quezon City, Metro Manila</span>
               </p>
-              <p className="flex items-center gap-2">
+              <p className="flex items-center gap-gutter-sm">
                 <span
                   className="material-symbols-outlined"
                   style={{ fontSize: '18px' }}
@@ -66,7 +66,7 @@ export const Footer: React.FC = () => {
                 </span>
                 <span className="tabular-nums">+63 2 8555 0194</span>
               </p>
-              <p className="flex items-center gap-2">
+              <p className="flex items-center gap-gutter-sm">
                 <span
                   className="material-symbols-outlined"
                   style={{ fontSize: '18px' }}
@@ -76,7 +76,7 @@ export const Footer: React.FC = () => {
                 </span>
                 <span>hello@printhub.ph</span>
               </p>
-              <p className="flex items-center gap-2 pt-1">
+              <p className="flex items-center gap-gutter-sm pt-1">
                 <span
                   className="material-symbols-outlined"
                   style={{ fontSize: '18px' }}
@@ -92,7 +92,7 @@ export const Footer: React.FC = () => {
 
         <div className="border-t border-light-primary-container mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-body text-body-sm text-light-secondary-container">
           <p>© 2026 PrintHub Solutions. All prices in Philippine Peso (₱).</p>
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-gutter-md">
             <button
               type="button"
               onClick={() => navigate('customer')}

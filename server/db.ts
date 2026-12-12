@@ -220,6 +220,54 @@ export const dbStore = {
     return fromRow<StoredUserRecord>(result.data as Row) as StoredUserRecord;
   },
 
+  /** Aggregate-only report queries for the secret-key reports API. Never returns customer data. */
+  async reportSummary(days: number) {
+    const db = getSupabase();
+    const [summary, statuses] = await Promise.all([
+      db.rpc('report_summary', { p_days: days }),
+      db.rpc('report_orders_by_status', { p_days: days }),
+    ]);
+    if (summary.error) throwDbError(summary.error);
+    if (statuses.error) throwDbError(statuses.error);
+    const row = ((summary.data as Row[]) || [])[0] || {};
+    return {
+      orders: Number(row.orders) || 0,
+      completedOrders: Number(row.completed_orders) || 0,
+      revenue: Number(row.revenue) || 0,
+      averageOrderValue: Number(row.avg_order_value) || 0,
+      itemsSold: Number(row.items_sold) || 0,
+      byStatus: ((statuses.data as Row[]) || []).map((r) => ({ status: String(r.status), orders: Number(r.orders) || 0 })),
+    };
+  },
+
+  async reportTopProducts(days: number, limit: number) {
+    const { data, error } = await getSupabase().rpc('report_top_products', { p_days: days, p_limit: limit });
+    if (error) throwDbError(error);
+    return ((data as Row[]) || []).map((r) => ({ name: String(r.name), quantity: Number(r.quantity) || 0, revenue: Number(r.revenue) || 0 }));
+  },
+
+  async reportSalesByDay(days: number) {
+    const { data, error } = await getSupabase().rpc('report_sales_by_day', { p_days: days });
+    if (error) throwDbError(error);
+    return ((data as Row[]) || []).map((r) => ({
+      date: String(r.day),
+      orders: Number(r.orders) || 0,
+      completedOrders: Number(r.completed_orders) || 0,
+      revenue: Number(r.revenue) || 0,
+    }));
+  },
+
+  async reportSalesByShop(days: number) {
+    const { data, error } = await getSupabase().rpc('report_sales_by_shop', { p_days: days });
+    if (error) throwDbError(error);
+    return ((data as Row[]) || []).map((r) => ({
+      shop: String(r.shop),
+      orders: Number(r.orders) || 0,
+      completedOrders: Number(r.completed_orders) || 0,
+      revenue: Number(r.revenue) || 0,
+    }));
+  },
+
   async adminExists(): Promise<boolean> {
     const { count, error } = await getSupabase()
       .from('users')
@@ -244,6 +292,25 @@ export const dbStore = {
       p_display_name: input.displayName,
       p_phone: input.phone,
       p_first_only: firstOnly,
+    });
+    if (result.error) throwDbError(result.error);
+    return fromRow<StoredUserRecord>(result.data as Row) as StoredUserRecord;
+  },
+
+  /** Creates a staff login, profile and team-directory row in one transaction. */
+  async createStaffAccount(input: {
+    uid: string;
+    email: string;
+    passwordHash: string;
+    displayName: string;
+    branch: string;
+  }): Promise<StoredUserRecord> {
+    const result = await getSupabase().rpc('create_staff_account', {
+      p_uid: input.uid,
+      p_email: input.email.trim().toLowerCase(),
+      p_password_hash: input.passwordHash,
+      p_display_name: input.displayName,
+      p_branch: input.branch,
     });
     if (result.error) throwDbError(result.error);
     return fromRow<StoredUserRecord>(result.data as Row) as StoredUserRecord;

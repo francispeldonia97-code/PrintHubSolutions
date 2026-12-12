@@ -184,7 +184,7 @@ export const StaffDashboardPage: React.FC = () => {
           </div>
 
           {/* Sidebar Navigation */}
-          <nav aria-label="Staff navigation" className="p-4 flex flex-col gap-1">
+          <nav aria-label="Staff navigation" className="p-4 flex flex-col gap-gutter-xs">
             {navItems.map((item) => {
               const isActive = activeNav === item.key;
               return (
@@ -198,7 +198,7 @@ export const StaffDashboardPage: React.FC = () => {
                       : 'text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface'
                   }`}
                 >
-                  <span className="flex items-center gap-3">
+                  <span className="flex items-center gap-gutter-sm">
                     <span
                       className="material-symbols-outlined"
                       style={{ fontSize: 20 }}
@@ -222,8 +222,8 @@ export const StaffDashboardPage: React.FC = () => {
         </div>
 
         {/* Staff User Footer */}
-        <div className="p-4 border-t border-light-outline-variant flex flex-col gap-2.5">
-          <div className="flex items-center gap-3">
+        <div className="p-4 border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+          <div className="flex items-center gap-gutter-sm">
             <span className="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md shrink-0">
               {userProfile.displayName.split(/\s+/).map((part) => part[0] || '').join('').slice(0, 2).toUpperCase()}
             </span>
@@ -240,7 +240,7 @@ export const StaffDashboardPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('admin')}
-              className="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-light-secondary-container text-light-primary font-label text-label-sm hover:opacity-90 transition-opacity cursor-pointer"
+              className="inline-flex items-center gap-gutter-sm px-3 py-2 rounded-md bg-light-secondary-container text-light-primary font-label text-label-sm hover:opacity-90 transition-opacity cursor-pointer"
             >
               <span className="material-symbols-outlined" style={{ fontSize: 16 }} aria-hidden="true">
                 admin_panel_settings
@@ -251,7 +251,7 @@ export const StaffDashboardPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('home')}
-            className="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-light-surface-container-low text-light-primary font-label text-label-sm hover:bg-light-surface-container transition-colors cursor-pointer"
+            className="inline-flex items-center gap-gutter-sm px-3 py-2 rounded-md bg-light-surface-container-low text-light-primary font-label text-label-sm hover:bg-light-surface-container transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined" style={{ fontSize: 16 }} aria-hidden="true">
               storefront
@@ -264,8 +264,8 @@ export const StaffDashboardPage: React.FC = () => {
       {/* Main Operations Column */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Bar */}
-        <header className="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
+        <header className="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-gutter-md">
+          <div className="flex items-center gap-gutter-sm min-w-0">
             <button
               type="button"
               aria-expanded={mobileMenuOpen}
@@ -303,7 +303,7 @@ export const StaffDashboardPage: React.FC = () => {
 
         {/* Mobile Staff Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-light-surface border-b border-light-outline-variant px-4 py-3 flex flex-wrap gap-2">
+          <div className="lg:hidden bg-light-surface border-b border-light-outline-variant px-4 py-3 flex flex-wrap gap-gutter-sm">
             {navItems.map((item) => (
               <button
                 key={item.key}
@@ -338,8 +338,8 @@ export const StaffDashboardPage: React.FC = () => {
             aria-label="Shift overview metrics"
             className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch"
           >
-            <div className="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex items-center justify-between gap-4">
-              <div className="flex flex-col gap-1">
+            <div className="bg-light-surface rounded-xl border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div className="flex flex-col gap-gutter-xs">
                 <span className="font-label text-label-sm text-light-on-surface-variant">
                   Pending Orders
                 </span>
@@ -354,8 +354,8 @@ export const StaffDashboardPage: React.FC = () => {
               </span>
             </div>
 
-            <div className="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex items-center justify-between gap-4">
-              <div className="flex flex-col gap-1">
+            <div className="bg-light-surface rounded-xl border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div className="flex flex-col gap-gutter-xs">
                 <span className="font-label text-label-sm text-light-on-surface-variant">
                   Payment Verification
                 </span>
@@ -370,8 +370,8 @@ export const StaffDashboardPage: React.FC = () => {
               </span>
             </div>
 
-            <div className="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex items-center justify-between gap-4">
-              <div className="flex flex-col gap-1">
+            <div className="bg-light-surface rounded-xl border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div className="flex flex-col gap-gutter-xs">
                 <span className="font-label text-label-sm text-light-on-surface-variant">
                   Active Print Queue
                 </span>
@@ -386,8 +386,8 @@ export const StaffDashboardPage: React.FC = () => {
               </span>
             </div>
 
-            <div className="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex items-center justify-between gap-4">
-              <div className="flex flex-col gap-1">
+            <div className="bg-light-surface rounded-xl border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div className="flex flex-col gap-gutter-xs">
                 <span className="font-label text-label-sm text-light-on-surface-variant">
                   Low-Stock Alerts
                 </span>
@@ -405,8 +405,8 @@ export const StaffDashboardPage: React.FC = () => {
 
           {/* Contextual Secondary Views for Products / Inquiries / Reports */}
           {activeNav === 'Products' && (
-            <section className="bg-light-surface rounded-xl border border-light-outline-variant p-5 sm:p-6 flex flex-col gap-gutter-md">
-              <div className="flex items-center justify-between gap-4">
+            <section className="bg-light-surface rounded-xl border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
+              <div className="flex items-center justify-between gap-gutter-md">
                 <div>
                   <h2 className="font-title text-title-lg text-light-on-surface">
                     SchoolMate &amp; Storefront SKU Directory
@@ -423,11 +423,11 @@ export const StaffDashboardPage: React.FC = () => {
                   Open SchoolMate Store
                 </button>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
                 {SCHOOLMATE_PRODUCTS.map((sku) => (
                   <div
                     key={sku.id}
-                    className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-1"
+                    className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs"
                   >
                     <span className="font-label text-label-sm text-on-accent-yellow-container">
                       {sku.categoryLabel}
@@ -445,14 +445,14 @@ export const StaffDashboardPage: React.FC = () => {
           )}
 
           {activeNav === 'Inquiries' && (
-            <section className="bg-light-surface rounded-xl border border-light-outline-variant p-5 sm:p-6 flex flex-col gap-gutter-md">
+            <section className="bg-light-surface rounded-xl border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
               <h2 className="font-title text-title-lg text-light-on-surface">Bulk School &amp; Custom Quotation Inquiries</h2>
               {quoteRequests.length === 0 && bulkInquiries.length === 0 ? (
                 <p className="py-6 text-center font-body text-body-sm text-light-on-surface-variant">No inquiries yet.</p>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
                   {quoteRequests.map((quote) => (
-                    <article key={quote.quoteId} className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-1">
+                    <article key={quote.quoteId} className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
                       <span className="font-mono text-label-sm text-light-primary">{quote.quoteId}</span>
                       <span className="font-label text-label-lg text-light-on-surface">{quote.customerName} · {quote.productType}</span>
                       <span className="font-body text-body-sm text-light-on-surface-variant">{quote.width} × {quote.height} {quote.unit} · {quote.quantity} pcs · {formatPeso(quote.estimatedTotal)}</span>
@@ -460,7 +460,7 @@ export const StaffDashboardPage: React.FC = () => {
                     </article>
                   ))}
                   {bulkInquiries.map((inquiry) => (
-                    <article key={inquiry.inquiryId} className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-1">
+                    <article key={inquiry.inquiryId} className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
                       <span className="font-mono text-label-sm text-light-primary">{inquiry.inquiryId}</span>
                       <span className="font-label text-label-lg text-light-on-surface">Bulk inquiry</span>
                       <span className="font-body text-body-sm text-light-on-surface-variant">Contact: {inquiry.contact}</span>
@@ -473,8 +473,8 @@ export const StaffDashboardPage: React.FC = () => {
           )}
 
           {activeNav === 'Reports' && (
-            <section className="bg-light-surface rounded-xl border border-light-outline-variant p-5 sm:p-6 flex flex-col gap-gutter-md">
-              <div className="flex items-center justify-between gap-4">
+            <section className="bg-light-surface rounded-xl border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
+              <div className="flex items-center justify-between gap-gutter-md">
                 <h2 className="font-title text-title-lg text-light-on-surface">
                   Completed Orders Summary
                 </h2>
@@ -491,10 +491,10 @@ export const StaffDashboardPage: React.FC = () => {
           {/* Low-Stock Alerts Section */}
           <section
             aria-labelledby="low-stock-heading"
-            className="bg-light-surface rounded-xl border border-light-outline-variant p-5 sm:p-6 flex flex-col gap-gutter-md"
+            className="bg-light-surface rounded-xl border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div className="flex items-center gap-gutter-sm">
                 <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-error-container text-light-on-error-container">
                   <span className="material-symbols-outlined" style={{ fontSize: 18 }} aria-hidden="true">
                     inventory
@@ -523,10 +523,10 @@ export const StaffDashboardPage: React.FC = () => {
                 return (
                   <div
                     key={item.itemId}
-                    className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col justify-between gap-3"
+                    className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md"
                   >
-                    <div className="flex flex-col gap-1">
-                      <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-col gap-gutter-xs">
+                      <div className="flex items-center justify-between gap-gutter-sm">
                         <span
                           className={`inline-flex items-center px-2.5 py-0.5 rounded-full font-label text-label-sm ${shopBadgeClasses(
                             item.shop
@@ -568,7 +568,7 @@ export const StaffDashboardPage: React.FC = () => {
             aria-labelledby="pending-orders-heading"
             className="bg-light-surface rounded-xl border border-light-outline-variant overflow-hidden flex flex-col"
           >
-            <div className="p-5 sm:p-6 border-b border-light-outline-variant flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="p-5 sm:p-6 border-b border-light-outline-variant flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
               <div>
                 <h2 id="pending-orders-heading" className="font-title text-title-lg text-light-on-surface">
                   Pending Orders
@@ -579,7 +579,7 @@ export const StaffDashboardPage: React.FC = () => {
               </div>
 
               {/* Shop Filter Pills */}
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-gutter-sm">
                 {(
                   [
                     { id: 'all', label: 'All' },
@@ -608,7 +608,7 @@ export const StaffDashboardPage: React.FC = () => {
             {printNotice && (
               <div
                 role="status"
-                className="mx-5 mt-4 px-4 py-3 rounded-lg bg-light-secondary-container text-light-on-secondary-container font-body text-body-sm flex items-start justify-between gap-3"
+                className="mx-5 mt-4 px-4 py-3 rounded-lg bg-light-secondary-container text-light-on-secondary-container font-body text-body-sm flex items-start justify-between gap-gutter-sm"
               >
                 <span>{printNotice}</span>
                 <button type="button" onClick={() => setPrintNotice(null)} className="font-label text-label-sm underline cursor-pointer shrink-0">
@@ -621,28 +621,28 @@ export const StaffDashboardPage: React.FC = () => {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-light-outline-variant bg-light-surface-container-low">
-                    <th className="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">
+                    <th className="px-5 py-4 font-label text-label-md text-light-on-surface-variant">
                       Order ID
                     </th>
-                    <th className="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">
+                    <th className="px-5 py-4 font-label text-label-md text-light-on-surface-variant">
                       Customer
                     </th>
-                    <th className="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">
+                    <th className="px-5 py-4 font-label text-label-md text-light-on-surface-variant">
                       Shop
                     </th>
-                    <th className="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">
+                    <th className="px-5 py-4 font-label text-label-md text-light-on-surface-variant">
                       Job / Items
                     </th>
-                    <th className="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">
+                    <th className="px-5 py-4 font-label text-label-md text-light-on-surface-variant">
                       Payment
                     </th>
-                    <th className="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">
+                    <th className="px-5 py-4 font-label text-label-md text-light-on-surface-variant">
                       Total
                     </th>
-                    <th className="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">
+                    <th className="px-5 py-4 font-label text-label-md text-light-on-surface-variant">
                       Status
                     </th>
-                    <th className="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant text-right">
+                    <th className="px-5 py-4 font-label text-label-md text-light-on-surface-variant text-right">
                       Action
                     </th>
                   </tr>
@@ -684,32 +684,29 @@ export const StaffDashboardPage: React.FC = () => {
                           <td className="px-5 py-4 text-light-on-surface">
                             <div>{row.jobItems}</div>
                             {row.fileAssets && row.fileAssets.length > 0 && (
-                              <div className="mt-2 flex flex-wrap gap-2">
-
-{row.fileAssets.map((asset, index) => (
-  <div
-    key={`${row.orderId}-file-${index}`}
-    className="flex items-center gap-2"
-  >
-    <a
-      href={`/api/uploads/access?publicId=${encodeURIComponent(asset.publicId)}&resourceType=${asset.resourceType}&format=${encodeURIComponent(asset.format || '')}`}
-      target="_blank"
-      rel="noreferrer"
-      className="text-xs text-light-primary underline"
-    >
-      Open {asset.originalFilename || `file ${index + 1}`}
-    </a>
-
-    <button
-      type="button"
-      onClick={() => void handlePrintFile(asset)}
-      className="text-xs text-light-primary underline cursor-pointer"
-    >
-      Print
-    </button>
-  </div>
-))}
-
+                              <div className="mt-2 flex flex-wrap gap-gutter-sm">
+                                {row.fileAssets.map((asset, index) => (
+                                  <span
+                                    key={`${row.orderId}-file-${index}`}
+                                    className="inline-flex items-center gap-gutter-sm"
+                                  >
+                                    <a
+                                      href={`/api/uploads/access?publicId=${encodeURIComponent(asset.publicId)}&resourceType=${asset.resourceType}&format=${encodeURIComponent(asset.format || '')}`}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="text-xs text-light-primary underline"
+                                    >
+                                      Open {asset.originalFilename || `file ${index + 1}`}
+                                    </a>
+                                    <button
+                                      type="button"
+                                      onClick={() => void handlePrintFile(asset)}
+                                      className="text-xs text-light-primary underline cursor-pointer"
+                                    >
+                                      Print
+                                    </button>
+                                  </span>
+                                ))}
                               </div>
                             )}
                           </td>

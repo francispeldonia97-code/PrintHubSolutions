@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { formatPeso } from '../data/catalog';
+import { OlapExplorer } from '../components/OlapExplorer';
 
 type PeriodKey = 'today' | 'week' | 'month';
 type RoleFilter = 'all' | 'Staff' | 'Customer';
@@ -26,6 +27,9 @@ export const SuperAdminDashboardPage: React.FC = () => {
   const [addFormOpen, setAddFormOpen] = useState(false);
   const [newStaffName, setNewStaffName] = useState('');
   const [newStaffEmail, setNewStaffEmail] = useState('');
+  const [newStaffPassword, setNewStaffPassword] = useState('');
+  const [staffFormMessage, setStaffFormMessage] = useState<{ kind: 'error' | 'success'; text: string } | null>(null);
+  const [staffFormBusy, setStaffFormBusy] = useState(false);
   const [newStaffBranch, setNewStaffBranch] = useState('Katipunan Ave');
 
   const [adminFormOpen, setAdminFormOpen] = useState(false);
@@ -118,15 +122,25 @@ export const SuperAdminDashboardPage: React.FC = () => {
   const handleAddStaffSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newStaffName.trim() || !newStaffEmail.trim()) return;
-    await addTeamMember({
-      name: newStaffName,
-      email: newStaffEmail,
-      branch: newStaffBranch,
-    });
-    setNewStaffName('');
-    setNewStaffEmail('');
-    setNewStaffBranch('Katipunan Ave');
-    setAddFormOpen(false);
+    setStaffFormMessage(null);
+    setStaffFormBusy(true);
+    try {
+      await addTeamMember({
+        name: newStaffName.trim(),
+        email: newStaffEmail.trim(),
+        branch: newStaffBranch,
+        password: newStaffPassword,
+      });
+      setStaffFormMessage({ kind: 'success', text: `Staff login created for ${newStaffEmail.trim()}. They can sign in now and open the Staff Portal.` });
+      setNewStaffName('');
+      setNewStaffEmail('');
+      setNewStaffPassword('');
+      setNewStaffBranch('Katipunan Ave');
+    } catch (error) {
+      setStaffFormMessage({ kind: 'error', text: error instanceof Error ? error.message : 'Could not create the staff account.' });
+    } finally {
+      setStaffFormBusy(false);
+    }
   };
 
   return (
@@ -158,10 +172,11 @@ export const SuperAdminDashboardPage: React.FC = () => {
           </div>
 
           {/* Sidebar Navigation */}
-          <nav aria-label="Admin navigation" className="p-4 flex flex-col gap-1">
+          <nav aria-label="Admin navigation" className="p-4 flex flex-col gap-gutter-xs">
             {[
               { id: 'overview', label: 'Overview', icon: 'dashboard' },
               { id: 'revenue-by-shop', label: 'Revenue by Shop', icon: 'payments' },
+              { id: 'analytics', label: 'Sales Analytics', icon: 'query_stats' },
               { id: 'best-sellers', label: 'Best Sellers', icon: 'trending_up' },
               { id: 'low-stock', label: 'Low Stock', icon: 'inventory', badge: lowStockRemaining },
               { id: 'user-management', label: 'User Management', icon: 'group' },
@@ -178,7 +193,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
                       : 'text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface'
                   }`}
                 >
-                  <span className="flex items-center gap-3">
+                  <span className="flex items-center gap-gutter-sm">
                     <span
                       className="material-symbols-outlined"
                       style={{ fontSize: 20 }}
@@ -200,8 +215,8 @@ export const SuperAdminDashboardPage: React.FC = () => {
         </div>
 
         {/* Admin User Footer */}
-        <div className="p-4 border-t border-light-outline-variant flex flex-col gap-2.5">
-          <div className="flex items-center gap-3">
+        <div className="p-4 border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+          <div className="flex items-center gap-gutter-sm">
             <span className="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md shrink-0">
               AR
             </span>
@@ -217,7 +232,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('staff')}
-            className="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-light-surface-container-low text-light-primary font-label text-label-sm hover:bg-light-surface-container transition-colors cursor-pointer"
+            className="inline-flex items-center gap-gutter-sm px-3 py-2 rounded-md bg-light-surface-container-low text-light-primary font-label text-label-sm hover:bg-light-surface-container transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined" style={{ fontSize: 16 }} aria-hidden="true">
               swap_horiz
@@ -227,7 +242,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('home')}
-            className="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container transition-colors cursor-pointer"
+            className="inline-flex items-center gap-gutter-sm px-3 py-2 rounded-md bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined" style={{ fontSize: 16 }} aria-hidden="true">
               storefront
@@ -240,8 +255,8 @@ export const SuperAdminDashboardPage: React.FC = () => {
       {/* Main Admin Column */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Bar */}
-        <header className="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
+        <header className="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-gutter-md">
+          <div className="flex items-center gap-gutter-sm min-w-0">
             <button
               type="button"
               aria-expanded={mobileDrawerOpen}
@@ -294,7 +309,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
 
         {/* Mobile Drawer */}
         {mobileDrawerOpen && (
-          <div className="lg:hidden bg-light-surface border-b border-light-outline-variant px-4 py-3 flex flex-wrap gap-2">
+          <div className="lg:hidden bg-light-surface border-b border-light-outline-variant px-4 py-3 flex flex-wrap gap-gutter-sm">
             <button
               type="button"
               onClick={() => scrollToSection('overview')}
@@ -308,6 +323,13 @@ export const SuperAdminDashboardPage: React.FC = () => {
               className="px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm cursor-pointer"
             >
               Revenue by Shop
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('analytics')}
+              className="px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm cursor-pointer"
+            >
+              Sales Analytics
             </button>
             <button
               type="button"
@@ -350,8 +372,8 @@ export const SuperAdminDashboardPage: React.FC = () => {
             aria-label="Executive metrics"
             className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch"
           >
-            <div className="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex flex-col justify-between gap-3">
-              <div className="flex items-center justify-between gap-2">
+            <div className="bg-light-surface rounded-xl border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div className="flex items-center justify-between gap-gutter-sm">
                 <span className="font-label text-label-sm text-light-on-surface-variant">
                   Total Revenue
                 </span>
@@ -371,8 +393,8 @@ export const SuperAdminDashboardPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex flex-col justify-between gap-3">
-              <div className="flex items-center justify-between gap-2">
+            <div className="bg-light-surface rounded-xl border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div className="flex items-center justify-between gap-gutter-sm">
                 <span className="font-label text-label-sm text-light-on-surface-variant">
                   Avg. Turnaround Time
                 </span>
@@ -392,8 +414,8 @@ export const SuperAdminDashboardPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex flex-col justify-between gap-3">
-              <div className="flex items-center justify-between gap-2">
+            <div className="bg-light-surface rounded-xl border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div className="flex items-center justify-between gap-gutter-sm">
                 <span className="font-label text-label-sm text-light-on-surface-variant">
                   Low-Stock Alerts
                 </span>
@@ -413,8 +435,8 @@ export const SuperAdminDashboardPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-light-surface rounded-xl border border-light-outline-variant p-5 flex flex-col justify-between gap-3">
-              <div className="flex items-center justify-between gap-2">
+            <div className="bg-light-surface rounded-xl border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div className="flex items-center justify-between gap-gutter-sm">
                 <span className="font-label text-label-sm text-light-on-surface-variant">
                   Team Directory
                 </span>
@@ -439,9 +461,9 @@ export const SuperAdminDashboardPage: React.FC = () => {
           <section
             id="revenue-by-shop"
             aria-labelledby="rev-shop-heading"
-            className="bg-light-surface rounded-xl border border-light-outline-variant p-6 flex flex-col gap-gutter-md"
+            className="bg-light-surface rounded-xl border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
               <div>
                 <h2 id="rev-shop-heading" className="font-title text-title-lg text-light-on-surface">
                   Revenue by Shop
@@ -457,8 +479,8 @@ export const SuperAdminDashboardPage: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
               {/* Document Printing */}
-              <div className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-3">
-                <div className="flex items-center justify-between gap-2">
+              <div className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+                <div className="flex items-center justify-between gap-gutter-sm">
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-teal-container text-on-accent-teal-container font-label text-label-sm">
                     Document Printing
                   </span>
@@ -478,8 +500,8 @@ export const SuperAdminDashboardPage: React.FC = () => {
               </div>
 
               {/* SchoolMate Supplies */}
-              <div className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-3">
-                <div className="flex items-center justify-between gap-2">
+              <div className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+                <div className="flex items-center justify-between gap-gutter-sm">
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-yellow-container text-on-accent-yellow-container font-label text-label-sm">
                     SchoolMate Supplies
                   </span>
@@ -499,8 +521,8 @@ export const SuperAdminDashboardPage: React.FC = () => {
               </div>
 
               {/* Sticker & Tarpaulin */}
-              <div className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-3">
-                <div className="flex items-center justify-between gap-2">
+              <div className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+                <div className="flex items-center justify-between gap-gutter-sm">
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-pink-container text-on-accent-pink-container font-label text-label-sm">
                     Sticker &amp; Tarpaulin
                   </span>
@@ -520,8 +542,8 @@ export const SuperAdminDashboardPage: React.FC = () => {
               </div>
 
               {/* SnapPrintPH */}
-              <div className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-3">
-                <div className="flex items-center justify-between gap-2">
+              <div className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+                <div className="flex items-center justify-between gap-gutter-sm">
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-accent-orange-container text-on-accent-orange-container font-label text-label-sm">
                     SnapPrintPH
                   </span>
@@ -542,13 +564,15 @@ export const SuperAdminDashboardPage: React.FC = () => {
             </div>
           </section>
 
+          <OlapExplorer orders={staffOrders} />
+
           {/* Best Sellers + Low Stock Split */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
             {/* Best Sellers */}
             <section
               id="best-sellers"
               aria-labelledby="best-sellers-heading"
-              className="lg:col-span-7 bg-light-surface rounded-xl border border-light-outline-variant p-6 flex flex-col gap-gutter-md"
+              className="lg:col-span-7 bg-light-surface rounded-xl border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md"
             >
               <div>
                 <h2 id="best-sellers-heading" className="font-title text-title-lg text-light-on-surface">
@@ -568,9 +592,9 @@ export const SuperAdminDashboardPage: React.FC = () => {
                 {adminBestSellers.map((item) => (
                   <div
                     key={item.rank}
-                    className="py-3.5 flex items-center justify-between gap-4"
+                    className="py-3.5 flex items-center justify-between gap-gutter-md"
                   >
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex items-center gap-gutter-sm min-w-0">
                       <span className="w-7 h-7 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center font-label text-label-sm tabular-nums shrink-0">
                         {item.rank}
                       </span>
@@ -596,10 +620,10 @@ export const SuperAdminDashboardPage: React.FC = () => {
             <section
               id="low-stock"
               aria-labelledby="admin-low-stock-heading"
-              className="lg:col-span-5 bg-light-surface rounded-xl border border-light-outline-variant p-6 flex flex-col justify-between gap-gutter-md"
+              className="lg:col-span-5 bg-light-surface rounded-xl border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col justify-between gap-gutter-md"
             >
               <div className="flex flex-col gap-gutter-md">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center justify-between gap-gutter-sm">
                   <h2 id="admin-low-stock-heading" className="font-title text-title-lg text-light-on-surface">
                     Low Stock
                   </h2>
@@ -608,7 +632,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="flex flex-col gap-3">
+                <div className="flex flex-col gap-gutter-md">
                   {inventoryItems.length === 0 && (
                     <p className="py-5 text-center text-light-on-surface-variant">No inventory records yet.</p>
                   )}
@@ -617,7 +641,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
                     return (
                       <div
                         key={item.itemId}
-                        className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5 flex items-center justify-between gap-3"
+                        className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5 flex items-center justify-between gap-gutter-sm"
                       >
                         <div className="flex flex-col min-w-0">
                           <span className="font-label text-label-md text-light-on-surface truncate">
@@ -648,7 +672,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('staff')}
-                className="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline self-start cursor-pointer"
+                className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline self-start cursor-pointer"
               >
                 <span>View full inventory in Staff Portal</span>
                 <span className="material-symbols-outlined" style={{ fontSize: 16 }} aria-hidden="true">
@@ -664,7 +688,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
             aria-labelledby="user-mgmt-heading"
             className="bg-light-surface rounded-xl border border-light-outline-variant overflow-hidden flex flex-col"
           >
-            <div className="p-5 sm:p-6 border-b border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="p-5 sm:p-6 border-b border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
               <div>
                 <h2 id="user-mgmt-heading" className="font-title text-title-lg text-light-on-surface">
                   User Management
@@ -674,7 +698,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-gutter-sm">
                 {(
                   [
                     { id: 'all', label: 'All' },
@@ -698,7 +722,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setAddFormOpen((v) => !v)}
-                  className="ml-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors cursor-pointer"
+                  className="ml-1 inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors cursor-pointer"
                 >
                   <span className="material-symbols-outlined" style={{ fontSize: 18 }} aria-hidden="true">
                     person_add
@@ -708,7 +732,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => { setAdminFormOpen((v) => !v); setAdminFormMessage(null); }}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full border border-light-primary text-light-primary font-label text-label-lg hover:bg-light-surface-container-low transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded-full border border-light-primary text-light-primary font-label text-label-lg hover:bg-light-surface-container-low transition-colors cursor-pointer"
                 >
                   <span className="material-symbols-outlined" style={{ fontSize: 18 }} aria-hidden="true">
                     admin_panel_settings
@@ -722,9 +746,9 @@ export const SuperAdminDashboardPage: React.FC = () => {
             {adminFormOpen && (
               <form
                 onSubmit={handleAddAdminSubmit}
-                className="p-5 sm:p-6 bg-light-surface-container-low border-b border-light-outline-variant grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
+                className="p-5 sm:p-6 bg-light-surface-container-low border-b border-light-outline-variant grid grid-cols-1 sm:grid-cols-4 gap-gutter-md items-end"
               >
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col gap-gutter-xs">
                   <label htmlFor="new-admin-name" className="font-label text-label-sm text-light-on-surface">Full name</label>
                   <input
                     id="new-admin-name"
@@ -736,7 +760,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
                     className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm text-light-on-surface"
                   />
                 </div>
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col gap-gutter-xs">
                   <label htmlFor="new-admin-email" className="font-label text-label-sm text-light-on-surface">Email</label>
                   <input
                     id="new-admin-email"
@@ -748,7 +772,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
                     className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm text-light-on-surface"
                   />
                 </div>
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col gap-gutter-xs">
                   <label htmlFor="new-admin-password" className="font-label text-label-sm text-light-on-surface">Temporary password</label>
                   <input
                     id="new-admin-password"
@@ -785,9 +809,9 @@ export const SuperAdminDashboardPage: React.FC = () => {
             {addFormOpen && (
               <form
                 onSubmit={handleAddStaffSubmit}
-                className="p-5 sm:p-6 bg-light-surface-container-low border-b border-light-outline-variant grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
+                className="p-gutter-md sm:p-gutter-lg bg-light-surface-container-low border-b border-light-outline-variant grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-end"
               >
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col gap-gutter-xs">
                   <label htmlFor="new-staff-name" className="font-label text-label-sm text-light-on-surface">
                     Full name
                   </label>
@@ -801,7 +825,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
                     className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm text-light-on-surface"
                   />
                 </div>
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col gap-gutter-xs">
                   <label htmlFor="new-staff-email" className="font-label text-label-sm text-light-on-surface">
                     Email
                   </label>
@@ -815,7 +839,24 @@ export const SuperAdminDashboardPage: React.FC = () => {
                     className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm text-light-on-surface"
                   />
                 </div>
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col gap-gutter-xs">
+                  <label htmlFor="new-staff-password" className="font-label text-label-sm text-light-on-surface">
+                    Temporary password
+                  </label>
+                  <input
+                    id="new-staff-password"
+                    type="password"
+                    required
+                    minLength={8}
+                    maxLength={72}
+                    autoComplete="new-password"
+                    placeholder="At least 8 characters"
+                    value={newStaffPassword}
+                    onChange={(e) => setNewStaffPassword(e.target.value)}
+                    className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm text-light-on-surface"
+                  />
+                </div>
+                <div className="flex flex-col gap-gutter-xs">
                   <label htmlFor="new-staff-branch" className="font-label text-label-sm text-light-on-surface">
                     Branch
                   </label>
@@ -832,10 +873,19 @@ export const SuperAdminDashboardPage: React.FC = () => {
                 </div>
                 <button
                   type="submit"
-                  className="py-2.5 px-4 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container cursor-pointer"
+                  disabled={staffFormBusy}
+                  className="py-2.5 px-4 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container disabled:opacity-50 cursor-pointer"
                 >
-                  Save Staff Account
+                  {staffFormBusy ? 'Creating…' : 'Create staff login'}
                 </button>
+                {staffFormMessage && (
+                  <p
+                    role="status"
+                    className={`sm:col-span-2 lg:col-span-5 font-body text-body-sm ${staffFormMessage.kind === 'error' ? 'text-light-error' : 'text-light-primary'}`}
+                  >
+                    {staffFormMessage.text}
+                  </p>
+                )}
               </form>
             )}
 
@@ -843,22 +893,22 @@ export const SuperAdminDashboardPage: React.FC = () => {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-light-outline-variant bg-light-surface-container-low">
-                    <th className="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">
+                    <th className="px-5 py-4 font-label text-label-md text-light-on-surface-variant">
                       Name
                     </th>
-                    <th className="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">
+                    <th className="px-5 py-4 font-label text-label-md text-light-on-surface-variant">
                       Email
                     </th>
-                    <th className="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">
+                    <th className="px-5 py-4 font-label text-label-md text-light-on-surface-variant">
                       Role
                     </th>
-                    <th className="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">
+                    <th className="px-5 py-4 font-label text-label-md text-light-on-surface-variant">
                       Branch
                     </th>
-                    <th className="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant">
+                    <th className="px-5 py-4 font-label text-label-md text-light-on-surface-variant">
                       Status
                     </th>
-                    <th className="px-5 py-3.5 font-label text-label-md text-light-on-surface-variant text-right">
+                    <th className="px-5 py-4 font-label text-label-md text-light-on-surface-variant text-right">
                       Action
                     </th>
                   </tr>

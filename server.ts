@@ -91,6 +91,31 @@ function setupKeyMatches(provided: unknown): boolean {
   return timingSafeEqual(a, b);
 }
 
+function clampInt(value: unknown, fallback: number, min: number, max: number): number {
+  const parsed = Number.parseInt(typeof value === 'string' ? value : '', 10);
+  if (!Number.isFinite(parsed)) return fallback;
+  return Math.min(max, Math.max(min, parsed));
+}
+
+/** Secret-key guard for the read-only reports API used by the other website's server. */
+function requireReportsKey(req: Request, res: Response, next: NextFunction): void {
+  const expected = process.env.REPORTS_API_KEY || '';
+  if (!expected) {
+    res.status(503).json({ error: 'The reports API is disabled. Set REPORTS_API_KEY on the server.' });
+    return;
+  }
+  const header = req.get('authorization') || '';
+  const provided = header.toLowerCase().startsWith('bearer ') ? header.slice(7).trim() : (req.get('x-api-key') || '').trim();
+  const a = createHash('sha256').update(provided).digest();
+  const b = createHash('sha256').update(expected).digest();
+  if (!provided || !timingSafeEqual(a, b)) {
+    res.status(401).json({ error: 'Invalid or missing API key.' });
+    return;
+  }
+  res.set('Cache-Control', 'no-store');
+  next();
+}
+
 export async function createApp(): Promise<express.Express> {
   const app = express();
   app.set('trust proxy', 1);
@@ -115,6 +140,7 @@ export async function createApp(): Promise<express.Express> {
   app.use('/api/auth/login', loginLimiter);
   app.use('/api/auth/register', registerLimiter);
   app.use('/api/setup', registerLimiter);
+  app.use('/api/reports', rateLimit({ windowMs: 60 * 1000, limit: 60, standardHeaders: true, legacyHeaders: false }));
 
   // Supabase is called lazily by the first data operation. No in-memory production fallback.
 
@@ -158,6 +184,48 @@ export async function createApp(): Promise<express.Express> {
       }
       console.error('Registration failed:', error);
       res.status(503).json({ error: 'Registration is temporarily unavailable. Please try again.' });
+    }
+  });
+
+  // ---- Read-only reports API (secret key, totals only, no customer data) ----
+  app.get('/api/reports/summary', requireReportsKey, async (req: Request, res: Response) => {
+    try {
+      const days = clampInt(req.query.days, 30, 1, 365);
+      res.json({ days, generatedAt: new Date().toISOString(), ...(await dbStore.reportSummary(days)) });
+    } catch (error) {
+      console.error('Reports summary failed:', error);
+      res.status(503).json({ error: 'Report unavailable. Please try again.' });
+    }
+  });
+
+  app.get('/api/reports/top-products', requireReportsKey, async (req: Request, res: Response) => {
+    try {
+      const days = clampInt(req.query.days, 30, 1, 365);
+      const limit = clampInt(req.query.limit, 10, 1, 100);
+      res.json({ days, limit, generatedAt: new Date().toISOString(), products: await dbStore.reportTopProducts(days, limit) });
+    } catch (error) {
+      console.error('Reports top-products failed:', error);
+      res.status(503).json({ error: 'Report unavailable. Please try again.' });
+    }
+  });
+
+  app.get('/api/reports/sales-by-day', requireReportsKey, async (req: Request, res: Response) => {
+    try {
+      const days = clampInt(req.query.days, 30, 1, 365);
+      res.json({ days, generatedAt: new Date().toISOString(), timezone: 'Asia/Manila', rows: await dbStore.reportSalesByDay(days) });
+    } catch (error) {
+      console.error('Reports sales-by-day failed:', error);
+      res.status(503).json({ error: 'Report unavailable. Please try again.' });
+    }
+  });
+
+  app.get('/api/reports/sales-by-shop', requireReportsKey, async (req: Request, res: Response) => {
+    try {
+      const days = clampInt(req.query.days, 30, 1, 365);
+      res.json({ days, generatedAt: new Date().toISOString(), rows: await dbStore.reportSalesByShop(days) });
+    } catch (error) {
+      console.error('Reports sales-by-shop failed:', error);
+      res.status(503).json({ error: 'Report unavailable. Please try again.' });
     }
   });
 
@@ -706,28 +774,37 @@ export async function createApp(): Promise<express.Express> {
     requireAuth,
     requireAdmin,
     async (req: AuthenticatedRequest, res: Response) => {
-      const name = sanitizeString(req.body?.name, 100);
-      const email = sanitizeString(req.body?.email, 160).toLowerCase();
-      const branch = sanitizeString(req.body?.branch, 100);
+      try {
+        const branch = sanitizeString(req.body?.branch, 100);
+        const parsed = parseNewAdminBody({
+          displayName: req.body?.name,
+          email: req.body?.email,
+          password: req.body?.password,
+        });
+        if (!parsed.ok || !branch) {
+          res.status(400).json({ error: 'Enter a name, a valid email, a branch, and a password with 8–72 bytes.' });
+          return;
+        }
 
-      if (!name || !email || !branch) {
-        res.status(400).json({ error: 'Name, email, and branch are required' });
-        return;
+        const uid = randomUUID();
+        const passwordHash = await bcrypt.hash(parsed.password, 12);
+        const user = await dbStore.createStaffAccount({
+          uid,
+          email: parsed.email,
+          passwordHash,
+          displayName: parsed.displayName,
+          branch,
+        });
+        const member = await dbStore.findTeamMemberById(`mem-${user.uid}`);
+        res.status(201).json({ user, member });
+      } catch (error) {
+        if (error instanceof DuplicateEmailError) {
+          res.status(409).json({ error: 'An account with this email already exists.' });
+          return;
+        }
+        console.error('Create staff failed:', error);
+        res.status(503).json({ error: 'Could not create the staff account. Please try again.' });
       }
-
-      const safeSlug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 30) || 'staff';
-      const memberId = `mem-${safeSlug}-${Date.now()}`;
-      const member = await dbStore.createTeamMember({
-        memberId,
-        name,
-        email,
-        roleLabel: 'Staff · Associate',
-        roleType: 'Staff',
-        branch,
-        status: 'Active',
-      });
-
-      res.status(201).json({ member });
     }
   );
 

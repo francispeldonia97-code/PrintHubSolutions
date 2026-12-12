@@ -298,13 +298,121 @@ begin
 end;
 $$;
 
+-- Creates a staff login + profile + team-directory row in one transaction.
+create or replace function public.create_staff_account(
+  p_uid text,
+  p_email text,
+  p_password_hash text,
+  p_display_name text,
+  p_branch text
+) returns public.users
+language plpgsql security definer set search_path = public as $$
+declare
+  result public.users;
+begin
+  insert into public.auth_accounts (uid, email, password_hash)
+  values (p_uid, p_email, p_password_hash);
+
+  insert into public.users (uid, display_name, email, account_type, role, status, branch, preferred_branch)
+  values (p_uid, p_display_name, p_email, 'Staff', 'staff', 'Active', p_branch, p_branch)
+  returning * into result;
+
+  insert into public.team_members (member_id, name, email, role_label, role_type, branch, status)
+  values ('mem-' || p_uid, p_display_name, result.email, 'Staff · Associate', 'Staff', p_branch, 'Active');
+
+  return result;
+end;
+$$;
+
 -- Only the server (service role) may call these.
 revoke all on function public.create_account(text, text, text, text, text, text) from public, anon, authenticated;
 revoke all on function public.update_user_profile(text, text, text, text, text, text) from public, anon, authenticated;
 grant execute on function public.create_account(text, text, text, text, text, text) to service_role;
 grant execute on function public.update_user_profile(text, text, text, text, text, text) to service_role;
+revoke all on function public.create_staff_account(text, text, text, text, text) from public, anon, authenticated;
+grant execute on function public.create_staff_account(text, text, text, text, text) to service_role;
 revoke all on function public.create_admin_account(text, text, text, text, text, boolean) from public, anon, authenticated;
 grant execute on function public.create_admin_account(text, text, text, text, text, boolean) to service_role;
+
+-- ---------------------------------------------------------------------------
+-- Read-only report functions for the shared-dashboard API (/api/reports/*).
+-- They return totals only: no names, addresses, phone numbers or payment refs.
+-- Only the server (service role) can call them; anon/public cannot.
+-- Revenue counts Completed orders, matching the Super Admin dashboard.
+-- ---------------------------------------------------------------------------
+create or replace function public.report_summary(p_days int)
+returns table (orders bigint, completed_orders bigint, revenue numeric, avg_order_value numeric, items_sold bigint)
+language sql stable security definer set search_path = public as $$
+  select count(*)::bigint,
+         (count(*) filter (where status = 'Completed'))::bigint,
+         coalesce(sum(total) filter (where status = 'Completed'), 0),
+         coalesce(round(avg(total) filter (where status = 'Completed'), 2), 0),
+         coalesce(sum(item_count) filter (where status = 'Completed'), 0)::bigint
+  from public.orders
+  where created_at >= now() - make_interval(days => greatest(1, least(coalesce(p_days, 30), 365)));
+$$;
+
+create or replace function public.report_orders_by_status(p_days int)
+returns table (status text, orders bigint)
+language sql stable security definer set search_path = public as $$
+  select o.status, count(*)::bigint
+  from public.orders o
+  where o.created_at >= now() - make_interval(days => greatest(1, least(coalesce(p_days, 30), 365)))
+  group by o.status
+  order by 2 desc;
+$$;
+
+create or replace function public.report_top_products(p_days int, p_limit int)
+returns table (name text, quantity bigint, revenue numeric)
+language sql stable security definer set search_path = public as $$
+  select coalesce(item->>'title', 'Unknown'),
+         coalesce(sum(coalesce((item->>'quantity')::int, 0)), 0)::bigint,
+         coalesce(sum(coalesce((item->>'lineTotal')::numeric, 0)), 0)
+  from public.orders o
+  cross join lateral jsonb_array_elements(o.items) as item
+  where o.status = 'Completed'
+    and o.created_at >= now() - make_interval(days => greatest(1, least(coalesce(p_days, 30), 365)))
+  group by 1
+  order by 3 desc
+  limit greatest(1, least(coalesce(p_limit, 10), 100));
+$$;
+
+create or replace function public.report_sales_by_day(p_days int)
+returns table (day date, orders bigint, completed_orders bigint, revenue numeric)
+language sql stable security definer set search_path = public as $$
+  select (o.created_at at time zone 'Asia/Manila')::date,
+         count(*)::bigint,
+         (count(*) filter (where o.status = 'Completed'))::bigint,
+         coalesce(sum(o.total) filter (where o.status = 'Completed'), 0)
+  from public.orders o
+  where o.created_at >= now() - make_interval(days => greatest(1, least(coalesce(p_days, 30), 365)))
+  group by 1
+  order by 1;
+$$;
+
+create or replace function public.report_sales_by_shop(p_days int)
+returns table (shop text, orders bigint, completed_orders bigint, revenue numeric)
+language sql stable security definer set search_path = public as $$
+  select o.shop,
+         count(*)::bigint,
+         (count(*) filter (where o.status = 'Completed'))::bigint,
+         coalesce(sum(o.total) filter (where o.status = 'Completed'), 0)
+  from public.orders o
+  where o.created_at >= now() - make_interval(days => greatest(1, least(coalesce(p_days, 30), 365)))
+  group by o.shop
+  order by 4 desc;
+$$;
+
+revoke all on function public.report_summary(int) from public, anon, authenticated;
+revoke all on function public.report_orders_by_status(int) from public, anon, authenticated;
+revoke all on function public.report_top_products(int, int) from public, anon, authenticated;
+revoke all on function public.report_sales_by_day(int) from public, anon, authenticated;
+revoke all on function public.report_sales_by_shop(int) from public, anon, authenticated;
+grant execute on function public.report_summary(int) to service_role;
+grant execute on function public.report_orders_by_status(int) to service_role;
+grant execute on function public.report_top_products(int, int) to service_role;
+grant execute on function public.report_sales_by_day(int) to service_role;
+grant execute on function public.report_sales_by_shop(int) to service_role;
 
 -- Lock everything down: RLS on, no policies => only the service role can access.
 alter table public.users          enable row level security;

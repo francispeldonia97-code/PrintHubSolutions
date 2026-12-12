@@ -100,7 +100,7 @@ export const TrackOrderPage: React.FC = () => {
     <div className="bg-light-surface-container-low flex-1">
       {/* Search Hero Band */}
       <section className="bg-light-surface border-b border-light-outline-variant">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-12 flex flex-col gap-gutter-lg">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 flex flex-col gap-gutter-lg">
           <div className="flex flex-col gap-gutter-sm">
             <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">
               Track your order
@@ -142,7 +142,7 @@ export const TrackOrderPage: React.FC = () => {
             </p>
           )}
 
-          {recentOrderCodes.length > 0 && <div className="flex flex-wrap items-center gap-2">
+          {recentOrderCodes.length > 0 && <div className="flex flex-wrap items-center gap-gutter-sm">
             <span className="font-label text-label-sm text-light-on-surface-variant">
               Recent order codes:
             </span>
@@ -166,12 +166,12 @@ export const TrackOrderPage: React.FC = () => {
 
       {/* Order Status & Timeline */}
       {currentOrder ? (
-      <section className="py-10 md:py-14">
+      <section className="py-8 md:py-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-gutter-lg">
           {/* Order Summary Header Card */}
-          <article className="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <article className="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
-              <div className="flex flex-col gap-1">
+              <div className="flex flex-col gap-gutter-xs">
                 <span className="font-label text-label-sm text-light-on-surface-variant">
                   Tracking Code
                 </span>
@@ -179,7 +179,7 @@ export const TrackOrderPage: React.FC = () => {
                   {currentOrder.orderId}
                 </span>
               </div>
-              <span className="inline-flex items-center gap-1.5 self-start sm:self-center px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-primary font-label text-label-md">
+              <span className="inline-flex items-center gap-gutter-sm self-start sm:self-center px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-primary font-label text-label-md">
                 <span className="material-symbols-outlined" style={{ fontSize: 18 }} aria-hidden="true">
                   {statusPillIcon(currentOrder.status)}
                 </span>
@@ -191,7 +191,7 @@ export const TrackOrderPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => void printReceipt(currentOrder).catch(() => window.alert('Unable to open the print dialog.'))}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-light-primary text-light-primary font-label text-label-md hover:bg-light-surface-container-low cursor-pointer"
+                className="inline-flex items-center gap-gutter-sm px-4 py-2 rounded-full border border-light-primary text-light-primary font-label text-label-md hover:bg-light-surface-container-low cursor-pointer"
               >
                 <span className="material-symbols-outlined" style={{ fontSize: 18 }} aria-hidden="true">print</span>
                 <span>Print receipt</span>
@@ -227,7 +227,7 @@ export const TrackOrderPage: React.FC = () => {
           </article>
 
           {/* 4-Step Status Timeline */}
-          <article className="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+          <article className="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-lg">
             <h2 className="font-title text-title-lg text-light-primary">Order timeline</h2>
 
             <ol className="flex flex-col gap-gutter-lg">
@@ -238,7 +238,7 @@ export const TrackOrderPage: React.FC = () => {
                     check
                   </span>
                 </span>
-                <div className="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1 pt-1">
+                <div className="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs pt-1">
                   <div className="flex flex-col">
                     <span className="font-title text-title-md text-light-on-surface">Order</span>
                     <span className="font-body text-body-sm text-light-on-surface-variant">
@@ -264,7 +264,7 @@ export const TrackOrderPage: React.FC = () => {
                     {step2Verified ? 'check' : 'receipt_long'}
                   </span>
                 </span>
-                <div className="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1 pt-1">
+                <div className="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs pt-1">
                   <div className="flex flex-col">
                     <span className="font-title text-title-md text-light-on-surface">Pay</span>
                     <span className="font-body text-body-sm text-light-on-surface-variant">
@@ -296,7 +296,7 @@ export const TrackOrderPage: React.FC = () => {
                     {step3Completed ? 'check' : 'print'}
                   </span>
                 </span>
-                <div className="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1 pt-1">
+                <div className="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs pt-1">
                   <div className="flex flex-col">
                     <span
                       className={`font-title text-title-md ${
@@ -338,7 +338,7 @@ export const TrackOrderPage: React.FC = () => {
                     {currentOrder.status === 'Completed' ? 'check' : 'local_shipping'}
                   </span>
                 </span>
-                <div className="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1 pt-1">
+                <div className="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs pt-1">
                   <div className="flex flex-col">
                     <span
                       className={`font-title text-title-md ${
@@ -365,8 +365,8 @@ export const TrackOrderPage: React.FC = () => {
         </div>
       </section>
       ) : (
-        <section className="py-14">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 rounded-xl border border-light-outline-variant bg-light-surface p-8 text-center">
+        <section className="py-8 md:py-12">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 rounded-xl border border-light-outline-variant bg-light-surface p-gutter-xl text-center">
             <h2 className="font-title text-title-lg text-light-on-surface">No order selected</h2>
             <p className="mt-2 font-body text-body-sm text-light-on-surface-variant">Enter your tracking code above, or sign in to view your recent orders.</p>
           </div>

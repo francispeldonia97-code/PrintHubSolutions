@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { IMAGES, formatPeso } from '../data/catalog';
+import { PHOTOS, formatPeso } from '../data/catalog';
 import { useApp } from '../context/AppContext';
+import { ShopPhoto } from '../components/ShopPhoto';
 import { ImageWithFallback } from '../components/ImageWithFallback';
 import { uploadPrintFile } from '../lib/uploads';
 
@@ -97,7 +98,7 @@ export const SnapPrintPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigate('home', { hashSection: 'shops' })}
-                  className="inline-flex items-center gap-1 font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors"
+                  className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors"
                 >
                   <span
                     className="material-symbols-outlined"
@@ -127,7 +128,7 @@ export const SnapPrintPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="inline-flex items-center gap-3 px-4 py-3 rounded-lg bg-accent-orange-container text-on-accent-orange-container self-start md:self-center">
+            <div className="inline-flex items-center gap-gutter-sm px-4 py-3 rounded-lg bg-accent-orange-container text-on-accent-orange-container self-start md:self-center">
               <span className="material-symbols-outlined" aria-hidden="true">
                 photo_library
               </span>
@@ -139,6 +140,8 @@ export const SnapPrintPage: React.FC = () => {
               </div>
             </div>
           </div>
+
+          <ShopPhoto slot="snapprint" />
         </div>
       </section>
 
@@ -152,7 +155,7 @@ export const SnapPrintPage: React.FC = () => {
             {/* Left Column: Photo Configuration */}
             <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
               {/* 1. Photo Upload */}
-              <section className="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <section className="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
                 <div className="flex items-center justify-between gap-gutter-sm">
                   <div className="flex items-center gap-gutter-sm">
                     <span className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-accent-orange-container text-on-accent-orange-container">
@@ -199,7 +202,10 @@ export const SnapPrintPage: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
                   <div className="flex items-center gap-gutter-md min-w-0">
                     <ImageWithFallback
-                      src={IMAGES.snapprint}
+                      src={PHOTOS.snapprint.src}
+                      fallbackSrc={PHOTOS.snapprint.fallbackSrc}
+                      icon="photo_camera"
+                      iconSize={20}
                       alt="Selected photo batch preview"
                       className="w-12 h-12 rounded-md object-cover border border-light-outline-variant shrink-0"
                     />
@@ -219,7 +225,7 @@ export const SnapPrintPage: React.FC = () => {
               </section>
 
               {/* 2. Print Size & Paper Type */}
-              <section className="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+              <section className="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-lg">
                 <div className="flex items-center gap-gutter-sm">
                   <span className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-accent-orange-container text-on-accent-orange-container">
                     <span className="material-symbols-outlined" aria-hidden="true">
@@ -297,7 +303,7 @@ export const SnapPrintPage: React.FC = () => {
                             className="sr-only"
                           />
                           <span
-                            className={`flex flex-col gap-1 p-gutter-md rounded-lg border transition-colors duration-state-change ${
+                            className={`flex flex-col gap-gutter-xs p-gutter-md rounded-lg border transition-colors duration-state-change ${
                               active
                                 ? 'border-accent-orange bg-accent-orange-container'
                                 : 'border-light-outline-variant bg-light-surface'
@@ -422,9 +428,9 @@ export const SnapPrintPage: React.FC = () => {
                   {addedFeedback && (
                     <div
                       role="status"
-                      className="flex items-center justify-between gap-2 p-3 rounded-lg bg-accent-orange-container text-on-accent-orange-container"
+                      className="flex items-center justify-between gap-gutter-sm p-gutter-md rounded-lg bg-accent-orange-container text-on-accent-orange-container"
                     >
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-gutter-sm">
                         <span
                           className="material-symbols-outlined"
                           style={{ fontSize: '20px' }}

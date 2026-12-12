@@ -54,7 +54,7 @@ export interface SessionUser { uid: string; email: string; authenticated: boolea
 interface BootstrapResponse {
   user: UserProfileData & UserPrivateData;
   orders?: TrackingOrder[];
-  staffOrders?: Array<TrackingOrder & { paymentRef?: string; fileAssets?: Array<{ publicId: string; resourceType: 'image' | 'raw'; originalFilename: string; format?: string }> }>;
+  staffOrders?: Array<TrackingOrder & { paymentRef?: string; createdAt?: string; itemCount?: number; fileAssets?: Array<{ publicId: string; resourceType: 'image' | 'raw'; originalFilename: string; format?: string }> }>;
   inventory?: InventoryAlertItem[];
   teamMembers?: DirectoryMember[];
   quotes?: Array<{ quoteId: string; customerName: string; productType: 'tarpaulin' | 'sticker'; width: number; height: number; unit: 'ft' | 'in'; quantity: number; estimatedTotal: number; status: string; createdAt: string }>;
@@ -114,7 +114,7 @@ interface AppContextValue {
   teamMembers: DirectoryMember[];
   quoteRequests: NonNullable<BootstrapResponse['quotes']>;
   bulkInquiries: NonNullable<BootstrapResponse['inquiries']>;
-  addTeamMember: (input: { name: string; email: string; branch: string }) => Promise<void>;
+  addTeamMember: (input: { name: string; email: string; branch: string; password: string }) => Promise<void>;
   createAdminAccount: (input: { displayName: string; email: string; password: string }) => Promise<void>;
   fetchSetupStatus: () => Promise<{ needsSetup: boolean; setupKeyConfigured: boolean }>;
   setupFirstAdmin: (input: { displayName: string; email: string; password: string; setupKey: string }) => Promise<void>;
@@ -295,6 +295,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         total: Number(order.total || 0),
         status: order.status,
         fileAssets: order.fileAssets || [],
+        dateLabel: order.dateLabel,
+        createdAt: order.createdAt,
+        paymentMethod: order.paymentMethod,
+        fulfillment: order.fulfillment,
+        itemCount: order.itemCount,
       }));
       setStaffOrders(liveRows);
       setInventoryItems(data.inventory || []);
@@ -426,6 +431,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setSessionUser(null);
     setUserProfile(DEFAULT_PROFILE);
     setUserPrivate(DEFAULT_PRIVATE);
+    // Clear everything that belonged to the previous account so the next person never sees it.
+    setCustomerOrders([]);
+    setTrackingOrders({});
+    setStaffOrders([]);
+    setInventoryItems([]);
+    setTeamMembers([]);
+    setQuoteRequests([]);
+    setBulkInquiries([]);
+    setCart([]);
+    try {
+      window.localStorage.removeItem(CART_STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
     navigate('home');
   }, [navigate]);
 
@@ -676,14 +695,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   );
 
   const addTeamMember = useCallback(
-    async (input: { name: string; email: string; branch: string }) => {
+    async (input: { name: string; email: string; branch: string; password: string }) => {
       if (!sessionUser?.authenticated || !isSuperAdmin) {
         throw new Error('Administrator authentication is required to add team members.');
       }
-      const { member } = await apiFetch<{ member: DirectoryMember }>('/api/admin/team', {
+      const { member } = await apiFetch<{ member: DirectoryMember | null }>('/api/admin/team', {
         method: 'POST', body: input,
       });
-      setTeamMembers((prev) => [member, ...prev]);
+      if (member) setTeamMembers((prev) => [member, ...prev]);
     },
     [sessionUser, isSuperAdmin]
   );

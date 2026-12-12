@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { formatPeso } from '../data/catalog';
 import { useApp } from '../context/AppContext';
+import { ShopPhoto } from '../components/ShopPhoto';
 import { uploadPrintFile } from '../lib/uploads';
 
 export const StickerTarpaulinPage: React.FC = () => {
@@ -95,7 +96,7 @@ export const StickerTarpaulinPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigate('home', { hashSection: 'shops' })}
-                  className="inline-flex items-center gap-1 font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors"
+                  className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors"
                 >
                   <span
                     className="material-symbols-outlined"
@@ -125,7 +126,7 @@ export const StickerTarpaulinPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="inline-flex items-center gap-3 px-4 py-3 rounded-lg bg-accent-pink-container text-on-accent-pink-container self-start md:self-center">
+            <div className="inline-flex items-center gap-gutter-sm px-4 py-3 rounded-lg bg-accent-pink-container text-on-accent-pink-container self-start md:self-center">
               <span className="material-symbols-outlined" aria-hidden="true">
                 brush
               </span>
@@ -137,6 +138,8 @@ export const StickerTarpaulinPage: React.FC = () => {
               </div>
             </div>
           </div>
+
+          <ShopPhoto slot="stickers" />
         </div>
       </section>
 
@@ -150,7 +153,7 @@ export const StickerTarpaulinPage: React.FC = () => {
             {/* Left Column: Custom Specs */}
             <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
               {/* 1. Artwork Upload or Layout Request */}
-              <section className="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <section className="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
                 <div className="flex items-center gap-gutter-sm">
                   <span className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-accent-pink-container text-on-accent-pink-container">
                     <span className="material-symbols-outlined" aria-hidden="true">
@@ -178,7 +181,7 @@ export const StickerTarpaulinPage: React.FC = () => {
                       className="sr-only"
                     />
                     <span
-                      className={`flex items-center gap-3 p-gutter-md rounded-lg border transition-colors duration-state-change ${
+                      className={`flex items-center gap-gutter-sm p-gutter-md rounded-lg border transition-colors duration-state-change ${
                         artworkMode === 'upload'
                           ? 'border-accent-pink bg-accent-pink-container'
                           : 'border-light-outline-variant bg-light-surface'
@@ -210,7 +213,7 @@ export const StickerTarpaulinPage: React.FC = () => {
                       className="sr-only"
                     />
                     <span
-                      className={`flex items-center gap-3 p-gutter-md rounded-lg border transition-colors duration-state-change ${
+                      className={`flex items-center gap-gutter-sm p-gutter-md rounded-lg border transition-colors duration-state-change ${
                         artworkMode === 'layout'
                           ? 'border-accent-pink bg-accent-pink-container'
                           : 'border-light-outline-variant bg-light-surface'
@@ -303,7 +306,7 @@ export const StickerTarpaulinPage: React.FC = () => {
               </section>
 
               {/* 2. Dimensions & Quantity */}
-              <section className="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+              <section className="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-lg">
                 <div className="flex items-center gap-gutter-sm">
                   <span className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-accent-pink-container text-on-accent-pink-container">
                     <span className="material-symbols-outlined" aria-hidden="true">
@@ -335,7 +338,7 @@ export const StickerTarpaulinPage: React.FC = () => {
                         className="sr-only"
                       />
                       <span
-                        className={`flex flex-col gap-1 p-gutter-md rounded-lg border transition-colors duration-state-change ${
+                        className={`flex flex-col gap-gutter-xs p-gutter-md rounded-lg border transition-colors duration-state-change ${
                           productType === 'tarpaulin'
                             ? 'border-accent-pink bg-accent-pink-container'
                             : 'border-light-outline-variant bg-light-surface'
@@ -359,7 +362,7 @@ export const StickerTarpaulinPage: React.FC = () => {
                         className="sr-only"
                       />
                       <span
-                        className={`flex flex-col gap-1 p-gutter-md rounded-lg border transition-colors duration-state-change ${
+                        className={`flex flex-col gap-gutter-xs p-gutter-md rounded-lg border transition-colors duration-state-change ${
                           productType === 'sticker'
                             ? 'border-accent-pink bg-accent-pink-container'
                             : 'border-light-outline-variant bg-light-surface'
@@ -536,7 +539,7 @@ export const StickerTarpaulinPage: React.FC = () => {
                   {submittedQuoteId && (
                     <div
                       role="status"
-                      className="flex items-center gap-2 p-3 rounded-lg bg-accent-pink-container text-on-accent-pink-container"
+                      className="flex items-center gap-gutter-sm p-gutter-md rounded-lg bg-accent-pink-container text-on-accent-pink-container"
                     >
                       <span
                         className="material-symbols-outlined"

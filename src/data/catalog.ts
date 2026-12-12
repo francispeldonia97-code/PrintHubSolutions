@@ -98,6 +98,50 @@ export const IMAGES = {
     'https://lh3.googleusercontent.com/aida/ALJJyrCrN_7mRi2BYCD0tXXs0PJzwua7TXFctlW5DzBgznd2C7fFRCDDvokAv3MJ5HxRkYZmxoHZjcFo8oDomJZVOzIwXIMQpQioS-9A1qQTzVVsHbH_9ZVKIYBOnqnNJtBS_XQWz8Cr1IYPzJlK_Ycglb3X1USRkp-FsicdGaXb58FnxhvQISbhTYIZUl-VsV4IFX218r0PFAFyr7JNxnB89Aou43HBBlT1nKkgs-atLMkVam8KJdum7w4',
 } as const;
 
+export type PhotoSlot = 'hero' | 'documents' | 'snapprint' | 'stickers' | 'schoolmate';
+
+/**
+ * Photo slots. Put your own photos in /public/images (see public/images/README.md).
+ * If a local photo is missing, the older hosted image is tried, then a designed placeholder.
+ */
+export const PHOTOS: Record<PhotoSlot, { src: string; fallbackSrc: string; alt: string; label: string; icon: string }> = {
+  hero: {
+    src: '/images/home/hero.jpg',
+    fallbackSrc: IMAGES.hero,
+    alt: 'Printed photos, stickers, notebooks and study handouts arranged on a clean desk',
+    label: 'PrintHub Solutions',
+    icon: 'print',
+  },
+  documents: {
+    src: '/images/shops/documents.jpg',
+    fallbackSrc: IMAGES.documents,
+    alt: 'Printed A4 thesis pages, ring-bound modules and document folders',
+    label: 'Document Printing',
+    icon: 'description',
+  },
+  snapprint: {
+    src: '/images/shops/snapprint.jpg',
+    fallbackSrc: IMAGES.snapprint,
+    alt: 'Glossy 4R photo prints, ID pictures and Polaroid-style prints',
+    label: 'SnapPrintPH',
+    icon: 'photo_camera',
+  },
+  stickers: {
+    src: '/images/shops/stickers.jpg',
+    fallbackSrc: IMAGES.stickers,
+    alt: 'Custom die-cut vinyl stickers and a rolled tarpaulin banner',
+    label: 'Sticker & Tarpaulin Printing',
+    icon: 'sell',
+  },
+  schoolmate: {
+    src: '/images/shops/schoolmate.jpg',
+    fallbackSrc: IMAGES.schoolmate,
+    alt: 'Notebooks, gel pens, highlighters and student stationery',
+    label: 'SchoolMate Supplies',
+    icon: 'edit_note',
+  },
+};
+
 export function formatPeso(amount: number): string {
   return (
     '₱' +
@@ -117,6 +161,8 @@ export interface ShopCardMeta {
   description: string;
   priceFrom: string;
   image: string;
+  imageFallback: string;
+  imageIcon: string;
   imageAlt: string;
   accentBarClass: string;
   dotClass: string;
@@ -133,7 +179,9 @@ export const SHOPS: ShopCardMeta[] = [
     description:
       'Crisp 3R/4R prints, rush ID photos, and Polaroid-style keepsakes on glossy or matte paper.',
     priceFrom: 'From ₱8.00 / print',
-    image: IMAGES.snapprint,
+    image: PHOTOS.snapprint.src,
+    imageFallback: PHOTOS.snapprint.fallbackSrc,
+    imageIcon: PHOTOS.snapprint.icon,
     imageAlt: 'Glossy 4R photo prints, ID pictures, and Polaroid-style prints',
     accentBarClass: 'bg-accent-orange',
     dotClass: 'bg-accent-orange',
@@ -148,7 +196,9 @@ export const SHOPS: ShopCardMeta[] = [
     description:
       'Notebooks, pens, bond paper reams, art kits, and classroom essentials ready to pack.',
     priceFrom: 'From ₱15.00 / item',
-    image: IMAGES.schoolmate,
+    image: PHOTOS.schoolmate.src,
+    imageFallback: PHOTOS.schoolmate.fallbackSrc,
+    imageIcon: PHOTOS.schoolmate.icon,
     imageAlt: 'Notebooks, gel pens, highlighters, and student stationery supplies',
     accentBarClass: 'bg-accent-yellow',
     dotClass: 'bg-accent-yellow',
@@ -163,7 +213,9 @@ export const SHOPS: ShopCardMeta[] = [
     description:
       'Waterproof vinyl stickers, org decals, and vibrant event tarpaulins with eyelets.',
     priceFrom: 'From ₱45.00 / sheet',
-    image: IMAGES.stickers,
+    image: PHOTOS.stickers.src,
+    imageFallback: PHOTOS.stickers.fallbackSrc,
+    imageIcon: PHOTOS.stickers.icon,
     imageAlt: 'Custom die-cut vinyl stickers and rolled tarpaulin banner',
     accentBarClass: 'bg-accent-pink',
     dotClass: 'bg-accent-pink',
@@ -178,7 +230,9 @@ export const SHOPS: ShopCardMeta[] = [
     description:
       'A4, Short, and Long printing, thesis binding, and class modules in black or full color.',
     priceFrom: 'From ₱2.00 / page',
-    image: IMAGES.documents,
+    image: PHOTOS.documents.src,
+    imageFallback: PHOTOS.documents.fallbackSrc,
+    imageIcon: PHOTOS.documents.icon,
     imageAlt: 'Printed A4 thesis pages, ring-bound modules, and document folders',
     accentBarClass: 'bg-accent-teal',
     dotClass: 'bg-accent-teal',
@@ -306,6 +360,11 @@ export interface StaffOrderRow {
   total: number;
   status: OrderStatus;
   fileAssets?: PrintFileAsset[];
+  dateLabel: string;
+  createdAt?: string;
+  paymentMethod?: TrackingOrder['paymentMethod'];
+  fulfillment?: TrackingOrder['fulfillment'];
+  itemCount?: number;
 }
 
 

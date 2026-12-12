@@ -1,5 +1,5 @@
 import React from 'react';
-import { IMAGES, SHOPS } from '../data/catalog';
+import { SHOPS, PHOTOS } from '../data/catalog';
 import { useApp } from '../context/AppContext';
 import { ImageWithFallback } from '../components/ImageWithFallback';
 
@@ -45,8 +45,8 @@ export const HomePage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl">
             <div className="lg:col-span-6 flex flex-col gap-gutter-lg">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+              <div className="flex flex-wrap items-center gap-gutter-sm">
+                <span className="inline-flex items-center gap-gutter-sm px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
                   <span
                     className="material-symbols-outlined text-light-primary"
                     style={{ fontSize: '16px' }}
@@ -90,8 +90,12 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-6">
               <div className="rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
                 <ImageWithFallback
-                  src={IMAGES.hero}
-                  alt="Printed glossy photos, custom stickers, spiral notebook, pens, and study handouts arranged on a clean white desk"
+                  src={PHOTOS.hero.src}
+                  fallbackSrc={PHOTOS.hero.fallbackSrc}
+                  alt={PHOTOS.hero.alt}
+                  label={PHOTOS.hero.label}
+                  icon={PHOTOS.hero.icon}
+                  priority
                   className="w-full aspect-[4/3] object-cover"
                 />
               </div>
@@ -103,7 +107,7 @@ export const HomePage: React.FC = () => {
       {/* Four Shops Section */}
       <section
         id="shops"
-        className="bg-light-surface-container-low py-14 md:py-20 border-y border-light-outline-variant"
+        className="bg-light-surface-container-low py-12 md:py-20 border-y border-light-outline-variant"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-gutter-xl">
           <div className="flex flex-col gap-gutter-sm max-w-2xl">
@@ -127,7 +131,10 @@ export const HomePage: React.FC = () => {
                   <div className={`h-1.5 w-full ${shop.accentBarClass}`} />
                   <ImageWithFallback
                     src={shop.image}
+                    fallbackSrc={shop.imageFallback}
                     alt={shop.imageAlt}
+                    label={shop.name}
+                    icon={shop.imageIcon}
                     className="w-full h-44 object-cover"
                   />
                   <div className="p-gutter-lg flex flex-col gap-gutter-sm">
@@ -162,7 +169,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* How It Works Section */}
-      <section id="how-it-works" className="bg-light-surface py-14 md:py-20">
+      <section id="how-it-works" className="bg-light-surface py-12 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-gutter-xl">
           <div className="flex flex-col gap-gutter-sm max-w-2xl">
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">

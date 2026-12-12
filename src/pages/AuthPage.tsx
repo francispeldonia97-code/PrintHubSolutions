@@ -74,10 +74,10 @@ export const AuthPage: React.FC = () => {
     <div className="flex-1 bg-light-surface-container-low flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
       <div
         id="auth-card"
-        className="w-full max-w-md bg-light-surface rounded-xl border border-light-outline-variant p-6 sm:p-8 flex flex-col gap-gutter-lg"
+        className="w-full max-w-md bg-light-surface rounded-xl border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-lg"
       >
         {sessionUser && (
-          <div className="p-4 rounded-lg bg-light-secondary-container border border-light-outline-variant flex items-center justify-between gap-3">
+          <div className="p-gutter-md rounded-lg bg-light-secondary-container border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
             <div className="flex flex-col min-w-0">
               <span className="font-label text-label-md text-light-primary truncate">
                 Signed in as {userProfile.displayName}
@@ -96,7 +96,7 @@ export const AuthPage: React.FC = () => {
           </div>
         )}
 
-        <div className="flex flex-col gap-1 text-center">
+        <div className="flex flex-col gap-gutter-xs text-center">
           <h1 className="font-headline text-headline-md text-light-on-surface text-balance">
             {mode === 'setup' ? 'Create the administrator account' : mode === 'register' ? 'Create your PrintHub account' : 'Sign in to PrintHub'}
           </h1>
@@ -165,7 +165,7 @@ export const AuthPage: React.FC = () => {
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-gutter-md">
           {mode === 'setup' && (
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-gutter-sm">
               <label htmlFor="setup-name" className="font-label text-label-md text-light-on-surface">Full name</label>
               <input id="setup-name" type="text" required maxLength={100} value={regName} onChange={(e) => setRegName(e.target.value)} placeholder="Your full name" className="w-full rounded-md border border-light-outline-variant bg-light-surface px-4 py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary" />
             </div>
@@ -173,15 +173,15 @@ export const AuthPage: React.FC = () => {
 
           {mode === 'register' && (
             <>
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-gutter-sm">
                 <label htmlFor="reg-name" className="font-label text-label-md text-light-on-surface">Full name</label>
                 <input id="reg-name" type="text" required maxLength={100} value={regName} onChange={(e) => setRegName(e.target.value)} placeholder="Your full name" className="w-full rounded-md border border-light-outline-variant bg-light-surface px-4 py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary" />
               </div>
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-gutter-sm">
                 <label htmlFor="reg-mobile" className="font-label text-label-md text-light-on-surface">Mobile number</label>
                 <input id="reg-mobile" type="tel" required maxLength={40} value={regMobile} onChange={(e) => setRegMobile(e.target.value)} placeholder="+63 9XX XXX XXXX" className="w-full rounded-md border border-light-outline-variant bg-light-surface px-4 py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary" />
               </div>
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-gutter-sm">
                 <label htmlFor="reg-role" className="font-label text-label-md text-light-on-surface">Account type</label>
                 <select id="reg-role" value={regRole} onChange={(e) => setRegRole(e.target.value as UserProfileData['accountType'])} className="w-full rounded-md border border-light-outline-variant bg-light-surface px-3 py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
                   <option value="Student">Student</option>
@@ -192,12 +192,12 @@ export const AuthPage: React.FC = () => {
             </>
           )}
 
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-gutter-sm">
             <label htmlFor={mode === 'signin' ? 'signin-email' : 'reg-email'} className="font-label text-label-md text-light-on-surface">Email address</label>
             <input id={mode === 'signin' ? 'signin-email' : 'reg-email'} type="email" required maxLength={160} value={mode === 'signin' ? signinEmail : regEmail} onChange={(e) => mode === 'signin' ? setSigninEmail(e.target.value) : setRegEmail(e.target.value)} placeholder="you@example.com" className="w-full rounded-md border border-light-outline-variant bg-light-surface px-4 py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary" />
           </div>
 
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-gutter-sm">
             <div className="flex items-center justify-between">
               <label htmlFor={mode === 'signin' ? 'signin-password' : 'reg-password'} className="font-label text-label-md text-light-on-surface">Password</label>
               {mode === 'signin' && (
@@ -221,7 +221,7 @@ export const AuthPage: React.FC = () => {
           </div>
 
           {mode === 'setup' && (
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-gutter-sm">
               <label htmlFor="setup-key" className="font-label text-label-md text-light-on-surface">Setup key</label>
               <input id="setup-key" type="password" required maxLength={200} value={setupKey} onChange={(e) => setSetupKey(e.target.value)} placeholder="The ADMIN_SETUP_KEY set on the server" className="w-full rounded-md border border-light-outline-variant bg-light-surface px-4 py-3 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary" />
             </div>
@@ -232,10 +232,10 @@ export const AuthPage: React.FC = () => {
           </button>
         </form>
 
-        <div className="pt-3 border-t border-light-outline-variant flex flex-col gap-2">
+        <div className="pt-3 border-t border-light-outline-variant flex flex-col gap-gutter-sm">
           <div className="flex items-center justify-between">
             <span className="font-body text-body-sm text-light-on-surface-variant">Signed-in view</span>
-            <button type="button" onClick={() => navigate('customer')} className="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline cursor-pointer">
+            <button type="button" onClick={() => navigate('customer')} className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline cursor-pointer">
               <span>Go to Customer Dashboard</span>
               <span className="material-symbols-outlined" style={{ fontSize: 16 }} aria-hidden="true">arrow_forward</span>
             </button>

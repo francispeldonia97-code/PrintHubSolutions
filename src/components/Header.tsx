@@ -77,7 +77,7 @@ export const Header: React.FC = () => {
       : 'Login';
 
   const menuItemClass =
-    'w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-left font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low transition-colors';
+    'w-full flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-left font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low transition-colors';
 
   const mobileItemClass =
     'px-3 py-2 rounded-md text-left font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low';
@@ -142,7 +142,7 @@ export const Header: React.FC = () => {
                         key={shop.id}
                         type="button"
                         onClick={() => handleShopSelect(shop.route)}
-                        className={`w-full flex items-center gap-3 p-3 rounded-md text-left transition-colors duration-state-change ${
+                        className={`w-full flex items-center gap-gutter-sm p-3 rounded-md text-left transition-colors duration-state-change ${
                           active
                             ? shop.badgeContainerClass
                             : 'hover:bg-light-surface-container-low'
@@ -292,7 +292,7 @@ export const Header: React.FC = () => {
                 key={shop.id}
                 type="button"
                 onClick={() => handleShopSelect(shop.route)}
-                className="flex items-center gap-2.5 px-3 py-2 rounded-md text-left font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low"
+                className="flex items-center gap-gutter-sm px-3 py-2 rounded-md text-left font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low"
               >
                 <span className={`w-2.5 h-2.5 rounded-full ${shop.dotClass}`} />
                 <span>{shop.name}</span>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { formatPeso } from '../data/catalog';
 import { useApp } from '../context/AppContext';
+import { ShopPhoto } from '../components/ShopPhoto';
 import { uploadPrintFile } from '../lib/uploads';
 
 type PaperSize = 'short' | 'a4' | 'long';
@@ -104,7 +105,7 @@ export const DocumentPrintingPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigate('home', { hashSection: 'shops' })}
-                  className="inline-flex items-center gap-1 font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors"
+                  className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors"
                 >
                   <span
                     className="material-symbols-outlined"
@@ -134,7 +135,7 @@ export const DocumentPrintingPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="inline-flex items-center gap-3 px-4 py-3 rounded-lg bg-accent-teal-container text-on-accent-teal-container self-start md:self-center">
+            <div className="inline-flex items-center gap-gutter-sm px-4 py-3 rounded-lg bg-accent-teal-container text-on-accent-teal-container self-start md:self-center">
               <span className="material-symbols-outlined" aria-hidden="true">
                 schedule
               </span>
@@ -146,6 +147,8 @@ export const DocumentPrintingPage: React.FC = () => {
               </div>
             </div>
           </div>
+
+          <ShopPhoto slot="documents" />
         </div>
       </section>
 
@@ -159,7 +162,7 @@ export const DocumentPrintingPage: React.FC = () => {
             {/* Left Column: Print Configuration */}
             <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
               {/* 1. File Upload Card */}
-              <section className="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <section className="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
                 <div className="flex items-center justify-between gap-gutter-sm">
                   <div className="flex items-center gap-gutter-sm">
                     <span className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-accent-teal-container text-on-accent-teal-container">
@@ -239,7 +242,7 @@ export const DocumentPrintingPage: React.FC = () => {
               </section>
 
               {/* 2. Paper Size & Print Color */}
-              <section className="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+              <section className="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-lg">
                 <div className="flex items-center gap-gutter-sm">
                   <span className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-accent-teal-container text-on-accent-teal-container">
                     <span className="material-symbols-outlined" aria-hidden="true">
@@ -278,7 +281,7 @@ export const DocumentPrintingPage: React.FC = () => {
                             className="sr-only"
                           />
                           <span
-                            className={`flex flex-col gap-1 p-gutter-md rounded-lg border transition-colors duration-state-change ${
+                            className={`flex flex-col gap-gutter-xs p-gutter-md rounded-lg border transition-colors duration-state-change ${
                               active
                                 ? 'border-accent-teal bg-accent-teal-container'
                                 : 'border-light-outline-variant bg-light-surface'
@@ -407,7 +410,7 @@ export const DocumentPrintingPage: React.FC = () => {
               </section>
 
               {/* 3. Finishing Options */}
-              <section className="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <section className="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
                 <div className="flex items-center gap-gutter-sm">
                   <span className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-accent-teal-container text-on-accent-teal-container">
                     <span className="material-symbols-outlined" aria-hidden="true">
@@ -434,7 +437,7 @@ export const DocumentPrintingPage: React.FC = () => {
                           : 'border-light-outline-variant bg-light-surface'
                       }`}
                     >
-                      <span className="flex flex-col gap-1">
+                      <span className="flex flex-col gap-gutter-xs">
                         <span className="font-label text-label-lg text-light-on-surface">
                           Spiral binding
                         </span>
@@ -462,7 +465,7 @@ export const DocumentPrintingPage: React.FC = () => {
                           : 'border-light-outline-variant bg-light-surface'
                       }`}
                     >
-                      <span className="flex flex-col gap-1">
+                      <span className="flex flex-col gap-gutter-xs">
                         <span className="font-label text-label-lg text-light-on-surface">
                           Lamination
                         </span>
@@ -548,9 +551,9 @@ export const DocumentPrintingPage: React.FC = () => {
                   {addedFeedback && (
                     <div
                       role="status"
-                      className="flex items-center justify-between gap-2 p-3 rounded-lg bg-accent-teal-container text-on-accent-teal-container"
+                      className="flex items-center justify-between gap-gutter-sm p-gutter-md rounded-lg bg-accent-teal-container text-on-accent-teal-container"
                     >
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-gutter-sm">
                         <span
                           className="material-symbols-outlined"
                           style={{ fontSize: '20px' }}

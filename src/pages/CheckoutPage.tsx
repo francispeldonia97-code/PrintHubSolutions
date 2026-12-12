@@ -89,7 +89,7 @@ export const CheckoutPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('home')}
-              className="inline-flex items-center gap-1 self-start font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors cursor-pointer"
+              className="inline-flex items-center gap-gutter-xs self-start font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors cursor-pointer"
             >
               <span className="material-symbols-outlined" style={{ fontSize: 18 }} aria-hidden="true">
                 arrow_back
@@ -113,7 +113,7 @@ export const CheckoutPage: React.FC = () => {
             {/* Left Column */}
             <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
               {/* 1. Pickup or Delivery */}
-              <section className="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <section className="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
                 <div className="flex items-center gap-gutter-sm">
                   <span className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-secondary-container text-light-primary">
                     <span className="material-symbols-outlined" aria-hidden="true">
@@ -140,7 +140,7 @@ export const CheckoutPage: React.FC = () => {
                       className="peer sr-only"
                     />
                     <span className="flex items-start justify-between gap-gutter-sm p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface peer-checked:border-light-primary peer-checked:bg-light-secondary-container transition-colors duration-state-change">
-                      <span className="flex flex-col gap-1">
+                      <span className="flex flex-col gap-gutter-xs">
                         <span className="font-label text-label-lg text-light-on-surface">
                           Store Pickup
                         </span>
@@ -162,7 +162,7 @@ export const CheckoutPage: React.FC = () => {
                       className="peer sr-only"
                     />
                     <span className="flex items-start justify-between gap-gutter-sm p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface peer-checked:border-light-primary peer-checked:bg-light-secondary-container transition-colors duration-state-change">
-                      <span className="flex flex-col gap-1">
+                      <span className="flex flex-col gap-gutter-xs">
                         <span className="font-label text-label-lg text-light-on-surface">
                           Metro Manila Delivery
                         </span>
@@ -259,7 +259,7 @@ export const CheckoutPage: React.FC = () => {
               </section>
 
               {/* 2. Payment Method */}
-              <section className="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <section className="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
                 <div className="flex items-center gap-gutter-sm">
                   <span className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-secondary-container text-light-primary">
                     <span className="material-symbols-outlined" aria-hidden="true">
@@ -371,7 +371,7 @@ export const CheckoutPage: React.FC = () => {
                 {/* Payment Reference Number Field */}
                 {needsRef && (
                   <div className="flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
-                    <div className="flex flex-col gap-1">
+                    <div className="flex flex-col gap-gutter-xs">
                       <span className="font-label text-label-md text-light-primary">
                         {INSTRUCTION_MAP[paymentMethod]}
                       </span>
@@ -399,7 +399,7 @@ export const CheckoutPage: React.FC = () => {
 
             {/* Right Column: Order Summary */}
             <aside className="lg:col-span-5 lg:sticky lg:top-24">
-              <div className="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <div className="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
                 <div className="flex items-center justify-between gap-gutter-sm">
                   <h2 className="font-title text-title-lg text-light-primary">Order summary</h2>
                   <span className="font-label text-label-sm px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container tabular-nums">
@@ -410,7 +410,7 @@ export const CheckoutPage: React.FC = () => {
                 {/* Cart Items */}
                 <div className="flex flex-col gap-gutter-md py-gutter-md border-y border-light-outline-variant">
                   {cart.length === 0 ? (
-                    <div className="py-4 text-center flex flex-col items-center gap-2">
+                    <div className="py-4 text-center flex flex-col items-center gap-gutter-sm">
                       <p className="font-body text-body-sm text-light-on-surface-variant">
                         {confirmedCode
                           ? 'Your order has been submitted.'
@@ -427,14 +427,14 @@ export const CheckoutPage: React.FC = () => {
                   ) : (
                     cart.map((item) => (
                       <div key={item.id} className="flex items-start justify-between gap-gutter-sm">
-                        <div className="flex flex-col gap-1 min-w-0">
+                        <div className="flex flex-col gap-gutter-xs min-w-0">
                           <span className="font-label text-label-lg text-light-on-surface">
                             {item.title}
                           </span>
                           <span className="font-body text-body-sm text-light-on-surface-variant break-words">
                             {item.details}
                           </span>
-                          <div className="flex items-center gap-2 pt-1">
+                          <div className="flex items-center gap-gutter-sm pt-1">
                             <button
                               type="button"
                               onClick={() => updateCartQty(item.id, -1)}
@@ -519,9 +519,9 @@ export const CheckoutPage: React.FC = () => {
                 {confirmedCode && (
                   <div
                     role="status"
-                    className="flex flex-col gap-2 p-gutter-md rounded-lg bg-light-secondary-container text-light-on-secondary-container"
+                    className="flex flex-col gap-gutter-sm p-gutter-md rounded-lg bg-light-secondary-container text-light-on-secondary-container"
                   >
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-gutter-sm">
                       <span
                         className="material-symbols-outlined text-light-primary"
                         style={{ fontSize: 20 }}

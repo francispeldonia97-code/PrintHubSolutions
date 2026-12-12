@@ -28,8 +28,8 @@ export const CartDrawer: React.FC = () => {
         className="w-full max-w-md bg-light-surface h-full flex flex-col border-l border-light-outline-variant shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-6 py-5 border-b border-light-outline-variant flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
+        <div className="px-6 py-5 border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+          <div className="flex items-center gap-gutter-sm">
             <span className="material-symbols-outlined text-light-primary" aria-hidden="true">
               shopping_cart
             </span>
@@ -49,9 +49,9 @@ export const CartDrawer: React.FC = () => {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
+        <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-gutter-md">
           {cart.length === 0 ? (
-            <div className="flex-1 flex flex-col items-center justify-center text-center gap-3 py-12">
+            <div className="flex-1 flex flex-col items-center justify-center text-center gap-gutter-md py-12">
               <span className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-light-surface-container-low text-light-on-surface-variant">
                 <span className="material-symbols-outlined text-3xl" aria-hidden="true">
                   shopping_bag
@@ -75,9 +75,9 @@ export const CartDrawer: React.FC = () => {
             cart.map((item) => (
               <div
                 key={item.id}
-                className="rounded-xl border border-light-outline-variant bg-light-surface-container-low p-4 flex flex-col gap-3"
+                className="rounded-xl border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-md"
               >
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex items-start justify-between gap-gutter-sm">
                   <div className="flex flex-col gap-0.5 min-w-0">
                     <span className="font-label text-label-sm text-light-primary">
                       {item.shop}
@@ -102,7 +102,7 @@ export const CartDrawer: React.FC = () => {
                 </div>
 
                 <div className="flex items-center justify-between pt-2 border-t border-light-outline-variant">
-                  <div className="inline-flex items-center gap-2">
+                  <div className="inline-flex items-center gap-gutter-sm">
                     <button
                       type="button"
                       onClick={() => updateCartQty(item.id, -1)}
@@ -136,7 +136,7 @@ export const CartDrawer: React.FC = () => {
           )}
         </div>
 
-        <div className="p-6 border-t border-light-outline-variant bg-light-surface flex flex-col gap-4">
+        <div className="p-6 border-t border-light-outline-variant bg-light-surface flex flex-col gap-gutter-md">
           <div className="flex items-center justify-between">
             <span className="font-body text-body-md text-light-on-surface-variant">Subtotal</span>
             <span className="font-headline text-headline-md text-light-primary tabular-nums">
@@ -147,7 +147,7 @@ export const CartDrawer: React.FC = () => {
             type="button"
             disabled={cart.length === 0}
             onClick={() => navigate('checkout')}
-            className="inline-flex items-center justify-center gap-2 w-full px-6 py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="inline-flex items-center justify-center gap-gutter-sm w-full px-6 py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             <span>Proceed to Checkout</span>
             <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
