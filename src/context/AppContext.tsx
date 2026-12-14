@@ -111,6 +111,7 @@ interface AppContextValue {
   inventoryItems: InventoryAlertItem[];
   draftPurchaseOrder: (itemId: string) => Promise<void>;
   approvePurchaseOrder: (itemId: string) => Promise<void>;
+  receiveStock: (itemId: string, quantity: number) => Promise<void>;
 
   teamMembers: DirectoryMember[];
   quoteRequests: NonNullable<BootstrapResponse['quotes']>;
@@ -617,9 +618,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (!sessionUser?.authenticated || !isStaffUser) {
         throw new Error('Staff authentication is required to update orders.');
       }
-      const { order } = await apiFetch<{ order: TrackingOrder }>(
+      const { order, inventory } = await apiFetch<{ order: TrackingOrder; inventory?: InventoryAlertItem[] }>(
         `/api/staff/orders/${encodeURIComponent(orderId)}/status`, { method: 'PATCH' }
       );
+      if (inventory && inventory.length > 0) {
+        setInventoryItems((prev) => prev.map((row) => inventory.find((i) => i.itemId === row.itemId) ?? row));
+      }
       setStaffOrders((prev) => prev.map((row) => row.orderId === orderId
         ? { ...row, status: order.status } : row));
       setTrackingOrders((prev) => ({ ...prev, [orderId]: order }));
@@ -653,6 +657,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setInventoryItems((prev) => prev.map((row) => row.itemId === itemId ? item : row));
     },
     [sessionUser, isStaffUser]
+  );
+
+  const receiveStock = useCallback(
+    async (itemId: string, quantity: number) => {
+      if (!sessionUser?.authenticated || !isSuperAdmin) {
+        throw new Error('Administrator authentication is required to receive stock.');
+      }
+      const { item } = await apiFetch<{ item: InventoryAlertItem }>(
+        `/api/admin/inventory/${encodeURIComponent(itemId)}/receive`, { method: 'POST', body: { quantity } }
+      );
+      setInventoryItems((prev) => prev.map((row) => row.itemId === itemId ? item : row));
+    },
+    [sessionUser, isSuperAdmin]
   );
 
   const approvePurchaseOrder = useCallback(
@@ -791,6 +808,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     inventoryItems,
     draftPurchaseOrder,
     approvePurchaseOrder,
+    receiveStock,
     teamMembers,
     quoteRequests,
     bulkInquiries,

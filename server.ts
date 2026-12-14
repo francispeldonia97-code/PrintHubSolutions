@@ -25,6 +25,17 @@ const ALLOWED_STATUS_TRANSITIONS: Record<OrderStatus, OrderStatus | null> = {
   Completed: null,
 };
 
+/** Stock problems must never block an order, so errors are logged and the order carries on. */
+async function takeStockForOrder(items: StoredOrderItem[] | undefined) {
+  if (!items || items.length === 0) return [];
+  try {
+    return await dbStore.deductOrderStock(items.map((i) => ({ itemId: i.itemId, title: i.title, quantity: i.quantity })));
+  } catch (error) {
+    console.error('Could not update stock for order:', error);
+    return [];
+  }
+}
+
 function sanitizeString(value: unknown, maxLen: number): string {
   if (typeof value !== 'string') return '';
   return value.trim().slice(0, maxLen);
@@ -621,6 +632,9 @@ export async function createApp(): Promise<express.Express> {
     };
 
     await dbStore.createOrder(newOrder);
+    // Orders that need no payment check are confirmed straight away, so their stock comes out now.
+    // Orders waiting on a payment check take their stock when staff verify the payment.
+    if (initialStatus === 'Queued') await takeStockForOrder(newOrder.items);
     res.status(201).json({ order: newOrder });
   });
 
@@ -727,7 +741,9 @@ export async function createApp(): Promise<express.Express> {
       }
 
       const updated = await dbStore.updateOrderStatus(orderId, nextStatus);
-      res.json({ order: updated });
+      // Payment verified: the order is now confirmed, so take its items out of stock (this happens once per order).
+      const inventory = nextStatus === 'Queued' ? await takeStockForOrder(existing.items) : [];
+      res.json({ order: updated, inventory });
     }
   );
 
@@ -793,6 +809,35 @@ export async function createApp(): Promise<express.Express> {
       const updated = await dbStore.updateInventoryPoStatus(itemId, 'PO Approved');
       if (!updated) {
         res.status(404).json({ error: 'Inventory item not found' });
+        return;
+      }
+      res.json({ item: updated });
+    }
+  );
+
+  // Super Admin: Receive stock for an approved purchase order
+  app.post(
+    '/api/admin/inventory/:itemId/receive',
+    requireAuth,
+    requireAdmin,
+    async (req: AuthenticatedRequest, res: Response) => {
+      const itemId = sanitizeString(req.params.itemId, 64);
+      const quantity = Number(req.body?.quantity);
+      if (!VALID_SAFE_ID.test(itemId)) {
+        res.status(400).json({ error: 'Invalid inventory item ID' });
+        return;
+      }
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > 100000) {
+        res.status(400).json({ error: 'Enter a whole number of at least 1.' });
+        return;
+      }
+      const updated = await dbStore.receiveInventoryStock(itemId, quantity);
+      if (!updated) {
+        res.status(404).json({ error: 'Inventory item not found' });
+        return;
+      }
+      if (updated === 'not_approved') {
+        res.status(400).json({ error: 'Approve the purchase order before receiving stock.' });
         return;
       }
       res.json({ item: updated });

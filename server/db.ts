@@ -497,6 +497,57 @@ export const dbStore = {
     return fromRows<InventoryAlertItem>(data);
   },
 
+  /** Adds (or removes, with a negative delta) stock. Never goes below zero; retries if another request changed it first. */
+  async adjustInventoryStock(itemId: string, delta: number): Promise<InventoryAlertItem | null> {
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      const current = check(
+        await getSupabase().from('inventory').select('stock_qty').eq('item_id', itemId).maybeSingle()
+      ) as { stock_qty: number | string } | null;
+      if (!current) return null;
+      const before = Number(current.stock_qty);
+      const after = Math.max(0, Number((before + delta).toFixed(2)));
+      const rows = check(
+        await getSupabase()
+          .from('inventory')
+          .update({ stock_qty: after })
+          .eq('item_id', itemId)
+          .eq('stock_qty', current.stock_qty)
+          .select('*')
+      ) as Row[];
+      if (rows.length > 0) return fromRow<InventoryAlertItem>(rows[0]);
+    }
+    throw new Error('Stock was changing too quickly to update. Please try again.');
+  },
+
+  /** Takes the ordered quantities out of stock. Items match an inventory row by id, or by the same name. */
+  async deductOrderStock(
+    items: Array<{ itemId: string; title: string; quantity: number }>
+  ): Promise<InventoryAlertItem[]> {
+    const rows = fromRows<InventoryAlertItem>(check(await getSupabase().from('inventory').select('*').limit(500)));
+    const changed = new Map<string, InventoryAlertItem>();
+    for (const entry of items) {
+      const title = entry.title.trim().toLowerCase();
+      const match =
+        rows.find((row) => row.itemId === entry.itemId) ||
+        rows.find((row) => row.name.trim().toLowerCase() === title);
+      if (!match) continue;
+      const updated = await dbStore.adjustInventoryStock(match.itemId, -entry.quantity);
+      if (updated) changed.set(updated.itemId, updated);
+    }
+    return [...changed.values()];
+  },
+
+  /** Stock arrived for an approved purchase order: add it and close the purchase order. */
+  async receiveInventoryStock(itemId: string, quantity: number): Promise<InventoryAlertItem | 'not_approved' | null> {
+    const row = fromRow<InventoryAlertItem>(
+      check(await getSupabase().from('inventory').select('*').eq('item_id', itemId).maybeSingle())
+    );
+    if (!row) return null;
+    if (row.poStatus !== 'PO Approved') return 'not_approved';
+    await dbStore.adjustInventoryStock(itemId, quantity);
+    return dbStore.updateInventoryPoStatus(itemId, 'None');
+  },
+
   async updateInventoryPoStatus(
     itemId: string,
     poStatus: InventoryAlertItem['poStatus']

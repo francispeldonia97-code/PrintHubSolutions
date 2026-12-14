@@ -133,7 +133,7 @@ export const StaffDashboardPage: React.FC = () => {
     [staffOrders]
   );
   const lowStockCount = useMemo(
-    () => inventoryItems.filter((i) => i.poStatus !== 'PO Approved').length,
+    () => inventoryItems.filter((i) => i.stockQty <= i.minThreshold && i.poStatus !== 'PO Approved').length,
     [inventoryItems]
   );
 

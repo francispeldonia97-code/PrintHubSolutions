@@ -12,6 +12,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
   const {
     inventoryItems,
     approvePurchaseOrder,
+    receiveStock,
     teamMembers,
     addTeamMember,
     createAdminAccount,
@@ -117,7 +118,7 @@ export const SuperAdminDashboardPage: React.FC = () => {
       .map(([title, data], index) => ({ rank: index + 1, title, meta: `${data.count} orders`, revenue: data.revenue }));
   }, [staffOrders]);
   const lowStockRemaining = useMemo(
-    () => inventoryItems.filter((item) => item.poStatus !== 'PO Approved').length,
+    () => inventoryItems.filter((item) => item.stockQty <= item.minThreshold && item.poStatus !== 'PO Approved').length,
     [inventoryItems]
   );
 
@@ -698,6 +699,22 @@ export const SuperAdminDashboardPage: React.FC = () => {
                             {item.stockQty} {item.unit} left ({item.branch})
                           </span>
                         </div>
+                        {isApproved && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const answer = window.prompt(`How many ${item.unit} of ${item.name} arrived?`);
+                              const quantity = Number(answer);
+                              if (!answer || !Number.isInteger(quantity) || quantity < 1) return;
+                              receiveStock(item.itemId, quantity).catch((error) =>
+                                window.alert(error instanceof Error ? error.message : 'Could not receive stock.')
+                              );
+                            }}
+                            className="px-3 py-1.5 rounded-full font-label text-label-sm shrink-0 bg-light-primary text-light-on-primary hover:bg-light-primary-container cursor-pointer"
+                          >
+                            Receive stock
+                          </button>
+                        )}
                         <button
                           type="button"
                           disabled={isApproved}
