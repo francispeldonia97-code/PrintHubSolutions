@@ -269,11 +269,13 @@ export const CustomerDashboardPage: React.FC = () => {
                           style={{ fontSize: 15 }}
                           aria-hidden="true"
                         >
-                          {isReady ? 'check_circle' : 'print'}
+                          {isReady ? 'check_circle' : order.shop === 'SchoolMate Supplies' ? 'shopping_bag' : 'print'}
                         </span>
                         <span>
                           {order.status === 'Printing'
-                            ? 'We prepare'
+                            ? order.shop === 'SchoolMate Supplies'
+                              ? 'Packing your order'
+                              : 'We prepare'
                             : order.status === 'Ready'
                               ? 'Ready for pickup'
                               : order.status}

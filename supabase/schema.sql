@@ -480,3 +480,15 @@ alter table public.print_files    enable row level security;
 insert into storage.buckets (id, name, public, file_size_limit)
 values ('print-files', 'print-files', false, 4194304)
 on conflict (id) do update set public = false, file_size_limit = 4194304;
+
+-- Email verification (see add_email_verification.sql)
+alter table public.auth_accounts add column if not exists email_verified_at timestamptz;
+
+-- Password reset and verification requests waiting for the admin to send.
+create table if not exists public.account_requests (
+  email        text not null,
+  purpose      text not null check (purpose in ('reset','verify')),
+  requested_at timestamptz not null default now(),
+  primary key (email, purpose)
+);
+alter table public.account_requests enable row level security;

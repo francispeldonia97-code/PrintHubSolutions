@@ -7,6 +7,7 @@ import rateLimit from 'express-rate-limit';
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import { clearSessionCookie, requireAdmin, requireAuth, requireStaff, setSessionCookie, verifySessionUser } from './server/auth.ts';
 import type { AuthenticatedRequest } from './server/auth.ts';
+import { registerAccountLinks } from './server/accountLinks.ts';
 import { CONTENT_TYPES, MAX_UPLOAD_BYTES, openFile, saveFile } from './server/files.ts';
 import { AdminExistsError, checkDbConnection, dbStore, DbRuleError, DuplicateEmailError, normalizeShopName } from './server/db.ts';
 import type { StoredOrderItem, StoredOrderRecord } from './server/db.ts';
@@ -140,6 +141,7 @@ export async function createApp(): Promise<express.Express> {
   app.use('/api/auth/login', loginLimiter);
   app.use('/api/auth/register', registerLimiter);
   app.use('/api/setup', registerLimiter);
+  registerAccountLinks(app);
   app.use('/api/reports', rateLimit({ windowMs: 60 * 1000, limit: 60, standardHeaders: true, legacyHeaders: false }));
 
   // Supabase is called lazily by the first data operation. No in-memory production fallback.
@@ -715,7 +717,10 @@ export async function createApp(): Promise<express.Express> {
         return;
       }
 
-      const nextStatus = ALLOWED_STATUS_TRANSITIONS[existing.status];
+      // Delivery orders go out for delivery before they are completed.
+      const nextStatus = existing.status === 'Ready' && existing.fulfillment === 'delivery'
+        ? 'Out for delivery'
+        : ALLOWED_STATUS_TRANSITIONS[existing.status];
       if (!nextStatus) {
         res.status(400).json({ error: 'Order is already completed' });
         return;
@@ -725,6 +730,32 @@ export async function createApp(): Promise<express.Express> {
       res.json({ order: updated });
     }
   );
+
+  // Staff: update the status of a quote request or bulk inquiry
+  const requestStatuses = {
+    quotes: ['Pending Review', 'Approved', 'Declined'],
+    'bulk-inquiries': ['New', 'Contacted', 'Closed'],
+  } as const;
+  for (const kind of ['quotes', 'bulk-inquiries'] as const) {
+    app.patch(`/api/staff/${kind}/:id/status`, requireAuth, requireStaff, async (req: AuthenticatedRequest, res: Response) => {
+      const id = sanitizeString(req.params.id, 64);
+      const status = sanitizeString(req.body?.status, 32);
+      if (!VALID_SAFE_ID.test(id) || !(requestStatuses[kind] as readonly string[]).includes(status)) {
+        res.status(400).json({ error: 'Invalid request or status' });
+        return;
+      }
+      try {
+        if (!(await dbStore.updateRequestStatus(kind, id, status))) {
+          res.status(404).json({ error: 'Request not found' });
+          return;
+        }
+        res.json({ id, status });
+      } catch (error) {
+        console.error('Request status update failed:', error);
+        res.status(503).json({ error: 'Could not update the status. Please try again.' });
+      }
+    });
+  }
 
   // Staff: Draft purchase order for low-stock item
   app.post(

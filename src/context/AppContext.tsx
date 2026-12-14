@@ -106,6 +106,7 @@ interface AppContextValue {
 
   staffOrders: StaffOrderRow[];
   advanceStaffOrderStatus: (orderId: string) => Promise<void>;
+  updateRequestStatus: (kind: 'quotes' | 'bulk-inquiries', id: string, status: string) => Promise<void>;
 
   inventoryItems: InventoryAlertItem[];
   draftPurchaseOrder: (itemId: string) => Promise<void>;
@@ -561,6 +562,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             : paymentLabelForMethod(order.paymentMethod),
           total: order.total,
           status: order.status,
+          dateLabel: order.dateLabel,
+          fulfillment: order.fulfillment,
         },
         ...prev,
       ]);
@@ -608,12 +611,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const target = staffOrders.find((r) => r.orderId === orderId);
       if (!target) return;
 
-      let nextStatus: OrderStatus = 'Ready';
-      if (target.status === 'Verify Payment') nextStatus = 'Queued';
-      else if (target.status === 'Queued') nextStatus = 'Printing';
-      else if (target.status === 'Printing') nextStatus = 'Ready';
-      else if (target.status === 'Ready') nextStatus = 'Completed';
-      else return;
+      // The server decides the next status.
+      if (target.status === 'Completed') return;
 
       if (!sessionUser?.authenticated || !isStaffUser) {
         throw new Error('Staff authentication is required to update orders.');
@@ -626,6 +625,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setTrackingOrders((prev) => ({ ...prev, [orderId]: order }));
     },
     [sessionUser, isStaffUser, staffOrders]
+  );
+
+  const updateRequestStatus = useCallback(
+    async (kind: 'quotes' | 'bulk-inquiries', id: string, status: string) => {
+      await apiFetch(`/api/staff/${kind}/${encodeURIComponent(id)}/status`, {
+        method: 'PATCH',
+        body: { status },
+      });
+      if (kind === 'quotes') {
+        setQuoteRequests((prev) => prev.map((q) => (q.quoteId === id ? { ...q, status } : q)));
+      } else {
+        setBulkInquiries((prev) => prev.map((i) => (i.inquiryId === id ? { ...i, status } : i)));
+      }
+    },
+    []
   );
 
   const draftPurchaseOrder = useCallback(
@@ -780,6 +794,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     teamMembers,
     quoteRequests,
     bulkInquiries,
+    updateRequestStatus,
     addTeamMember,
     createAdminAccount,
     createStaffLogin,

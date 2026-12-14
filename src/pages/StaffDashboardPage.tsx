@@ -54,15 +54,24 @@ function statusBadgeClasses(status: OrderStatus): string {
   }
 }
 
-function actionLabelForStatus(status: OrderStatus): string {
+// SchoolMate Supplies orders are packed, not printed, so they use packing wording.
+const isSuppliesShop = (shop?: string) => shop === 'SchoolMate Supplies';
+
+function statusLabelForShop(status: OrderStatus, shop?: string): string {
+  return status === 'Printing' && isSuppliesShop(shop) ? 'Preparing' : status;
+}
+
+function actionLabelForStatus(status: OrderStatus, fulfillment?: string, shop?: string): string {
   switch (status) {
     case 'Verify Payment':
       return 'Verify Ref';
     case 'Queued':
-      return 'Start Print';
+      return isSuppliesShop(shop) ? 'Start Packing' : 'Start Print';
     case 'Printing':
       return 'Mark Ready';
     case 'Ready':
+      return fulfillment === 'delivery' ? 'Send Out' : 'Complete';
+    case 'Out for delivery':
       return 'Complete';
     default:
       return 'Done';
@@ -73,6 +82,7 @@ export const StaffDashboardPage: React.FC = () => {
   const {
     staffOrders,
     advanceStaffOrderStatus,
+    updateRequestStatus,
     inventoryItems,
     draftPurchaseOrder,
     isSuperAdmin,
@@ -463,7 +473,17 @@ export const StaffDashboardPage: React.FC = () => {
                       <span className="font-mono text-label-sm text-light-primary">{quote.quoteId}</span>
                       <span className="font-label text-label-lg text-light-on-surface">{quote.customerName} · {quote.productType}</span>
                       <span className="font-body text-body-sm text-light-on-surface-variant">{quote.width} × {quote.height} {quote.unit} · {quote.quantity} pcs · {formatPeso(quote.estimatedTotal)}</span>
-                      <span className="font-body text-body-sm text-light-on-surface-variant">{quote.status} · {new Date(quote.createdAt).toLocaleString()}</span>
+                      <span className="font-body text-body-sm text-light-on-surface-variant">{new Date(quote.createdAt).toLocaleString()}</span>
+                      <select
+                        aria-label={`Status of ${quote.quoteId}`}
+                        value={quote.status}
+                        onChange={(e) => {
+                          updateRequestStatus('quotes', quote.quoteId, e.target.value).catch((err) => alert(err.message));
+                        }}
+                        className="self-start min-h-11 rounded-lg border border-light-outline-variant bg-light-surface text-light-on-surface px-gutter-sm font-label text-label-md cursor-pointer"
+                      >
+                        <option>Pending Review</option><option>Approved</option><option>Declined</option>
+                      </select>
                     </article>
                   ))}
                   {bulkInquiries.map((inquiry) => (
@@ -471,7 +491,17 @@ export const StaffDashboardPage: React.FC = () => {
                       <span className="font-mono text-label-sm text-light-primary">{inquiry.inquiryId}</span>
                       <span className="font-label text-label-lg text-light-on-surface">Bulk inquiry</span>
                       <span className="font-body text-body-sm text-light-on-surface-variant">Contact: {inquiry.contact}</span>
-                      <span className="font-body text-body-sm text-light-on-surface-variant">{inquiry.status} · {new Date(inquiry.createdAt).toLocaleString()}</span>
+                      <span className="font-body text-body-sm text-light-on-surface-variant">{new Date(inquiry.createdAt).toLocaleString()}</span>
+                      <select
+                        aria-label={`Status of ${inquiry.inquiryId}`}
+                        value={inquiry.status}
+                        onChange={(e) => {
+                          updateRequestStatus('bulk-inquiries', inquiry.inquiryId, e.target.value).catch((err) => alert(err.message));
+                        }}
+                        className="self-start min-h-11 rounded-lg border border-light-outline-variant bg-light-surface text-light-on-surface px-gutter-sm font-label text-label-md cursor-pointer"
+                      >
+                        <option>New</option><option>Contacted</option><option>Closed</option>
+                      </select>
                     </article>
                   ))}
                 </div>
@@ -666,7 +696,7 @@ export const StaffDashboardPage: React.FC = () => {
                     </tr>
                   ) : (
                     visibleOrders.map((row) => {
-                      const isDone = row.status === 'Completed' || row.status === 'Ready';
+                      const isDone = row.status === 'Completed' || row.status === 'Ready' || row.status === 'Out for delivery';
                       const isVerify = row.status === 'Verify Payment';
                       return (
                         <tr
@@ -729,7 +759,7 @@ export const StaffDashboardPage: React.FC = () => {
                                 row.status
                               )}`}
                             >
-                              {row.status}
+                              {statusLabelForShop(row.status, row.shop)}
                             </span>
                           </td>
                           <td className="px-5 py-4 text-right">
@@ -743,7 +773,12 @@ export const StaffDashboardPage: React.FC = () => {
                             <button
                               type="button"
                               disabled={row.status === 'Completed'}
-                              onClick={() => void advanceStaffOrderStatus(row.orderId)}
+                              onClick={() => {
+                                setPrintNotice(null);
+                                advanceStaffOrderStatus(row.orderId).catch((error) =>
+                                  setPrintNotice(error instanceof Error ? error.message : 'Could not update the order status.')
+                                );
+                              }}
                               className={`px-3 py-1.5 rounded-full font-label text-label-sm transition-colors whitespace-nowrap ${
                                 row.status === 'Completed'
                                   ? 'bg-light-surface-container text-light-on-surface-variant cursor-default'
@@ -754,7 +789,7 @@ export const StaffDashboardPage: React.FC = () => {
                                       : 'bg-light-primary text-light-on-primary hover:bg-light-primary-container cursor-pointer'
                               }`}
                             >
-                              {actionLabelForStatus(row.status)}
+                              {actionLabelForStatus(row.status, row.fulfillment, row.shop)}
                             </button>
                           </td>
                         </tr>

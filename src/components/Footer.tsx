@@ -92,29 +92,6 @@ export const Footer: React.FC = () => {
 
         <div className="border-t border-light-primary-container mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-body text-body-sm text-light-secondary-container">
           <p>© 2026 Campus Print. All prices in Philippine Peso (₱).</p>
-          <div className="flex flex-wrap items-center gap-gutter-md">
-            <button
-              type="button"
-              onClick={() => navigate('customer')}
-              className="hover:text-light-on-primary transition-colors"
-            >
-              Customer Portal
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('staff')}
-              className="hover:text-light-on-primary transition-colors"
-            >
-              Staff Portal
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('admin')}
-              className="hover:text-light-on-primary transition-colors"
-            >
-              Super Admin
-            </button>
-          </div>
         </div>
       </div>
     </footer>

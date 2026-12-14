@@ -14,6 +14,7 @@ Campus Print is a Vite + React + TypeScript storefront with an Express API, Supa
 ## Local development
 
 1. Create a Supabase project and run `supabase/schema.sql` in the SQL Editor.
+   - Already set up before password reset / email verification was added? Also run `supabase/add_email_verification.sql` once (safe to run again). Without it, those requests fail with "Could not send your request".
 2. Copy `.env.example` to `.env` and fill in `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `SESSION_SECRET`.
 3. Install dependencies with `npm install --legacy-peer-deps`.
 4. Run `npm run dev`.

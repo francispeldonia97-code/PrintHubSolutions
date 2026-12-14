@@ -9,4 +9,4 @@
 - Staff-only file access is provided through `/api/uploads/access`; the endpoint requires an authenticated staff/admin session.
 - Supabase is required for persistent operations. If it is unavailable, API requests fail rather than silently storing data in process memory.
 
-Not yet implemented: email verification, password reset, and CSRF tokens beyond the SameSite cookie policy. These should be completed and tested before a public production launch.
+Password reset and email verification are admin-assisted: an admin sends a one-time link from Gmail. Existing sessions are not signed out after a reset. Not yet implemented: CSRF tokens beyond the SameSite cookie policy.

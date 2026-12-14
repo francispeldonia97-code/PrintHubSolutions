@@ -18,14 +18,14 @@ function paymentDisplayName(method: TrackingOrder['paymentMethod']): string {
   }
 }
 
-function statusPillLabel(status: OrderStatus): string {
+function statusPillLabel(status: OrderStatus, shop?: string): string {
   switch (status) {
     case 'Verify Payment':
       return 'Verifying payment';
     case 'Queued':
       return 'In queue';
     case 'Printing':
-      return 'We prepare';
+      return shop === 'SchoolMate Supplies' ? 'Packing your order' : 'We prepare';
     case 'Ready':
       return 'Ready for pickup';
     case 'Out for delivery':
@@ -35,14 +35,14 @@ function statusPillLabel(status: OrderStatus): string {
   }
 }
 
-function statusPillIcon(status: OrderStatus): string {
+function statusPillIcon(status: OrderStatus, shop?: string): string {
   switch (status) {
     case 'Verify Payment':
       return 'receipt_long';
     case 'Queued':
       return 'schedule';
     case 'Printing':
-      return 'print';
+      return shop === 'SchoolMate Supplies' ? 'shopping_bag' : 'print';
     case 'Ready':
       return 'inventory_2';
     case 'Out for delivery':
@@ -181,9 +181,9 @@ export const TrackOrderPage: React.FC = () => {
               </div>
               <span className="inline-flex items-center gap-gutter-sm self-start sm:self-center px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-primary font-label text-label-md">
                 <span className="material-symbols-outlined" style={{ fontSize: 18 }} aria-hidden="true">
-                  {statusPillIcon(currentOrder.status)}
+                  {statusPillIcon(currentOrder.status, currentOrder.shop)}
                 </span>
-                <span>{statusPillLabel(currentOrder.status)}</span>
+                <span>{statusPillLabel(currentOrder.status, currentOrder.shop)}</span>
               </span>
             </div>
 
@@ -293,7 +293,7 @@ export const TrackOrderPage: React.FC = () => {
                   }
                 >
                   <span className="material-symbols-outlined" aria-hidden="true">
-                    {step3Completed ? 'check' : 'print'}
+                    {step3Completed ? 'check' : currentOrder.shop === 'SchoolMate Supplies' ? 'shopping_bag' : 'print'}
                   </span>
                 </span>
                 <div className="flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs pt-1">

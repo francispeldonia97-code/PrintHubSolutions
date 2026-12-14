@@ -210,6 +210,27 @@ function check<T>(result: { data: T; error: { message: string } | null }): T {
 // ---------------------------------------------------------------------------
 
 export const dbStore = {
+  async updatePasswordHash(uid: string, passwordHash: string): Promise<void> {
+    check(await getSupabase().from('auth_accounts').update({ password_hash: passwordHash }).eq('uid', uid));
+  },
+
+  async markEmailVerified(uid: string): Promise<void> {
+    check(await getSupabase().from('auth_accounts').update({ email_verified_at: new Date().toISOString() }).eq('uid', uid));
+  },
+
+  async saveAccountRequest(email: string, purpose: 'reset' | 'verify'): Promise<void> {
+    check(await getSupabase().from('account_requests').upsert({ email, purpose, requested_at: new Date().toISOString() }));
+  },
+
+  async listAccountRequests(): Promise<Array<{ email: string; purpose: 'reset' | 'verify'; requested_at: string }>> {
+    const data = check(await getSupabase().from('account_requests').select('*').order('requested_at').limit(50));
+    return (data || []) as Array<{ email: string; purpose: 'reset' | 'verify'; requested_at: string }>;
+  },
+
+  async deleteAccountRequest(email: string, purpose: 'reset' | 'verify'): Promise<void> {
+    check(await getSupabase().from('account_requests').delete().eq('email', email).eq('purpose', purpose));
+  },
+
   async findAuthAccountByEmail(email: string): Promise<StoredAuthAccount | null> {
     const data = check(
       await getSupabase()
@@ -451,6 +472,14 @@ export const dbStore = {
   async createBulkInquiry(inquiry: StoredBulkInquiryRecord): Promise<StoredBulkInquiryRecord> {
     check(await getSupabase().from('bulk_inquiries').insert(toRow(inquiry)));
     return inquiry;
+  },
+
+  async updateRequestStatus(kind: 'quotes' | 'bulk-inquiries', id: string, status: string): Promise<boolean> {
+    const [table, key] = kind === 'quotes' ? ['quotes', 'quote_id'] : ['bulk_inquiries', 'inquiry_id'];
+    const data = check(
+      await getSupabase().from(table).update({ status, updated_at: new Date().toISOString() }).eq(key, id).select(key),
+    ) as unknown[] | null;
+    return Boolean(data?.length);
   },
 
   async listAllQuotes(): Promise<StoredQuoteRecord[]> {

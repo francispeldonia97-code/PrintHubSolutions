@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { UserProfileData, useApp } from '../context/AppContext';
+import { requestAccountEmail } from '../lib/gmail';
 
 export const AuthPage: React.FC = () => {
   const {
@@ -85,6 +86,10 @@ export const AuthPage: React.FC = () => {
               <span className="font-body text-body-sm text-light-on-secondary-container truncate">
                 {sessionUser.email}
               </span>
+              <button type="button" className="self-start font-label text-label-sm text-light-primary underline cursor-pointer"
+                onClick={() => requestAccountEmail(sessionUser.email || '', 'verify')
+                  .then(() => alert('Request received. We will email you a verification link.'))
+                  .catch((err) => alert(err.message))}>Verify email</button>
             </div>
             <button
               type="button"
@@ -201,7 +206,7 @@ export const AuthPage: React.FC = () => {
             <div className="flex items-center justify-between">
               <label htmlFor={mode === 'signin' ? 'signin-password' : 'reg-password'} className="font-label text-label-md text-light-on-surface">Password</label>
               {mode === 'signin' && (
-                <button type="button" onClick={() => setFormNotice('Password reset is not enabled yet. Please contact the Campus Print administrator for help.')} className="font-label text-label-sm text-light-primary hover:underline cursor-pointer">Forgot password?</button>
+                <a href="#auth?forgot" onClick={() => window.setTimeout(() => window.location.reload())} className="font-label text-label-sm text-light-primary hover:underline">Forgot password?</a>
               )}
             </div>
             <div className="relative">

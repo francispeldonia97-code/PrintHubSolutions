@@ -5,6 +5,7 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { AppRoute } from './data/catalog';
 import { AppProvider, useApp } from './context/AppContext';
+import { AccountLinkPage, readAccountLink } from './pages/AccountLinkPage';
 import { AuthPage } from './pages/AuthPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { CustomerDashboardPage } from './pages/CustomerDashboardPage';
@@ -79,7 +80,10 @@ if (allowedRoles && (waiting || !hasAccess)) {
       case 'track':
         return <TrackOrderPage />;
       case 'auth':
-        return <AuthPage />;
+      {
+        const link = readAccountLink();
+        return link ? <AccountLinkPage {...link} /> : <AuthPage />;
+      }
       case 'customer':
         return <CustomerDashboardPage />;
       default:

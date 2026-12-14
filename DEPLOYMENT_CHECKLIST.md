@@ -4,7 +4,7 @@
 
 ### Supabase
 1. Create a project at https://supabase.com.
-2. Open **SQL Editor**, paste the contents of `supabase/schema.sql`, and run it. This creates the tables, enables Row Level Security, and creates the private `print-files` storage bucket.
+2. Open **SQL Editor**, paste the contents of `supabase/schema.sql`, and run it. This creates the tables, enables Row Level Security, and creates the private `print-files` storage bucket. If your database was created from an older version of the script, also run `supabase/add_email_verification.sql` once; it adds the `account_requests` table and the `email_verified_at` column that password reset and email verification need.
 3. Open **Project Settings → API** and copy the **Project URL** and the **service_role** key (keep this one secret; it is server-only).
 
 No separate file storage service is needed: uploads go to the private `print-files` Supabase Storage bucket (4 MB per file).
@@ -64,8 +64,7 @@ Do not consider the deployment ready if the database is unavailable.
 
 ## 5. Production blockers to resolve before public launch
 
-- Email verification is not implemented. A user can currently register with an email address without proving they own it. Add email verification before accepting public signups.
-- Password reset is not implemented.
+- Email verification and password reset are request-based: the user asks, and the admin sends the link from the dashboard by Gmail. Nothing is emailed automatically. Make sure `supabase/add_email_verification.sql` has been run.
 - Payment gateways are not integrated; payment references must be verified manually.
 - Confirm the business address, branches, pickup instructions, delivery area, fees, and contact details shown in the UI.
 - Configure real inventory and staff data.

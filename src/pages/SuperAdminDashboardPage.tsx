@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useApp } from '../context/AppContext';
+import { AccountLinkSender } from '../components/AccountLinkSender';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { formatPeso } from '../data/catalog';
 import { OlapExplorer } from '../components/OlapExplorer';
@@ -347,6 +348,8 @@ export const SuperAdminDashboardPage: React.FC = () => {
           </div>
           </div>
         </header>
+
+        <AccountLinkSender />
 
         {/* Mobile Drawer */}
         {mobileDrawerOpen && (
