@@ -59,7 +59,6 @@ const isSuppliesShop = (shop?: string) => shop === 'SchoolMate Supplies';
 
 function statusLabelForShop(status: OrderStatus, shop?: string): string {
   return status === 'Printing' && isSuppliesShop(shop) ? 'Preparing' : status;
-}
 
 function actionLabelForStatus(status: OrderStatus, fulfillment?: string, shop?: string): string {
   switch (status) {
