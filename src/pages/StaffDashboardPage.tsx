@@ -789,7 +789,11 @@ export const StaffDashboardPage: React.FC = () => {
                                       : 'bg-light-primary text-light-on-primary hover:bg-light-primary-container cursor-pointer'
                               }`}
                             >
+<<<<<<< HEAD
                               {actionLabelForStatus(row.status, row.fulfillment, row.shop)}
+=======
+                              {actionLabelForStatus(row.status, row.fulfillment)}
+>>>>>>> 82ac542 (updates)
                             </button>
                           </td>
                         </tr>
